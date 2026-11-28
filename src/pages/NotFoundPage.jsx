@@ -1,10 +1,22 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import WaveBackground from "../components/WaveBackground";
 
 export default function NotFoundPage() {
   return (
-    <div className="page-wrapper" style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center" }}>
-      <div style={{ textAlign: "center", padding: "80px 24px" }}>
+    <div
+      className="page-wrapper"
+      style={{
+        flex: 1,
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        position: "relative",
+        overflow: "hidden",
+      }}
+    >
+      <WaveBackground variant="subtle" />
+      <div style={{ textAlign: "center", padding: "80px 24px", position: "relative", zIndex: 1 }}>
         <span style={{ fontSize: "64px", display: "block", marginBottom: "24px" }}>🩸</span>
         <h1 style={{ fontSize: "32px", fontWeight: 800, letterSpacing: "-0.03em", marginBottom: "12px" }}>
           Page not found
@@ -15,6 +27,7 @@ export default function NotFoundPage() {
         <div style={{ display: "flex", gap: "10px", justifyContent: "center", flexWrap: "wrap" }}>
           <Link to="/" className="btn btn-primary" style={{ padding: "11px 28px" }}>Go Home</Link>
           <Link to="/donors" className="btn btn-ghost" style={{ padding: "11px 24px" }}>Find Donors</Link>
+          <Link to="/how-it-works" className="btn btn-ghost" style={{ padding: "11px 24px" }}>How It Works</Link>
         </div>
       </div>
     </div>
