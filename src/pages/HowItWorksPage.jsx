@@ -49,6 +49,10 @@ const faqs = [
     a: "Generally: age 18-65, weight above 50 kg, haemoglobin above 12.5 g/dL, no recent illness, tattoos, or surgeries. Your local blood bank will conduct a full screening before each donation.",
   },
   {
+    q: "What should I do on the day of my donation?",
+    a: "Drink at least 500ml (2 glasses) of water before your appointment, eat a healthy meal rich in iron (avoid fatty foods right before donating), get 7-8 hours of sleep, and avoid strenuous exercise or alcohol for 24 hours prior. Wear comfortable clothing with sleeves that roll up easily.",
+  },
+  {
     q: "Can I update my availability status?",
     a: "Yes. After registration you can update your availability at any time. This immediately reflects in the donor directory so requestors see accurate information.",
   },
