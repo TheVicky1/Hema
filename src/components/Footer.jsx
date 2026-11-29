@@ -26,6 +26,8 @@ const COLS = [
       { label: "FAQ",              to: "/how-it-works" },
       { label: "Eligibility Info", to: "/how-it-works" },
       { label: "Register",         to: "/become-donor" },
+      { label: "GitHub Repository", href: "https://github.com/TheVicky1/Hema", external: true },
+      { label: "Documentation Wiki", href: "https://github.com/TheVicky1/Hema/wiki", external: true },
     ],
   },
 ];
@@ -59,7 +61,13 @@ export default function Footer() {
               <ul className="footer-link-list">
                 {col.links.map((l) => (
                   <li key={l.label}>
-                    <Link to={l.to} className="footer-link">{l.label}</Link>
+                    {l.external ? (
+                      <a href={l.href} target="_blank" rel="noopener noreferrer" className="footer-link">
+                        {l.label}
+                      </a>
+                    ) : (
+                      <Link to={l.to} className="footer-link">{l.label}</Link>
+                    )}
                   </li>
                 ))}
               </ul>
