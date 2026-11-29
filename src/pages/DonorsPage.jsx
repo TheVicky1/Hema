@@ -1,4 +1,4 @@
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import { Search, SlidersHorizontal, ChevronDown, X } from "lucide-react";
 import { useDonors } from "../context/useDonors";
 import DonorCard from "../components/DonorCard";
@@ -7,14 +7,30 @@ import DonorModal from "../components/DonorModal";
 import WaveBackground from "../components/WaveBackground";
 
 const BLOOD_GROUPS = ["All", "A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
+const GROUP_STORAGE_KEY = "hema-selected-group";
 
 export default function DonorsPage() {
   const { donors, loading, requestDonor } = useDonors();
-  const [selectedGroup, setSelectedGroup] = useState("All");
+  const [selectedGroup, setSelectedGroup] = useState(() => {
+    try {
+      const saved = sessionStorage.getItem(GROUP_STORAGE_KEY);
+      return BLOOD_GROUPS.includes(saved) ? saved : "All";
+    } catch {
+      return "All";
+    }
+  });
   const [searchCity, setSearchCity] = useState("");
   const [showAvailOnly, setShowAvailOnly] = useState(false);
   const [selectedDonor, setSelectedDonor] = useState(null);
   const searchInputRef = useRef(null);
+
+  useEffect(() => {
+    try {
+      sessionStorage.setItem(GROUP_STORAGE_KEY, selectedGroup);
+    } catch {
+      // Ignore storage errors in restricted environments
+    }
+  }, [selectedGroup]);
 
   const filtered = donors
     .filter((d) => selectedGroup === "All" || d.bloodGroup === selectedGroup)
@@ -156,4 +172,3 @@ export default function DonorsPage() {
     </div>
   );
 }
-
