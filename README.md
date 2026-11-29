@@ -98,6 +98,17 @@ npm run build
 npm run preview
 ```
 
+### Available npm Scripts
+
+The following npm scripts are available to simplify development and validation:
+
+| Command | Description |
+| :--- | :--- |
+| `npm run dev` | Starts the Vite development server with hot module replacement (HMR). |
+| `npm run build` | Compiles and bundles the application for production. |
+| `npm run lint` | Runs ESLint to identify code quality issues and potential errors. |
+| `npm run preview` | Starts a local server to preview the production build. Run `npm run build` first. |
+
 ---
 
 <div align="center">
