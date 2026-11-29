@@ -1,4 +1,4 @@
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import { Search, SlidersHorizontal, ChevronDown, X } from "lucide-react";
 import { useDonors } from "../context/useDonors";
 import DonorCard from "../components/DonorCard";
@@ -15,6 +15,19 @@ export default function DonorsPage() {
   const [showAvailOnly, setShowAvailOnly] = useState(false);
   const [selectedDonor, setSelectedDonor] = useState(null);
   const searchInputRef = useRef(null);
+
+  // Press "/" outside a text field to jump to the city search, like GitHub/YouTube.
+  useEffect(() => {
+    const handleKeyDown = (event) => {
+      const active = document.activeElement;
+      const tag = active?.tagName;
+      if (event.key !== "/" || tag === "INPUT" || tag === "TEXTAREA" || active?.isContentEditable) return;
+      event.preventDefault();
+      searchInputRef.current?.focus();
+    };
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, []);
 
   const filtered = donors
     .filter((d) => selectedGroup === "All" || d.bloodGroup === selectedGroup)
