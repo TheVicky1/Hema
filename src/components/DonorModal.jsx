@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from "react";
-import { X, MapPin, CheckCircle2 } from "lucide-react";
+import { X, MapPin, CheckCircle2, Copy } from "lucide-react";
+import { addToast } from "../utils/toast";
 
 function getInitials(name) {
   return name.split(" ").slice(0, 2).map((n) => n[0]).join("").toUpperCase();
@@ -7,6 +8,20 @@ function getInitials(name) {
 
 export default function DonorModal({ donor, onClose, onRequest }) {
   const closeRef = useRef(null);
+
+  const handleCopySummary = async () => {
+    const summary = `Donor: ${donor.name} | Blood Type: ${donor.bloodGroup} | City: ${donor.city} | Status: ${donor.available ? "Available" : "Unavailable"}`;
+    if (!navigator.clipboard?.writeText) {
+      addToast({ type: "error", title: "Copy failed", message: "Clipboard access is not available here.", duration: 3000 });
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(summary);
+      addToast({ type: "success", title: "Copied!", message: "Donor summary copied to clipboard.", duration: 3000 });
+    } catch {
+      addToast({ type: "error", title: "Copy failed", message: "Please copy details manually.", duration: 3000 });
+    }
+  };
 
   useEffect(() => {
     closeRef.current?.focus();
@@ -72,6 +87,10 @@ export default function DonorModal({ donor, onClose, onRequest }) {
 
         <div className="modal-footer">
           <button className="btn btn-ghost" onClick={onClose}>Cancel</button>
+          <button type="button" className="btn btn-ghost" onClick={handleCopySummary} aria-label="Copy donor summary">
+            <Copy size={14} style={{ marginRight: "6px" }} />
+            Copy Info
+          </button>
           {donor.requested ? (
             <div className="btn-requested" style={{ flex: 1, padding: "12px", borderRadius: "var(--radius-md)" }}>
               <CheckCircle2 size={15} />
