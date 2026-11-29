@@ -9,6 +9,7 @@ import Navbar      from "./components/Navbar";
 import Footer      from "./components/Footer";
 import ToastContainer from "./components/ToastContainer";
 import ScrollToTop from "./components/ScrollToTop";
+import BackToTop from "./components/BackToTop";
 
 import HomePage        from "./pages/HomePage";
 import DonorsPage      from "./pages/DonorsPage";
@@ -24,6 +25,7 @@ function AppShell({ darkMode, setDarkMode }) {
   return (
     <>
       <ScrollToTop />
+      <BackToTop />
       <Navbar darkMode={darkMode} setDarkMode={setDarkMode} liveCount={liveCount} />
 
       <main style={{ flex: 1, display: "flex", flexDirection: "column" }}>
