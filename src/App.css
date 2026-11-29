@@ -847,6 +847,22 @@
   font-weight: 500;
 }
 
+.donor-distance-pill {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(37, 99, 235, 0.1);
+  color: var(--color-primary, #2563eb);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .donor-distance-pill { font-size: 10px; padding: 1px 4px; }
+}
+
 .donor-card-footer {
   display: flex;
   align-items: center;
