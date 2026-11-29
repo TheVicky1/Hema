@@ -55,6 +55,19 @@ Every two seconds, an individual somewhere in the world requires an urgent blood
 4. **Minimalist Executive Aesthetic**: An ultra-clean interface pairing a rich crimson brand palette with fluid wave atmospheric backgrounds and WCAG AA accessible contrast.
 5. **Open Source & Beginner Friendly**: Designed as a welcoming hub for first-time open-source contributors with modular single-file components, zero-database local setup, and fast-track PR reviews.
 
+## ⚡ Feature Implementation Matrix
+
+A quick map of what is implemented, where to find it in the codebase, and its current status. Every path below links to a file in this repository.
+
+| Feature | Primary Component | Capability | Status |
+| :--- | :--- | :--- | :---: |
+| **Dual Theme Engine** | [`src/App.jsx`](src/App.jsx) | Instant Light and OLED Dark Theme (`#0C0C0C`) | Production |
+| **Atmospheric Waves** | [`src/components/WaveBackground.jsx`](src/components/WaveBackground.jsx) | CSS keyframe wave background, rendered without extra layout cost | Production |
+| **Donor Directory** | [`src/pages/DonorsPage.jsx`](src/pages/DonorsPage.jsx) | Reactive blood group and city filter pipeline | Production |
+| **Profile Modal** | [`src/components/DonorModal.jsx`](src/components/DonorModal.jsx) | Accessible donor inspection with keyboard support | Production |
+| **Toast Event Bus** | [`src/utils/toast.js`](src/utils/toast.js) | Lightweight decoupled notification queue | Production |
+| **Zero-CLS Skeletons** | [`src/components/SkeletonCard.jsx`](src/components/SkeletonCard.jsx) | Layout-stable animated loading placeholders | Production |
+
 ---
 
 <div align="center">
