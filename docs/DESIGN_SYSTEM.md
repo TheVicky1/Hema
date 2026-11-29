@@ -35,6 +35,27 @@ This document defines the visual design system, color palette tokens, typography
 - `--color-available`: `#22C55E`
 - `--color-available-bg`: `#052E16`
 
+
+### Token Quick-Reference Table
+
+Use CSS custom properties through `var(...)` rather than hard-coded values so components follow the active theme. The definitions in [`src/index.css`](../src/index.css) are the source of truth. Dark mode overrides the listed colors under `[data-theme="dark"]`; tokens without an override retain their root value.
+
+| Token | Light | Dark | Typical use |
+| --- | --- | --- | --- |
+| `--color-primary` | `#C9192C` | `#E02D40` | Brand accents and primary actions |
+| `--color-primary-dark` | `#A01020` | `#A01020` (inherited) | Deeper brand accent |
+| `--color-primary-light` | `#E8384A` | `#F04455` | Lighter brand accent |
+| `--color-bg` | `#FFFFFF` | `#0C0C0C` | Page background |
+| `--color-text-primary` | `#0F0F0F` | `#F0F0F0` | Headings and primary text |
+| `--color-text-secondary` | `#3D3D3D` | `#A8A8A8` | Supporting body text |
+| `--color-text-muted` | `#6B6B6B` | `#686868` | De-emphasized text; check contrast in context |
+| `--radius-sm` | `6px` | `6px` (inherited) | Small rounded elements |
+| `--radius-md` | `10px` | `10px` (inherited) | Medium rounded elements |
+| `--radius-lg` | `16px` | `16px` (inherited) | Larger rounded elements |
+| `--radius-xl` | `20px` | `20px` (inherited) | Extra-large rounded elements |
+
+For example, `color: var(--color-text-primary);` selects the appropriate text color when the theme changes. Check contrast with the actual background before using a token for readable text.
+
 ---
 
 ## 🌊 Atmospheric Wave Background
