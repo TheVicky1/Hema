@@ -15,6 +15,11 @@ export default function DonorsPage() {
   const [showAvailOnly, setShowAvailOnly] = useState(false);
   const [selectedDonor, setSelectedDonor] = useState(null);
   const searchInputRef = useRef(null);
+  const modalOpenRef = useRef(false);
+
+  useEffect(() => {
+    modalOpenRef.current = selectedDonor !== null;
+  }, [selectedDonor]);
 
   const filtered = donors
     .filter((d) => selectedGroup === "All" || d.bloodGroup === selectedGroup)
@@ -28,10 +33,12 @@ export default function DonorsPage() {
     setShowAvailOnly(false);
   };
 
-  // "/" jumps to the city search, but never while the visitor is typing.
+  // "/" jumps to the city search, but never while typing or while the donor dialog is open.
   useEffect(() => {
     const handleKeyDown = (event) => {
       if (event.key !== "/") return;
+      // Keep keyboard focus inside the aria-modal dialog while a donor is selected.
+      if (modalOpenRef.current) return;
       const tag = document.activeElement?.tagName;
       if (tag === "INPUT" || tag === "TEXTAREA" || document.activeElement?.isContentEditable) return;
       event.preventDefault();
