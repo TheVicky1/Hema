@@ -1,4 +1,4 @@
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import { Search, SlidersHorizontal, ChevronDown, X } from "lucide-react";
 import { useDonors } from "../context/useDonors";
 import DonorCard from "../components/DonorCard";
@@ -27,6 +27,19 @@ export default function DonorsPage() {
     setSearchCity("");
     setShowAvailOnly(false);
   };
+
+  // "/" jumps to the city search, but never while the visitor is typing.
+  useEffect(() => {
+    const handleKeyDown = (event) => {
+      if (event.key !== "/") return;
+      const tag = document.activeElement?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || document.activeElement?.isContentEditable) return;
+      event.preventDefault();
+      searchInputRef.current?.focus();
+    };
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, []);
 
   return (
     <div className="page-wrapper">
