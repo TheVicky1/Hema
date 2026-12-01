@@ -18,6 +18,8 @@ export function DonorProvider({ children }) {
           name: u.name,
           email: u.email,
           city: u.address.city,
+          lat: Number(u.address.geo.lat),
+          lon: Number(u.address.geo.lng),
           phone: u.phone,
           company: u.company.name,
           bloodGroup: BLOOD_GROUPS[Math.floor(Math.random() * BLOOD_GROUPS.length)],

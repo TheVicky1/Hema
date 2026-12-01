@@ -1,5 +1,6 @@
 import React from "react";
 import { MapPin, CheckCircle2, Eye } from "lucide-react";
+import { formatDistanceKm } from "../utils/distance";
 
 function getInitials(name) {
   return name.split(" ").slice(0, 2).map((n) => n[0]).join("").toUpperCase();
@@ -30,6 +31,9 @@ export default function DonorCard({ donor, onRequest, onViewDetails, style }) {
       <div className="donor-city">
         <MapPin size={13} />
         {donor.city}
+        {donor.distanceKm != null && (
+          <span className="donor-distance-pill">{formatDistanceKm(donor.distanceKm)}</span>
+        )}
       </div>
 
       <div className="donor-card-footer" onClick={(e) => e.stopPropagation()}>
