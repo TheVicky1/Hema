@@ -95,4 +95,4 @@ git push origin feat/your-feature-name
 
 Our maintainers will review your pull request within **48 hours**, guide you through any minor tweaks, and merge your contribution into `main`.
 
-Once merged, your avatar will appear on our [Contributors Hall of Fame](CONTRIBUTORS.md)! 🩸✨
+Once merged, your avatar will appear on our [Contributors Hall of Fame](../CONTRIBUTORS.md)! 🩸✨
