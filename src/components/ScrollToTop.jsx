@@ -1,19 +1,20 @@
 import { useEffect } from "react";
-import { useLocation } from "react-router-dom";
+import { matchPath, useLocation } from "react-router-dom";
 
-const ROUTE_TITLES = {
-  "/": "Hema - Community Blood Donor Network",
-  "/donors": "Find Blood Donors | Hema",
-  "/become-donor": "Become a Donor | Hema",
-  "/how-it-works": "How It Works | Hema",
-  "/about": "About Hema | Hema",
-};
+const ROUTE_TITLES = [
+  { path: "/", title: "Hema - Community Blood Donor Network" },
+  { path: "/donors", title: "Find Blood Donors | Hema" },
+  { path: "/become-donor", title: "Become a Donor | Hema" },
+  { path: "/how-it-works", title: "How It Works | Hema" },
+  { path: "/about", title: "About Hema | Hema" },
+];
 
 export default function ScrollToTop() {
   const { pathname } = useLocation();
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" });
-    document.title = ROUTE_TITLES[pathname] || "Page Not Found | Hema";
+    const matched = ROUTE_TITLES.find((route) => matchPath(route.path, pathname));
+    document.title = matched ? matched.title : "Page Not Found | Hema";
   }, [pathname]);
   return null;
 }
