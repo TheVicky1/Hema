@@ -65,6 +65,27 @@ For example, `color: var(--color-text-primary);` selects the appropriate text co
 - **Dot-Grid**: 32px fixed radial dot matrix on body background.
 
 ---
+## Responsive Breakpoints
+
+The `RESPONSIVE` block at the end of [`src/App.css`](../src/App.css) defines these viewport-width media queries. Each `max-width` is inclusive; smaller viewports also inherit the wider breakpoint rules unless overridden below.
+
+| Breakpoint | Affected components and layout rules |
+| --- | --- |
+| `max-width: 1100px` | How-It-Works layout becomes one column; its sidebar becomes static with items in a row, and the steps connector is hidden. Footer grid becomes two columns with a 36px gap. Donate layout becomes one column and the form card becomes static. |
+| `max-width: 1024px` | Steps grid and values row become two columns; mission grid becomes one column. |
+| `max-width: 768px` | Navbar desktop links and live pill are hidden; the hamburger for mobile navigation is shown. StatsBar, steps, donor, form-row, modal-info, and about-stats grids become one column. How-It-Works sidebar stacks and step spacing shrinks. Hero padding becomes `56px 0 48px`; hero and CTA actions stack. Filter controls and search use full width. Toast stack spans the viewport with 16px side and bottom insets. Footer retains two columns with a 28px gap and its brand spans both columns. |
+| `max-width: 540px` | Footer grid and values row become one column. Hero trust gap shrinks to 16px; blood pill gap becomes 5px, with `5px 11px` pill padding and 12px text. Footer bottom stacks vertically. |
+
+The modal's information grid collapses at 768px; these media queries do not change modal padding.
+
+Contributor best practices:
+
+- Reuse the existing breakpoints when adding responsive CSS rules, and keep responsive overrides in the `RESPONSIVE` block at the end of `src/App.css`.
+- Follow the existing wider-to-narrower `max-width` order so smaller-screen overrides take precedence; only override properties that need to change.
+- Check layouts just above and at each affected breakpoint, including narrow mobile widths, for overflow and usable navigation, forms, and modal content.
+
+---
+
 
 ## 🔤 Typography & Metrics
 
