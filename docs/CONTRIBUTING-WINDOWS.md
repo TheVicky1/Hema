@@ -4,17 +4,34 @@ This guide helps first-time contributors set up HEMA using Windows PowerShell or
 
 ## 1. Install the prerequisites
 
-Install [Git for Windows](https://git-scm.com/download/win) and a supported Node.js LTS release. Vite 7 requires Node.js 20.19+ or 22.12+ on those release lines; prefer Node.js 22 LTS or a newer supported LTS release.
+Install [Git for Windows](https://git-scm.com/download/win) and Node.js. Use Node.js 22.12 or later in the 22.x series for local development. HEMA's CI uses Node.js 20.x on Ubuntu. If you use 20.x locally to match CI, use 20.19 or later.
 
-You can use [fnm](https://github.com/Schniz/fnm) or [nvm-windows](https://github.com/coreybutler/nvm-windows). Choose one, not both. After installing fnm and following its PowerShell shell-setup instructions, run:
+Choose [fnm](https://github.com/Schniz/fnm) or [nvm-windows](https://github.com/coreybutler/nvm-windows), not both. If you choose nvm-windows, follow its setup instructions instead of the `fnm` commands below.
+
+For `fnm`, add the following line to your PowerShell profile (`$PROFILE`):
 
 ```powershell
+fnm env --use-on-cd --shell powershell | Out-String | Invoke-Expression
+```
+
+For Git Bash, add this line to `~/.bashrc`:
+
+```bash
+eval "$(fnm env --use-on-cd --shell bash)"
+```
+
+To initialize `fnm` in the terminal you already have open, run the setup line for your shell there. In Git Bash you can also run `source ~/.bashrc` after saving the file.
+
+Then run these commands in either shell:
+
+```text
 fnm install 22
 fnm use 22
 node --version
-npm.cmd --version
 git --version
 ```
+
+To match CI, substitute `20` for `22` in both `fnm` commands and verify that `node --version` reports at least 20.19.0. Check npm with `npm.cmd --version` in PowerShell or `npm --version` in Git Bash.
 
 ## 2. Clone your fork
 
@@ -28,7 +45,9 @@ git checkout -b docs/windows-contributing-guide
 
 ## 3. Resolve PowerShell execution policy errors
 
-If PowerShell blocks npm.ps1, use the Windows command shim instead:
+This section applies only to PowerShell. In Git Bash, run `npm` directly; PowerShell's execution policy does not apply.
+
+If PowerShell blocks `npm.ps1`, use the Windows command shim instead:
 
 ```powershell
 npm.cmd ci
@@ -46,7 +65,9 @@ Review the confirmation prompt. Do not override organization-managed policies. T
 
 ## 4. PowerShell 5.1 versus PowerShell 7
 
-Check your version with `$PSVersionTable.PSVersion`. PowerShell 7 supports conditional chaining:
+This section applies only to PowerShell. In Git Bash, `&&` already works and you can use `npm` directly.
+
+In PowerShell, check your version with `$PSVersionTable.PSVersion`. PowerShell 7 supports conditional chaining:
 
 ```powershell
 npm.cmd ci && npm.cmd run dev
@@ -74,7 +95,7 @@ This generally converts text to LF on commit and CRLF on checkout, subject to re
 
 ## 6. Install and run HEMA
 
-From the repository root:
+From the repository root, run the commands below in PowerShell. In Git Bash, use `npm ci` and `npm run dev` instead.
 
 ```powershell
 npm.cmd ci
@@ -85,7 +106,7 @@ Open http://localhost:5173 (or the URL printed by Vite). Stop the server with Ct
 
 ## 7. Validate your contribution
 
-Run these commands separately and resolve failures before submitting:
+Run these commands separately and resolve failures before submitting. In Git Bash, replace `npm.cmd` below with `npm`:
 
 ```powershell
 node scratch/secret-scan.mjs
