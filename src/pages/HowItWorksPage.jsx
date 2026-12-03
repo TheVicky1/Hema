@@ -1,7 +1,8 @@
-import React, { useState } from "react";
+import React, { useCallback, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { ChevronDown, Heart } from "lucide-react";
+import { ChevronDown, Droplets, Heart } from "lucide-react";
 import WaveBackground from "../components/WaveBackground";
+import CompatibilityModal from "../components/CompatibilityModal";
 
 const steps = [
   {
@@ -64,6 +65,9 @@ const faqs = [
 
 export default function HowItWorksPage() {
   const [openFaq, setOpenFaq] = useState(null);
+  const [compatOpen, setCompatOpen] = useState(false);
+  const closeCompat = useCallback(() => setCompatOpen(false), []);
+  const compatTriggerRef = useRef(null);
 
   return (
     <div className="page-wrapper">
@@ -134,6 +138,30 @@ export default function HowItWorksPage() {
                   Register as Donor
                 </Link>
               </div>
+
+              <div className="card-base">
+                <Droplets
+                  size={32}
+                  aria-hidden="true"
+                  style={{ color: "var(--color-primary)", marginBottom: "16px", display: "block" }}
+                />
+                <h3 style={{ fontSize: "18px", fontWeight: 700, color: "var(--color-text-primary)", marginBottom: "10px" }}>
+                  Who can you donate to?
+                </h3>
+                <p style={{ fontSize: "14px", color: "var(--color-text-secondary)", marginBottom: "20px", lineHeight: 1.65 }}>
+                  See which blood types you can give to and receive from.
+                </p>
+                <button
+                  ref={compatTriggerRef}
+                  type="button"
+                  className="btn btn-ghost"
+                  aria-haspopup="dialog"
+                  onClick={() => setCompatOpen(true)}
+                  style={{ width: "100%", padding: "12px", justifyContent: "center", fontSize: "14px" }}
+                >
+                  Check Compatibility
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -178,6 +206,8 @@ export default function HowItWorksPage() {
           </div>
         </div>
       </section>
+
+      {compatOpen && <CompatibilityModal onClose={closeCompat} returnFocusRef={compatTriggerRef} />}
     </div>
   );
 }

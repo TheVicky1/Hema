@@ -1028,6 +1028,114 @@
 .modal-footer .btn { flex: 1; padding: 12px; font-size: 14px; }
 
 /* ─────────────────────────────────────
+   BLOOD COMPATIBILITY MODAL
+───────────────────────────────────── */
+.compat-modal {
+  max-width: 560px;
+  max-height: calc(100vh - 48px);
+  max-height: calc(100dvh - 48px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.compat-sub {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  line-height: 1.55;
+  margin-bottom: 12px;
+}
+
+.compat-badges {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.compat-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-primary);
+  background: var(--color-primary-subtle);
+  border: 1px solid var(--color-primary-border);
+}
+
+.compat-pills { margin-bottom: 20px; }
+
+.compat-section + .compat-section { margin-top: 18px; }
+
+.compat-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin-bottom: 8px;
+}
+
+.compat-count {
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.compat-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 6px;
+}
+
+.compat-cell {
+  padding: 10px 0;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--color-border);
+  transition:
+    background var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.compat-cell.is-match {
+  background: var(--color-primary-subtle);
+  border-color: var(--color-primary-border);
+  color: var(--color-primary);
+}
+
+.compat-cell.is-nomatch {
+  background: transparent;
+  border-style: dashed;
+  color: var(--color-text-muted);
+  text-decoration: line-through;
+}
+
+.compat-cell.is-selected {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.compat-note { margin-top: 20px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .compat-overlay,
+  .compat-modal { animation: none; }
+  .compat-cell  { transition: none; }
+}
+
+/* ─────────────────────────────────────
    TOAST
 ───────────────────────────────────── */
 .toast-stack {
@@ -1492,4 +1600,5 @@
   .blood-pills   { gap: 5px; }
   .pill          { padding: 5px 11px; font-size: 12px; }
   .footer-bottom { flex-direction: column; align-items: flex-start; }
+  .compat-grid   { grid-template-columns: repeat(4, 1fr); }
 }
