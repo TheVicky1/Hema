@@ -2,8 +2,8 @@
 
 This page documents HEMA's internal React primitives that contributors can reuse:
 
-- [`useDonors()`](#usedonors) — custom hook for donor data ([`src/context/useDonors.js`](../src/context/useDonors.js))
-- [`addToast()`](#addtoast) — toast notification event bus ([`src/utils/toast.js`](../src/utils/toast.js))
+- [`useDonors()`](#usedonors) - custom hook for donor data ([`src/context/useDonors.js`](../src/context/useDonors.js))
+- [`addToast()`](#addtoast) - toast notification event bus ([`src/utils/toast.js`](../src/utils/toast.js))
 
 ---
 
@@ -24,7 +24,7 @@ useDonors(): { donors, loading, requestDonor }
 | -------------- | ---------------------- | ----------- |
 | `donors`       | `Array<Donor>`         | Donor list loaded by `DonorProvider`. Empty array until loaded. |
 | `loading`      | `boolean`              | `true` while donors are being fetched; `false` once loaded or on failure. |
-| `requestDonor` | `(id: number) => void` | Marks the donor with the given `id` as `requested: true` and shows a `"success"` toast. |
+| `requestDonor` | `(id: number) => void` | Marks the donor with the given `id` as `requested: true` and shows a `"success"` toast. If `id` does not match any donor, no donor state is modified, but the success toast is still shown. |
 
 Each `Donor` object has the shape:
 
@@ -81,11 +81,14 @@ Wrap your tree with the provider:
 
 ```jsx
 import { DonorProvider } from "./context/DonorContext";
+import AvailableDonors from "./AvailableDonors";
+import ToastContainer from "./components/ToastContainer";
 
 export default function App() {
   return (
     <DonorProvider>
       <AvailableDonors />
+      <ToastContainer />
     </DonorProvider>
   );
 }
@@ -109,8 +112,8 @@ addToast({ type, title, message, duration }): void
 | Option     | Type                                  | Default  | Description |
 | ---------- | ------------------------------------- | -------- | ----------- |
 | `type`     | `"success"` \| `"info"` \| `"error"`  | `"info"` | Controls the icon/style. Unknown types fall back to the info icon. |
-| `title`    | `string`                              | —        | Optional bold heading. |
-| `message`  | `string`                              | —        | Optional body text. |
+| `title`    | `string`                              | -        | Optional bold heading. |
+| `message`  | `string`                              | -        | Optional body text. |
 | `duration` | `number` (ms)                         | `4200`   | Time before the toast auto-dismisses. |
 
 ### Behaviour
@@ -141,6 +144,7 @@ Make sure `ToastContainer` is mounted once near the root of the app:
 
 ```jsx
 import ToastContainer from "./components/ToastContainer";
+import SaveButton from "./SaveButton";
 
 export default function App() {
   return (
@@ -151,3 +155,5 @@ export default function App() {
   );
 }
 ```
+
+In both `App` snippets, `AvailableDonors` and `SaveButton` are the example components defined above.
