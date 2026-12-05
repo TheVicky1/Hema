@@ -16,14 +16,21 @@ function AnimatedNumber({ value }) {
   const shownRef = useRef(0);
 
   useEffect(() => {
+    let frame;
     if (reduced || typeof value !== "number") {
-      if (typeof value === "number") shownRef.current = value;
+      if (typeof value === "number") {
+        shownRef.current = value;
+        frame = requestAnimationFrame(() => setDisplay(value));
+        return () => cancelAnimationFrame(frame);
+      }
       return;
     }
     const from = shownRef.current;
-    if (from === value) return;
+    if (from === value) {
+      frame = requestAnimationFrame(() => setDisplay(value));
+      return () => cancelAnimationFrame(frame);
+    }
 
-    let frame;
     const start = performance.now();
     const tick = (now) => {
       const t = Math.min((now - start) / COUNT_UP_MS, 1);

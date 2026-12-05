@@ -126,8 +126,13 @@ function runFrameAt(time) {
 globalThis.window = globalThis;
 globalThis.HTMLIFrameElement = class {};
 globalThis.document = fakeDocument;
-globalThis.navigator = { userAgent: "node" };
-globalThis.matchMedia = () => ({ matches: false });
+Object.defineProperty(globalThis, "navigator", {
+  value: { userAgent: "node" },
+  configurable: true,
+  writable: true,
+});
+let reducedMotion = false;
+globalThis.matchMedia = () => ({ matches: reducedMotion });
 globalThis.requestAnimationFrame = (cb) => {
   const id = nextFrameId++;
   pendingFrames.set(id, cb);
@@ -171,4 +176,24 @@ test("StatsBar counts up from 0 to the value on mount", async () => {
   assert.equal(seen.at(-1), "100", `expected final value 100, saw ${JSON.stringify(seen)}`);
 
   reactRoot.unmount();
+});
+
+test("StatsBar keeps its display in sync when reduced motion is toggled off", async () => {
+  const container = fakeDocument.createElement("div");
+  const reactRoot = createRoot(container);
+  reducedMotion = true;
+
+  reactRoot.render(createElement(StatsBar, { total: 100, available: 5, bloodGroups: 8 }));
+  await flushTasks();
+  assert.equal(readTotal(container), "100", "reduced motion should render the value immediately");
+
+  reducedMotion = false;
+  reactRoot.render(createElement(StatsBar, { total: 100, available: 5, bloodGroups: 8 }));
+  await flushTasks();
+  runFrameAt(clock + 16);
+  await flushTasks();
+  assert.equal(readTotal(container), "100", "disabling reduced motion must not reset the value");
+
+  reactRoot.unmount();
+  reducedMotion = false;
 });
