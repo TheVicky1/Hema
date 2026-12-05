@@ -9,6 +9,11 @@ import WaveBackground from "../components/WaveBackground";
 
 const BLOOD_GROUPS = ["All", "A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
 const GROUP_STORAGE_KEY = "hema-selected-group";
+const SORT_COMPARATORS = {
+  availability: (a, b) => b.available - a.available,
+  donations: (a, b) => b.donationCount - a.donationCount,
+  name: (a, b) => a.name.localeCompare(b.name),
+};
 
 export default function DonorsPage() {
   const { donors, loading, requestDonor } = useDonors();
@@ -22,6 +27,7 @@ export default function DonorsPage() {
   });
   const [searchCity, setSearchCity] = useState("");
   const [showAvailOnly, setShowAvailOnly] = useState(false);
+  const [sortBy, setSortBy] = useState("availability");
   const [selectedDonor, setSelectedDonor] = useState(null);
   const searchInputRef = useRef(null);
   const modalOpenRef = useRef(false);
@@ -45,12 +51,13 @@ export default function DonorsPage() {
     .filter((d) => selectedGroup === "All" || d.bloodGroup === selectedGroup)
     .filter((d) => d.city.toLowerCase().includes(cityQuery.toLowerCase()))
     .filter((d) => !showAvailOnly || d.available)
-    .sort((a, b) => b.available - a.available);
+    .sort(SORT_COMPARATORS[sortBy]);
 
   const clearFilters = () => {
     setSelectedGroup("All");
     setSearchCity("");
     setShowAvailOnly(false);
+    setSortBy("availability");
   };
 
   // "/" jumps to the city search, but never while typing or while the donor dialog is open.
@@ -114,6 +121,17 @@ export default function DonorsPage() {
                   </button>
                 )}
               </div>
+              {/* Sort selector */}
+              <select
+                className="input select"
+                value={sortBy}
+                onChange={(e) => setSortBy(e.target.value)}
+                aria-label="Sort donors by"
+              >
+                <option value="availability">Available First</option>
+                <option value="donations">Most Donations</option>
+                <option value="name">Name (A-Z)</option>
+              </select>
               {/* Available toggle */}
               <button
                 className={`toggle-btn ${showAvailOnly ? "on" : ""}`}
