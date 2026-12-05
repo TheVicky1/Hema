@@ -11,7 +11,7 @@ const BLOOD_GROUPS = ["All", "A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
 const GROUP_STORAGE_KEY = "hema-selected-group";
 
 export default function DonorsPage() {
-  const { donors, loading, requestDonor } = useDonors();
+  const { donors, loading, requestDonor, cancelRequest } = useDonors();
   const [selectedGroup, setSelectedGroup] = useState(() => {
     try {
       const saved = sessionStorage.getItem(GROUP_STORAGE_KEY);
@@ -22,6 +22,7 @@ export default function DonorsPage() {
   });
   const [searchCity, setSearchCity] = useState("");
   const [showAvailOnly, setShowAvailOnly] = useState(false);
+  const [showRequestedOnly, setShowRequestedOnly] = useState(false);
   const [selectedDonor, setSelectedDonor] = useState(null);
   const searchInputRef = useRef(null);
   const modalOpenRef = useRef(false);
@@ -45,12 +46,16 @@ export default function DonorsPage() {
     .filter((d) => selectedGroup === "All" || d.bloodGroup === selectedGroup)
     .filter((d) => d.city.toLowerCase().includes(cityQuery.toLowerCase()))
     .filter((d) => !showAvailOnly || d.available)
+    .filter((d) => !showRequestedOnly || d.requested)
     .sort((a, b) => b.available - a.available);
+
+  const requestedCount = donors.filter((d) => d.requested).length;
 
   const clearFilters = () => {
     setSelectedGroup("All");
     setSearchCity("");
     setShowAvailOnly(false);
+    setShowRequestedOnly(false);
   };
 
   // "/" jumps to the city search, but never while typing or while the donor dialog is open.
@@ -122,6 +127,15 @@ export default function DonorsPage() {
                 <SlidersHorizontal size={14} />
                 {showAvailOnly ? "Available Only" : "Show All"}
               </button>
+              {/* Requested toggle */}
+              <button
+                className={`toggle-btn ${showRequestedOnly ? "on" : ""}`}
+                onClick={() => setShowRequestedOnly(!showRequestedOnly)}
+                aria-pressed={showRequestedOnly}
+              >
+                Requested Only
+                {requestedCount > 0 && <span className="badge badge-blood" style={{ marginLeft: "6px" }}>{requestedCount}</span>}
+              </button>
             </div>
           </div>
 
@@ -147,8 +161,9 @@ export default function DonorsPage() {
               {selectedGroup !== "All" && <> · Blood type <strong>{selectedGroup}</strong></>}
               {cityQuery && <> · City contains <strong>"{cityQuery}"</strong></>}
               {showAvailOnly && <> · <strong>Available only</strong></>}
+              {showRequestedOnly && <> · <strong>Requested only</strong></>}
             </p>
-            {(selectedGroup !== "All" || searchCity || showAvailOnly) && (
+            {(selectedGroup !== "All" || searchCity || showAvailOnly || showRequestedOnly) && (
               <button className="btn btn-ghost" style={{ padding: "5px 14px", fontSize: "12px" }} onClick={clearFilters}>
                 Clear filters
               </button>
@@ -176,6 +191,7 @@ export default function DonorsPage() {
                   key={donor.id}
                   donor={donor}
                   onRequest={requestDonor}
+                  onCancel={cancelRequest}
                   onViewDetails={setSelectedDonor}
                   style={{ animationDelay: `${Math.min(i * 35, 280)}ms` }}
                 />
@@ -191,6 +207,7 @@ export default function DonorsPage() {
           donor={donors.find((d) => d.id === selectedDonor.id) || selectedDonor}
           onClose={() => setSelectedDonor(null)}
           onRequest={(id) => { requestDonor(id); setSelectedDonor(null); }}
+          onCancel={cancelRequest}
         />
       )}
     </div>

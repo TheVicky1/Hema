@@ -6,7 +6,7 @@ function getInitials(name) {
   return name.split(" ").slice(0, 2).map((n) => n[0]).join("").toUpperCase();
 }
 
-export default function DonorModal({ donor, onClose, onRequest }) {
+export default function DonorModal({ donor, onClose, onRequest, onCancel }) {
   const closeRef = useRef(null);
 
   const handleCopySummary = async () => {
@@ -101,10 +101,15 @@ export default function DonorModal({ donor, onClose, onRequest }) {
             Copy Info
           </button>
           {donor.requested ? (
-            <div className="btn-requested" style={{ flex: 1, padding: "12px", borderRadius: "var(--radius-md)" }}>
-              <CheckCircle2 size={15} />
-              Request Sent
-            </div>
+            <>
+              <div className="btn-requested" style={{ flex: 1, padding: "12px", borderRadius: "var(--radius-md)" }}>
+                <CheckCircle2 size={15} />
+                Request Sent
+              </div>
+              <button type="button" className="btn btn-ghost" onClick={() => onCancel(donor.id)}>
+                Undo Request
+              </button>
+            </>
           ) : (
             <button
               className="btn btn-primary"
