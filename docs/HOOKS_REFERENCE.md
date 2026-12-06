@@ -73,7 +73,7 @@ export default function AvailableDonors() {
         .filter((d) => d.available)
         .map((d) => (
           <li key={d.id}>
-            {d.name} ({d.bloodGroup}) — {d.city}
+            {d.name} ({d.bloodGroup}) - {d.city}
             <button onClick={() => requestDonor(d.id)} disabled={d.requested}>
               {d.requested ? "Requested" : "Request"}
             </button>
@@ -88,7 +88,7 @@ Wrap your tree with the provider:
 
 ```jsx
 import { DonorProvider } from "./context/DonorContext";
-import AvailableDonors from "./AvailableDonors";
+import AvailableDonors from "./components/AvailableDonors";
 import ToastContainer from "./components/ToastContainer";
 
 export default function App() {
@@ -151,7 +151,7 @@ Make sure `ToastContainer` is mounted once near the root of the app:
 
 ```jsx
 import ToastContainer from "./components/ToastContainer";
-import SaveButton from "./SaveButton";
+import SaveButton from "./components/SaveButton";
 
 export default function App() {
   return (
