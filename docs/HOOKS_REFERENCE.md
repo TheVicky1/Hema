@@ -24,7 +24,7 @@ useDonors(): { donors, loading, requestDonor }
 | -------------- | ---------------------- | ----------- |
 | `donors`       | `Array<Donor>`         | Donor list loaded by `DonorProvider`. Empty array until loaded. |
 | `loading`      | `boolean`              | `true` while donors are being fetched; `false` once loaded or on failure. |
-| `requestDonor` | `(id: number) => void` | Marks the donor with the given `id` as `requested: true` and shows a `"success"` toast. If `id` does not match any donor, no donor state is modified, but the success toast is still shown. |
+| `requestDonor` | `(id: number) => void` | Marks the donor with the given `id` as `requested: true` and shows a `"success"` toast (title `"Request sent!"`, 4500 ms) naming the donor. If `id` does not match any donor, no donor is marked as requested, but the success toast is still shown (with `undefined` as the donor name). |
 
 Each `Donor` object has the shape:
 
@@ -41,6 +41,13 @@ Each `Donor` object has the shape:
 | `requested`     | `boolean` |
 | `donationCount` | `number`  |
 | `lastDonated`   | `string`  (e.g. `"3 months ago"`) |
+
+### Toasts emitted by `DonorProvider`
+
+`DonorProvider` calls `addToast()` itself, so mount a `<ToastContainer />` to see these:
+
+- On a successful load: an `"info"` toast titled `"Donors loaded"` with the number of available donors (shown after a 700 ms delay, 4000 ms duration).
+- On a failed fetch: an `"error"` toast titled `"Failed to load donors"` (6000 ms duration). An aborted fetch (provider unmounted) shows no toast and leaves `loading` unchanged.
 
 ### Errors
 
@@ -156,4 +163,4 @@ export default function App() {
 }
 ```
 
-In both `App` snippets, `AvailableDonors` and `SaveButton` are the example components defined above.
+Each `App` snippet renders the example component defined just above it (`AvailableDonors` or `SaveButton`).
