@@ -16,25 +16,13 @@ export default function BackToTop() {
   return (
     <button
       type="button"
-      onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+      onClick={() => {
+        const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        window.scrollTo({ top: 0, behavior: prefersReduced ? "auto" : "smooth" });
+      }}
       aria-label="Back to top"
       title="Back to top"
-      style={{
-        position: "fixed",
-        bottom: "24px",
-        right: "24px",
-        zIndex: 90,
-        width: "42px",
-        height: "42px",
-        borderRadius: "9999px",
-        background: "var(--color-primary)",
-        color: "#FFFFFF",
-        border: "none",
-        cursor: "pointer",
-        display: "grid",
-        placeItems: "center",
-        boxShadow: "0 6px 20px rgba(225, 29, 72, 0.35)"
-      }}
+      className="back-to-top"
     >
       <ArrowUp size={18} aria-hidden="true" />
     </button>
