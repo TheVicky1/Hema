@@ -44,8 +44,9 @@ export function DonorProvider({ children }) {
 
   const requestDonor = useCallback((id) => {
     const donor = donors.find((d) => d.id === id);
+    if (!donor || !donor.available || donor.requested) return;
     setDonors((prev) => prev.map((d) => d.id === id ? { ...d, requested: true } : d));
-    addToast({ type: "success", title: "Request sent!", message: `Demonstration request to ${donor?.name} recorded.`, duration: 4500 });
+    addToast({ type: "success", title: "Request sent!", message: `Demonstration request to ${donor.name} recorded.`, duration: 4500 });
   }, [donors]);
 
   const cancelRequest = useCallback((id) => {
@@ -54,8 +55,25 @@ export function DonorProvider({ children }) {
     addToast({ type: "info", title: "Request cancelled", message: `Request to ${donor?.name} withdrawn.`, duration: 3500 });
   }, [donors]);
 
+  const addDonor = useCallback((donorData) => {
+    const newDonor = {
+      id: Date.now(),
+      name: donorData.name.trim(),
+      email: donorData.email.trim(),
+      city: donorData.city,
+      phone: donorData.phone.trim(),
+      company: "Community Volunteer",
+      bloodGroup: donorData.bloodGroup,
+      available: donorData.availability === "available",
+      requested: false,
+      donationCount: 0,
+      lastDonated: "New donor",
+    };
+    setDonors((prev) => [newDonor, ...prev]);
+  }, []);
+
   return (
-    <DonorContext.Provider value={{ donors, loading, requestDonor, cancelRequest }}>
+    <DonorContext.Provider value={{ donors, loading, requestDonor, cancelRequest, addDonor }}>
       {children}
     </DonorContext.Provider>
   );
