@@ -2,18 +2,32 @@ import React, { useState, useEffect } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { Moon, Sun, Menu, X } from "lucide-react";
 import HemaLogo from "./HemaLogo";
+import {
+  LOCALE_LABELS,
+  LOCALE_STORAGE_KEY,
+  resolveLocale,
+  translate,
+} from "../utils/translations";
 
 const NAV_LINKS = [
-  { to: "/",             label: "Home",           end: true },
-  { to: "/donors",       label: "Find Donors",    end: false },
-  { to: "/become-donor", label: "Become a Donor", end: false },
-  { to: "/how-it-works", label: "How It Works",   end: false },
-  { to: "/about",        label: "About",          end: false },
+  { to: "/",             labelKey: "home",         end: true },
+  { to: "/donors",       labelKey: "findDonors",   end: false },
+  { to: "/become-donor", labelKey: "becomeDonor",  end: false },
+  { to: "/how-it-works", labelKey: "howItWorks",   end: false },
+  { to: "/about",        labelKey: "about",        end: false },
 ];
 
 export default function Navbar({ darkMode, setDarkMode, liveCount }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled,   setScrolled]   = useState(false);
+  const [locale,     setLocale]     = useState(() =>
+    resolveLocale(localStorage.getItem(LOCALE_STORAGE_KEY))
+  );
+
+  /* Persist the chosen language */
+  useEffect(() => {
+    localStorage.setItem(LOCALE_STORAGE_KEY, locale);
+  }, [locale]);
 
   const themeToggleLabel = darkMode ? "Switch to light mode" : "Switch to dark mode";
 
@@ -60,7 +74,7 @@ export default function Navbar({ darkMode, setDarkMode, liveCount }) {
 
             {/* ── Desktop nav ── */}
             <nav className="navbar-nav-desktop" aria-label="Main navigation">
-              {NAV_LINKS.map(({ to, label, end }) => (
+              {NAV_LINKS.map(({ to, labelKey, end }) => (
                 <NavLink
                   key={to}
                   to={to}
@@ -69,7 +83,7 @@ export default function Navbar({ darkMode, setDarkMode, liveCount }) {
                     `nav-link${isActive ? " nav-link-active" : ""}`
                   }
                 >
-                  {label}
+                  {translate(locale, labelKey)}
                 </NavLink>
               ))}
             </nav>
@@ -88,6 +102,17 @@ export default function Navbar({ darkMode, setDarkMode, liveCount }) {
                   {liveCount} available
                 </Link>
               )}
+
+              <select
+                className="btn"
+                value={locale}
+                onChange={(e) => setLocale(e.target.value)}
+                aria-label="Language"
+              >
+                {Object.entries(LOCALE_LABELS).map(([code, name]) => (
+                  <option key={code} value={code}>{name}</option>
+                ))}
+              </select>
 
               <button
                 type="button"
@@ -118,7 +143,7 @@ export default function Navbar({ darkMode, setDarkMode, liveCount }) {
       {/* ── Mobile drawer ── */}
       {mobileOpen && (
         <div id="mobile-nav-drawer" className="mobile-drawer" role="navigation" aria-label="Mobile navigation">
-          {NAV_LINKS.map(({ to, label, end }) => (
+          {NAV_LINKS.map(({ to, labelKey, end }) => (
             <NavLink
               key={to}
               to={to}
@@ -128,7 +153,7 @@ export default function Navbar({ darkMode, setDarkMode, liveCount }) {
               }
               onClick={() => setMobileOpen(false)}
             >
-              {label}
+              {translate(locale, labelKey)}
             </NavLink>
           ))}
           <Link
@@ -137,7 +162,7 @@ export default function Navbar({ darkMode, setDarkMode, liveCount }) {
             style={{ marginTop: "8px", justifyContent: "center" }}
             onClick={() => setMobileOpen(false)}
           >
-            Become a Donor
+            {translate(locale, "becomeDonor")}
           </Link>
         </div>
       )}
