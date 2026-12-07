@@ -1770,3 +1770,16 @@
 .route-error-retry:hover {
   background: var(--color-primary-subtle);
 }
+
+/* Visually hidden but available to assistive technologies (e.g. loading announcements). */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

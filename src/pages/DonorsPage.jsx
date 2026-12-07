@@ -253,7 +253,8 @@ export default function DonorsPage() {
       {/* Grid */}
       <section className="donors-section">
         <div className="container">
-          <div className="donor-grid">
+          <div className="donor-grid" aria-busy={loading}>
+            {loading && <p role="status" className="sr-only">Loading donors…</p>}
             {loading ? (
               Array.from({ length: 9 }).map((_, i) => <SkeletonCard key={i} />)
             ) : filtered.length === 0 ? (
