@@ -1726,6 +1726,9 @@
 }
 
 /* Dark OLED Theme */
+.dark .emergency-banner-content strong {
+  color: var(--color-primary-light);
+}
 [data-theme="dark"] .emergency-banner {
   background: rgba(201, 25, 44, 0.12);
   border-color: rgba(232, 56, 74, 0.3);
