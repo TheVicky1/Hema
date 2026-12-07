@@ -1679,6 +1679,10 @@
    Emergency Medical Guidance Banner
 ========================================= */
 
+/* =========================================
+   Emergency Medical Guidance Banner
+========================================= */
+
 .emergency-banner {
   display: flex;
   align-items: flex-start;
@@ -1725,10 +1729,7 @@
   font-weight: 700;
 }
 
-/* Dark OLED Theme */
-.dark .emergency-banner-content strong {
-  color: var(--color-primary-light);
-}
+/* Dark Mode */
 [data-theme="dark"] .emergency-banner {
   background: rgba(201, 25, 44, 0.12);
   border-color: rgba(232, 56, 74, 0.3);
@@ -1740,6 +1741,12 @@
 
 [data-theme="dark"] .emergency-banner-content p {
   color: var(--color-text-secondary);
+}
+
+/* Fix: Make emergency numbers clearly visible in dark mode */
+[data-theme="dark"] .emergency-banner-content strong {
+  color: #FF7B89;
+  font-weight: 700;
 }
 
 /* Responsive Design */
