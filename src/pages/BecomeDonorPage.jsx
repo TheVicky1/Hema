@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { addToast } from "../utils/toast";
 import WaveBackground from "../components/WaveBackground";
+import { useDonors } from "../context/useDonors";
 
 const BLOOD_GROUPS = ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
 const CITIES = ["Mumbai", "Delhi", "Bangalore", "Hyderabad", "Chennai", "Kolkata", "Pune", "Ahmedabad", "Surat", "Jaipur"];
@@ -32,18 +33,28 @@ const benefits = [
 export default function BecomeDonorPage() {
   const [form, setForm] = useState({
     name: "", email: "", phone: "", city: "", bloodGroup: "", availability: "available", message: "",
+    eligible: false,
   });
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [errors, setErrors] = useState({});
+  const { addDonor } = useDonors();
 
   const validate = () => {
     const e = {};
     if (!form.name.trim()) e.name = "Name is required";
     if (!form.email.trim() || !/\S+@\S+\.\S+/.test(form.email)) e.email = "Valid email required";
-    if (!form.phone.trim()) e.phone = "Phone number is required";
+    if (!form.phone.trim()) {
+      e.phone = "Phone number is required";
+    } else {
+      const digits = form.phone.replace(/\D/g, "");
+      if (digits.length < 7 || digits.length > 15) {
+        e.phone = "Enter a valid phone number (7-15 digits)";
+      }
+    }
     if (!form.city) e.city = "Please select a city";
     if (!form.bloodGroup) e.bloodGroup = "Please select your blood group";
+    if (!form.eligible) e.eligible = "You must confirm that you meet the age and weight eligibility requirements";
     return e;
   };
 
@@ -55,6 +66,7 @@ export default function BecomeDonorPage() {
     setLoading(true);
     setTimeout(() => {
       setLoading(false);
+      addDonor(form);
       setSubmitted(true);
       addToast({ type: "success", title: "Welcome to Hema!", message: "Your donor profile has been registered.", duration: 5000 });
     }, 1400);
@@ -114,9 +126,12 @@ export default function BecomeDonorPage() {
                   </p>
                   <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
                     <Link to="/donors" className="btn btn-primary" style={{ padding: "12px", justifyContent: "center" }}>
+                      View your listing in the Directory
+                    </Link>
+                    <Link to="/donors" className="btn btn-ghost" style={{ padding: "12px", justifyContent: "center" }}>
                       Browse Other Donors
                     </Link>
-                    <button className="btn btn-ghost" onClick={() => { setSubmitted(false); setForm({ name: "", email: "", phone: "", city: "", bloodGroup: "", availability: "available", message: "" }); }}>
+                    <button className="btn btn-ghost" onClick={() => { setSubmitted(false); setForm({ name: "", email: "", phone: "", city: "", bloodGroup: "", availability: "available", message: "", eligible: false }); }}>
                       Register Another
                     </button>
                   </div>
@@ -177,6 +192,20 @@ export default function BecomeDonorPage() {
                     <label className="form-label">Additional Notes <span style={{ color: "var(--color-text-muted)", fontWeight: 400 }}>(optional)</span></label>
                     <textarea className="input" placeholder="Any medical conditions or preferred contact times…" value={form.message} onChange={(e) => set("message", e.target.value)} />
                   </div>
+
+                  <div style={{ marginTop: "16px", display: "flex", alignItems: "flex-start", gap: "10px" }}>
+                    <input
+                      type="checkbox"
+                      id="eligibility-check"
+                      checked={form.eligible}
+                      onChange={(e) => set("eligible", e.target.checked)}
+                      style={{ marginTop: "4px", accentColor: "var(--color-primary)" }}
+                    />
+                    <label htmlFor="eligibility-check" style={{ fontSize: "14px", color: "var(--color-text-muted)", cursor: "pointer" }}>
+                      I confirm that I am between 18-65 years of age, weigh at least 50 kg, and have no known temporary medical deferrals.
+                    </label>
+                  </div>
+                  {errors.eligible && <p className="form-error" style={{ fontSize: "13px", color: "#E11D48", marginTop: "4px" }}>{errors.eligible}</p>}
 
                   <button type="submit" className="btn btn-primary form-submit" disabled={loading}>
                     {loading ? "Registering…" : "Register as Donor"}

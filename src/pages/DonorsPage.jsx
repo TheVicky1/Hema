@@ -1,11 +1,13 @@
-import React, { useState, useRef, useEffect } from "react";
+import React, { useState, useRef, useEffect, useMemo } from "react";
 import { Search, SlidersHorizontal, ChevronDown, X } from "lucide-react";
 import { useDonors } from "../context/useDonors";
 import { useDebounce } from "../hooks/useDebounce";
+import { getTopCities } from "../utils/topCities";
 import DonorCard from "../components/DonorCard";
 import SkeletonCard from "../components/SkeletonCard";
 import DonorModal from "../components/DonorModal";
 import WaveBackground from "../components/WaveBackground";
+import { isCompatibleDonor } from "../utils/compatibility";
 
 const BLOOD_GROUPS = ["All", "A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
 const GROUP_STORAGE_KEY = "hema-selected-group";
@@ -28,10 +30,13 @@ export default function DonorsPage() {
   const [searchCity, setSearchCity] = useState("");
   const [showAvailOnly, setShowAvailOnly] = useState(false);
   const [sortBy, setSortBy] = useState("availability");
+  const [includeCompatible, setIncludeCompatible] = useState(false);
   const [selectedDonor, setSelectedDonor] = useState(null);
   const searchInputRef = useRef(null);
   const modalOpenRef = useRef(false);
   const debouncedCity = useDebounce(searchCity, 150);
+  // Top 5 cities by donor count, offered as one-tap filter chips.
+  const topCities = useMemo(() => getTopCities(donors, 5), [donors]);
   // Clearing the search bypasses the debounce so results reset immediately.
   const cityQuery = searchCity === "" ? "" : debouncedCity;
 
@@ -48,7 +53,10 @@ export default function DonorsPage() {
   }, [selectedGroup]);
 
   const filtered = donors
-    .filter((d) => selectedGroup === "All" || d.bloodGroup === selectedGroup)
+    .filter((d) =>
+      selectedGroup === "All" ||
+      (includeCompatible ? isCompatibleDonor(selectedGroup, d.bloodGroup) : d.bloodGroup === selectedGroup)
+    )
     .filter((d) => d.city.toLowerCase().includes(cityQuery.toLowerCase()))
     .filter((d) => !showAvailOnly || d.available)
     .sort(SORT_COMPARATORS[sortBy]);
@@ -58,6 +66,7 @@ export default function DonorsPage() {
     setSearchCity("");
     setShowAvailOnly(false);
     setSortBy("availability");
+    setIncludeCompatible(false);
   };
 
   // "/" jumps to the city search, but never while typing or while the donor dialog is open.
@@ -140,8 +149,38 @@ export default function DonorsPage() {
                 <SlidersHorizontal size={14} />
                 {showAvailOnly ? "Available Only" : "Show All"}
               </button>
+              {/* Compatible-donor toggle (only meaningful when a blood type is selected) */}
+              <button
+                className={`toggle-btn ${includeCompatible ? "on" : ""}`}
+                onClick={() => setIncludeCompatible(!includeCompatible)}
+                disabled={selectedGroup === "All"}
+                aria-pressed={includeCompatible}
+              >
+                Include Compatible
+              </button>
             </div>
           </div>
+
+          {/* Quick city chips */}
+          {topCities.length > 0 && (
+            <div className="city-chips" role="group" aria-label="Quick city filters">
+              <span className="pills-label">City:</span>
+              {topCities.map((city) => {
+                const active = searchCity.toLowerCase() === city.toLowerCase();
+                return (
+                  <button
+                    key={city}
+                    type="button"
+                    className={`pill ${active ? "active" : ""}`}
+                    aria-pressed={active}
+                    onClick={() => setSearchCity(active ? "" : city)}
+                  >
+                    {city}
+                  </button>
+                );
+              })}
+            </div>
+          )}
 
           {/* Blood type pills */}
           <div className="blood-pills" role="group" aria-label="Filter by blood type">
@@ -150,7 +189,10 @@ export default function DonorsPage() {
               <button
                 key={bg}
                 className={`pill ${selectedGroup === bg ? "active" : ""}`}
-                onClick={() => setSelectedGroup(bg)}
+                onClick={() => {
+                  setSelectedGroup(bg);
+                  if (bg === "All") setIncludeCompatible(false);
+                }}
                 aria-pressed={selectedGroup === bg}
               >
                 {bg}
@@ -162,11 +204,11 @@ export default function DonorsPage() {
           <div className="results-bar" style={{ marginTop: "14px" }}>
             <p className="results-text">
               Showing <strong>{filtered.length}</strong> of {donors.length} donors
-              {selectedGroup !== "All" && <> · Blood type <strong>{selectedGroup}</strong></>}
+              {selectedGroup !== "All" && <> · Blood type <strong>{selectedGroup}</strong>{includeCompatible && <> (incl. compatible)</>}</>}
               {cityQuery && <> · City contains <strong>"{cityQuery}"</strong></>}
               {showAvailOnly && <> · <strong>Available only</strong></>}
             </p>
-            {(selectedGroup !== "All" || searchCity || showAvailOnly) && (
+            {(selectedGroup !== "All" || searchCity || showAvailOnly || includeCompatible) && (
               <button className="btn btn-ghost" style={{ padding: "5px 14px", fontSize: "12px" }} onClick={clearFilters}>
                 Clear filters
               </button>
@@ -186,7 +228,33 @@ export default function DonorsPage() {
                 <span className="empty-icon">🔍</span>
                 <h3>No donors found</h3>
                 <p>Try a different blood type or city to find donors near you.</p>
-                <button className="btn btn-ghost" onClick={clearFilters}>Clear all filters</button>
+                <div className="empty-state-actions">
+                  {searchCity && (
+                    <button
+                      type="button"
+                      className="btn btn-secondary"
+                      onClick={() => setSearchCity("")}
+                    >
+                      Search All Cities
+                    </button>
+                  )}
+                  {selectedGroup !== "All" && (
+                    <button
+                      type="button"
+                      className="btn btn-secondary"
+                      onClick={() => setSelectedGroup("All")}
+                    >
+                      All Blood Types
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    className="btn btn-primary"
+                    onClick={clearFilters}
+                  >
+                    Clear all filters
+                  </button>
+                </div>
               </div>
             ) : (
               filtered.map((donor, i) => (
