@@ -71,6 +71,18 @@ export default function DonorsPage() {
     .filter((d) => !showSavedOnly || savedIds.includes(d.id))
     .sort(SORT_COMPARATORS[sortBy]);
 
+  // Live count of available donors per blood group, shown on each type pill.
+  const availableByGroup = useMemo(() => {
+    const counts = { All: 0 };
+    for (const bg of BLOOD_GROUPS) counts[bg] = 0;
+    for (const d of donors) {
+      if (!d.available) continue;
+      counts.All += 1;
+      if (d.bloodGroup in counts) counts[d.bloodGroup] += 1;
+    }
+    return counts;
+  }, [donors]);
+
   const requestedCount = donors.filter((d) => d.requested).length;
   const savedCount = donors.filter((d) => savedIds.includes(d.id)).length;
 
@@ -222,19 +234,25 @@ export default function DonorsPage() {
           {/* Blood type pills */}
           <div className="blood-pills" role="group" aria-label="Filter by blood type">
             <span className="pills-label">Type:</span>
-            {BLOOD_GROUPS.map((bg) => (
-              <button
-                key={bg}
-                className={`pill ${selectedGroup === bg ? "active" : ""}`}
-                onClick={() => {
-                  setSelectedGroup(bg);
-                  if (bg === "All") setIncludeCompatible(false);
-                }}
-                aria-pressed={selectedGroup === bg}
-              >
-                {bg}
-              </button>
-            ))}
+            {BLOOD_GROUPS.map((bg) => {
+              const count = availableByGroup[bg];
+              const spoken = bg === "All" ? "All blood types" : bg.replace("+", " positive").replace("-", " negative");
+              return (
+                <button
+                  key={bg}
+                  className={`pill ${selectedGroup === bg ? "active" : ""}`}
+                  onClick={() => {
+                    setSelectedGroup(bg);
+                    if (bg === "All") setIncludeCompatible(false);
+                  }}
+                  aria-pressed={selectedGroup === bg}
+                  aria-label={`${spoken}, ${count} ${count === 1 ? "donor" : "donors"} available`}
+                >
+                  {bg}
+                  <span className="pill-count" aria-hidden="true">{count}</span>
+                </button>
+              );
+            })}
           </div>
 
           {/* Results info */}
