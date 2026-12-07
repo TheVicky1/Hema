@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect, useMemo } from "react";
-import { Search, SlidersHorizontal, ChevronDown, X } from "lucide-react";
+import { Search, SlidersHorizontal, ChevronDown, X, Copy } from "lucide-react";
 import { useDonors } from "../context/useDonors";
+import { addToast } from "../utils/toast";
 import { useDebounce } from "../hooks/useDebounce";
 import { getTopCities } from "../utils/topCities";
 import DonorCard from "../components/DonorCard";
@@ -77,6 +78,26 @@ export default function DonorsPage() {
     setShowSavedOnly(false);
     setSortBy("availability");
     setIncludeCompatible(false);
+  };
+
+  // Copies a plain-text summary (name, blood group, city) of every donor
+  // with an active request, reusing the clipboard + toast pattern from DonorModal.
+  const handleCopyRequestList = async () => {
+    const requested = donors.filter((d) => d.requested);
+    if (requested.length === 0) return;
+    const summary = `Requested donors (${requested.length}):\n${requested
+      .map((d) => `${d.name} | Blood Type: ${d.bloodGroup} | City: ${d.city}`)
+      .join("\n")}`;
+    if (!navigator.clipboard?.writeText) {
+      addToast({ type: "error", title: "Copy failed", message: "Clipboard access is not available here.", duration: 3000 });
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(summary);
+      addToast({ type: "success", title: "Copied!", message: `${requested.length} requested donor${requested.length === 1 ? "" : "s"} copied to clipboard.`, duration: 3000 });
+    } catch {
+      addToast({ type: "error", title: "Copy failed", message: "Please copy details manually.", duration: 3000 });
+    }
   };
 
   // "/" or Ctrl+K / Cmd+K jumps to the city search, but never while typing or while the donor dialog is open.
@@ -171,6 +192,16 @@ export default function DonorsPage() {
                 Requested Only
                 {requestedCount > 0 && <span className="badge badge-blood" style={{ marginLeft: "6px" }}>{requestedCount}</span>}
               </button>
+              {/* Copy requested donors shortlist */}
+              {requestedCount > 0 && (
+                <button
+                  type="button"
+                  className="toggle-btn"
+                  onClick={handleCopyRequestList}
+                >
+                  <Copy size={14} /> Copy Request List
+                </button>
+              )}
               {/* Saved shortlist toggle */}
               <button
                 className={`toggle-btn ${showSavedOnly ? "on" : ""}`}
