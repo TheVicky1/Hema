@@ -1,8 +1,9 @@
-import React, { useCallback, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ChevronDown, Droplets, Heart } from "lucide-react";
 import WaveBackground from "../components/WaveBackground";
 import CompatibilityModal from "../components/CompatibilityModal";
+import { buildFaqJsonLd } from "../utils/faqJsonLd";
 
 const steps = [
   {
@@ -68,6 +69,20 @@ export default function HowItWorksPage() {
   const [compatOpen, setCompatOpen] = useState(false);
   const closeCompat = useCallback(() => setCompatOpen(false), []);
   const compatTriggerRef = useRef(null);
+
+  // Injects FAQPage Schema.org JSON-LD built from the visible FAQ list so
+  // search engines can show rich FAQ snippets; removed on unmount so it
+  // never duplicates across navigations.
+  useEffect(() => {
+    const script = document.createElement("script");
+    script.type = "application/ld+json";
+    script.dataset.schema = "hema-faq";
+    script.textContent = JSON.stringify(buildFaqJsonLd(faqs));
+    document.head.appendChild(script);
+    return () => {
+      script.remove();
+    };
+  }, []);
 
   return (
     <div className="page-wrapper">
