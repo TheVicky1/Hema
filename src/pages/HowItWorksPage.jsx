@@ -1,8 +1,11 @@
+
 import React, { useCallback, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ChevronDown, Droplets, Heart } from "lucide-react";
+
 import WaveBackground from "../components/WaveBackground";
 import CompatibilityModal from "../components/CompatibilityModal";
+import EmergencyBanner from "../components/EmergencyBanner";
 
 const steps = [
   {
@@ -66,6 +69,7 @@ const faqs = [
 export default function HowItWorksPage() {
   const [openFaq, setOpenFaq] = useState(null);
   const [compatOpen, setCompatOpen] = useState(false);
+
   const closeCompat = useCallback(() => setCompatOpen(false), []);
   const compatTriggerRef = useRef(null);
 
@@ -74,15 +78,30 @@ export default function HowItWorksPage() {
       {/* Page Hero */}
       <section className="page-hero">
         <WaveBackground variant="subtle" />
+
         <div className="container" style={{ position: "relative", zIndex: 1 }}>
           <span className="page-hero-eyebrow">
-            <Heart size={11} fill="currentColor" style={{ display: "inline" }} /> Process
+            <Heart
+              size={11}
+              fill="currentColor"
+              style={{ display: "inline" }}
+            />{" "}
+            Process
           </span>
+
           <h1 className="page-hero-title">How Hema Works</h1>
+
           <p className="page-hero-sub">
-            From searching for a donor to making a life-saving connection - here's exactly
-            how it works, step by step.
+            From searching for a donor to making a life-saving connection -
+            here's exactly how it works, step by step.
           </p>
+        </div>
+      </section>
+
+      {/* Emergency Medical Guidance Banner */}
+      <section className="section-sm">
+        <div className="container">
+          <EmergencyBanner />
         </div>
       </section>
 
@@ -95,6 +114,7 @@ export default function HowItWorksPage() {
               {steps.map((s) => (
                 <div className="hiw-step" key={s.num}>
                   <div className="hiw-num">{s.num}</div>
+
                   <div className="hiw-content">
                     <h3>{s.title}</h3>
                     <p>{s.desc}</p>
@@ -106,34 +126,96 @@ export default function HowItWorksPage() {
             {/* Sidebar */}
             <div className="hiw-sidebar">
               <div className="card-base">
-                <span style={{ fontSize: "32px", marginBottom: "16px", display: "block" }}>🩸</span>
-                <h3 style={{ fontSize: "18px", fontWeight: 700, color: "var(--color-text-primary)", marginBottom: "10px" }}>
+                <span
+                  style={{
+                    fontSize: "32px",
+                    marginBottom: "16px",
+                    display: "block",
+                  }}
+                >
+                  🩸
+                </span>
+
+                <h3
+                  style={{
+                    fontSize: "18px",
+                    fontWeight: 700,
+                    color: "var(--color-text-primary)",
+                    marginBottom: "10px",
+                  }}
+                >
                   Need blood now?
                 </h3>
-                <p style={{ fontSize: "14px", color: "var(--color-text-secondary)", marginBottom: "20px", lineHeight: 1.65 }}>
-                  Search our directory of available donors filtered by your blood type and city.
+
+                <p
+                  style={{
+                    fontSize: "14px",
+                    color: "var(--color-text-secondary)",
+                    marginBottom: "20px",
+                    lineHeight: 1.65,
+                  }}
+                >
+                  Search our directory of available donors filtered by your
+                  blood type and city.
                 </p>
+
                 <Link
                   to="/donors"
                   className="btn btn-primary"
-                  style={{ width: "100%", padding: "12px", justifyContent: "center", fontSize: "14px" }}
+                  style={{
+                    width: "100%",
+                    padding: "12px",
+                    justifyContent: "center",
+                    fontSize: "14px",
+                  }}
                 >
                   Find a Donor
                 </Link>
               </div>
 
               <div className="card-base">
-                <span style={{ fontSize: "32px", marginBottom: "16px", display: "block" }}>❤️</span>
-                <h3 style={{ fontSize: "18px", fontWeight: 700, color: "var(--color-text-primary)", marginBottom: "10px" }}>
+                <span
+                  style={{
+                    fontSize: "32px",
+                    marginBottom: "16px",
+                    display: "block",
+                  }}
+                >
+                  ❤️
+                </span>
+
+                <h3
+                  style={{
+                    fontSize: "18px",
+                    fontWeight: 700,
+                    color: "var(--color-text-primary)",
+                    marginBottom: "10px",
+                  }}
+                >
                   Want to donate?
                 </h3>
-                <p style={{ fontSize: "14px", color: "var(--color-text-secondary)", marginBottom: "20px", lineHeight: 1.65 }}>
-                  Join our network of community donors. Registration takes under two minutes.
+
+                <p
+                  style={{
+                    fontSize: "14px",
+                    color: "var(--color-text-secondary)",
+                    marginBottom: "20px",
+                    lineHeight: 1.65,
+                  }}
+                >
+                  Join our network of community donors. Registration takes
+                  under two minutes.
                 </p>
+
                 <Link
                   to="/become-donor"
                   className="btn btn-secondary"
-                  style={{ width: "100%", padding: "12px", justifyContent: "center", fontSize: "14px" }}
+                  style={{
+                    width: "100%",
+                    padding: "12px",
+                    justifyContent: "center",
+                    fontSize: "14px",
+                  }}
                 >
                   Register as Donor
                 </Link>
@@ -143,21 +225,47 @@ export default function HowItWorksPage() {
                 <Droplets
                   size={32}
                   aria-hidden="true"
-                  style={{ color: "var(--color-primary)", marginBottom: "16px", display: "block" }}
+                  style={{
+                    color: "var(--color-primary)",
+                    marginBottom: "16px",
+                    display: "block",
+                  }}
                 />
-                <h3 style={{ fontSize: "18px", fontWeight: 700, color: "var(--color-text-primary)", marginBottom: "10px" }}>
+
+                <h3
+                  style={{
+                    fontSize: "18px",
+                    fontWeight: 700,
+                    color: "var(--color-text-primary)",
+                    marginBottom: "10px",
+                  }}
+                >
                   Who can you donate to?
                 </h3>
-                <p style={{ fontSize: "14px", color: "var(--color-text-secondary)", marginBottom: "20px", lineHeight: 1.65 }}>
+
+                <p
+                  style={{
+                    fontSize: "14px",
+                    color: "var(--color-text-secondary)",
+                    marginBottom: "20px",
+                    lineHeight: 1.65,
+                  }}
+                >
                   See which blood types you can give to and receive from.
                 </p>
+
                 <button
                   ref={compatTriggerRef}
                   type="button"
                   className="btn btn-ghost"
                   aria-haspopup="dialog"
                   onClick={() => setCompatOpen(true)}
-                  style={{ width: "100%", padding: "12px", justifyContent: "center", fontSize: "14px" }}
+                  style={{
+                    width: "100%",
+                    padding: "12px",
+                    justifyContent: "center",
+                    fontSize: "14px",
+                  }}
                 >
                   Check Compatibility
                 </button>
@@ -175,9 +283,15 @@ export default function HowItWorksPage() {
             <h2 className="section-title">Frequently asked questions</h2>
           </div>
 
-          <div className="faq-list" style={{ maxWidth: "720px", margin: "0 auto" }}>
+          <div
+            className="faq-list"
+            style={{ maxWidth: "720px", margin: "0 auto" }}
+          >
             {faqs.map((f, i) => (
-              <div className={`faq-item ${openFaq === i ? "open" : ""}`} key={i}>
+              <div
+                className={`faq-item ${openFaq === i ? "open" : ""}`}
+                key={i}
+              >
                 <button
                   className="faq-question"
                   onClick={() => setOpenFaq(openFaq === i ? null : i)}
@@ -186,6 +300,7 @@ export default function HowItWorksPage() {
                   {f.q}
                   <ChevronDown size={18} className="faq-chevron" />
                 </button>
+
                 {openFaq === i && (
                   <div className="faq-answer">{f.a}</div>
                 )}
@@ -199,15 +314,30 @@ export default function HowItWorksPage() {
       <section className="cta-strip">
         <div className="container">
           <h2>Ready to get started?</h2>
-          <p>Find a donor in seconds or join our network - it's free, fast, and life-saving.</p>
+
+          <p>
+            Find a donor in seconds or join our network - it's free, fast, and
+            life-saving.
+          </p>
+
           <div className="cta-strip-actions">
-            <Link to="/donors"       className="btn btn-cta-white">Find a Donor</Link>
-            <Link to="/become-donor" className="btn btn-cta-outline">Become a Donor</Link>
+            <Link to="/donors" className="btn btn-cta-white">
+              Find a Donor
+            </Link>
+
+            <Link to="/become-donor" className="btn btn-cta-outline">
+              Become a Donor
+            </Link>
           </div>
         </div>
       </section>
 
-      {compatOpen && <CompatibilityModal onClose={closeCompat} returnFocusRef={compatTriggerRef} />}
+      {compatOpen && (
+        <CompatibilityModal
+          onClose={closeCompat}
+          returnFocusRef={compatTriggerRef}
+        />
+      )}
     </div>
   );
 }

@@ -1674,3 +1674,79 @@
     display: none !important;
   }
 }
+
+/* =========================================
+   Emergency Medical Guidance Banner
+========================================= */
+
+.emergency-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px 20px;
+  margin: 24px 0;
+  border: 1px solid var(--color-primary-border);
+  border-radius: 12px;
+  background: var(--color-primary-subtle);
+  color: var(--color-text-primary);
+}
+
+.emergency-banner-icon,
+.emergency-banner-phone {
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+.emergency-banner-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.emergency-banner-content h3 {
+  margin: 0 0 8px;
+  color: var(--color-primary-dark);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.emergency-banner-content p {
+  margin: 0 0 6px;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.emergency-banner-content p:last-child {
+  margin-bottom: 0;
+}
+
+.emergency-banner-content strong {
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+/* Dark OLED Theme */
+[data-theme="dark"] .emergency-banner {
+  background: rgba(201, 25, 44, 0.12);
+  border-color: rgba(232, 56, 74, 0.3);
+}
+
+[data-theme="dark"] .emergency-banner-content h3 {
+  color: var(--color-primary-light);
+}
+
+[data-theme="dark"] .emergency-banner-content p {
+  color: var(--color-text-secondary);
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+  .emergency-banner {
+    padding: 14px;
+    gap: 10px;
+  }
+
+  .emergency-banner-phone {
+    display: none;
+  }
+}
