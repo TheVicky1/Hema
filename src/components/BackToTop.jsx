@@ -18,7 +18,7 @@ export default function BackToTop() {
       type="button"
       onClick={() => {
         const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        window.scrollTo({ top: 0, behavior: prefersReduced ? "auto" : "smooth" });
+        window.scrollTo({ top: 0, behavior: prefersReduced ? "instant" : "smooth" });
       }}
       aria-label="Back to top"
       title="Back to top"
