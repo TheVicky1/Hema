@@ -20,7 +20,7 @@ export default function DonorCard({ donor, onRequest, onCancel, onViewDetails, i
       onClick={() => onViewDetails(donor)}
       role="button"
       tabIndex={0}
-      aria-label={`View profile of ${donor.name}`}
+      aria-label={`View profile of ${donor.name}${donor.isNew ? ", new donor" : ""}`}
       onKeyDown={handleCardKeyDown}
     >
       <div className="donor-card-top">
