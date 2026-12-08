@@ -10,6 +10,7 @@ import DonorModal from "../components/DonorModal";
 import WaveBackground from "../components/WaveBackground";
 import { isCompatibleDonor } from "../utils/compatibility";
 import { isSearchFocusShortcut, isTypingTarget, handleSearchEscape } from "../utils/searchShortcut";
+import { countAvailableByGroup } from "../utils/donorCounts";
 
 const BLOOD_GROUPS = ["All", "A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
 const GROUP_STORAGE_KEY = "hema-selected-group";
@@ -72,16 +73,7 @@ export default function DonorsPage() {
     .sort(SORT_COMPARATORS[sortBy]);
 
   // Live count of available donors per blood group, shown on each type pill.
-  const availableByGroup = useMemo(() => {
-    const counts = { All: 0 };
-    for (const bg of BLOOD_GROUPS) counts[bg] = 0;
-    for (const d of donors) {
-      if (!d.available) continue;
-      counts.All += 1;
-      if (d.bloodGroup in counts) counts[d.bloodGroup] += 1;
-    }
-    return counts;
-  }, [donors]);
+  const availableByGroup = useMemo(() => countAvailableByGroup(donors, BLOOD_GROUPS), [donors]);
 
   const requestedCount = donors.filter((d) => d.requested).length;
   const savedCount = donors.filter((d) => savedIds.includes(d.id)).length;
@@ -246,10 +238,10 @@ export default function DonorsPage() {
                     if (bg === "All") setIncludeCompatible(false);
                   }}
                   aria-pressed={selectedGroup === bg}
-                  aria-label={`${spoken}, ${count} ${count === 1 ? "donor" : "donors"} available`}
+                  aria-label={loading ? spoken : `${spoken}, ${count} ${count === 1 ? "donor" : "donors"} available`}
                 >
                   {bg}
-                  <span className="pill-count" aria-hidden="true">{count}</span>
+                  {!loading && <span className="pill-count" aria-hidden="true">{count}</span>}
                 </button>
               );
             })}
