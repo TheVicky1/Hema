@@ -1,5 +1,6 @@
 import React, { useCallback, useRef, useState } from "react";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
+import { useCanonicalUrl } from "../hooks/useCanonicalUrl";
 import { Link } from "react-router-dom";
 import { ChevronDown, Droplets, Heart } from "lucide-react";
 import WaveBackground from "../components/WaveBackground";
@@ -73,6 +74,7 @@ export default function HowItWorksPage() {
   const compatTriggerRef = useRef(null);
 
   useDocumentTitle("How It Works | HEMA - Blood Donor Finder", "Learn how HEMA connects patients with compatible blood donors, from searching to sending a request.");
+  useCanonicalUrl("/how-it-works");
   return (
     <div className="page-wrapper">
       <div className="container" style={{ marginTop: 16 }}>

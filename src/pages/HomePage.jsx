@@ -1,5 +1,6 @@
 import React from "react";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
+import { useCanonicalUrl } from "../hooks/useCanonicalUrl";
 import { Link } from "react-router-dom";
 import { Heart, ChevronRight, Shield, Clock, Users } from "lucide-react";
 import { useDonors } from "../context/useDonors";
@@ -34,6 +35,7 @@ export default function HomePage() {
   const bloodGroups = [...new Set(donors.map((d) => d.bloodGroup))].length;
 
   useDocumentTitle("Home | HEMA - Blood Donor Finder", "Find blood donors near you instantly. Filter verified donors by blood type and city and send a request in one click.");
+  useCanonicalUrl("/");
   return (
     <div className="page-wrapper">
       {/* Patient-safety note: emergencies belong with local services first (#146). */}

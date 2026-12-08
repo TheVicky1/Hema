@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect, useMemo } from "react";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
+import { useCanonicalUrl } from "../hooks/useCanonicalUrl";
 import { useSearchParams } from "react-router-dom";
 import { Search, SlidersHorizontal, ChevronDown, X, Link2 } from "lucide-react";
 import { addToast } from "../utils/toast";
@@ -144,6 +145,7 @@ export default function DonorsPage() {
   }, []);
 
   useDocumentTitle("Find Blood Donors | HEMA - Blood Donor Finder", "Search and filter available blood donors by blood group and city on HEMA.");
+  useCanonicalUrl("/donors");
   return (
     <div className="page-wrapper">
       {/* Page Hero */}
