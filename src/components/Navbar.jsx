@@ -20,13 +20,21 @@ const NAV_LINKS = [
 export default function Navbar({ darkMode, setDarkMode, liveCount }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled,   setScrolled]   = useState(false);
-  const [locale,     setLocale]     = useState(() =>
-    resolveLocale(localStorage.getItem(LOCALE_STORAGE_KEY))
-  );
+  const [locale,     setLocale]     = useState(() => {
+    try {
+      return resolveLocale(localStorage.getItem(LOCALE_STORAGE_KEY));
+    } catch {
+      return resolveLocale(null);
+    }
+  });
 
   /* Persist the chosen language */
   useEffect(() => {
-    localStorage.setItem(LOCALE_STORAGE_KEY, locale);
+    try {
+      localStorage.setItem(LOCALE_STORAGE_KEY, locale);
+    } catch {
+      // Keep the selected locale for this session when storage is unavailable.
+    }
   }, [locale]);
 
   const themeToggleLabel = darkMode ? "Switch to light mode" : "Switch to dark mode";
