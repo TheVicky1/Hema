@@ -1273,12 +1273,19 @@
   animation-fill-mode: forwards;
 }
 
-.toast:hover .toast-progress { animation-play-state: paused; }
-
+.toast:hover .toast-progress,
+.toast:focus-within .toast-progress { animation-play-state: paused; }
 @keyframes toastProgress {
   from { transform: scaleX(1); }
   to   { transform: scaleX(0); }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .toast-progress { display: none; }
+  .toast,
+  .toast.exit { animation-duration: 0.01ms; }
+}
+
 
 .toast-icon {
   width: 32px; height: 32px;
