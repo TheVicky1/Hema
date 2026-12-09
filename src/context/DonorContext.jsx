@@ -96,6 +96,7 @@ export function DonorProvider({ children }) {
       requested: false,
       donationCount: 0,
       lastDonated: "New donor",
+      isNew: true,
     };
     setDonors((prev) => [newDonor, ...prev]);
   }, []);

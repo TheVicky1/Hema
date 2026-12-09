@@ -12,6 +12,7 @@
   --color-primary-dark:   #A01020;
   --color-primary-subtle: #FEF2F2;
   --color-primary-border: rgba(201, 25, 44, 0.18);
+  --color-primary-badge-text: var(--color-primary);
 
   /* ── Backgrounds ── */
   --color-bg:              #FFFFFF;  /* Pure white - maximum clarity */
@@ -103,6 +104,7 @@
   --color-primary-light:  #F04455;
   --color-primary-subtle: #2A0810;
   --color-primary-border: rgba(224, 45, 64, 0.22);
+  --color-primary-badge-text: #FF7584;
 
   /* Status in dark */
   --color-available:        #22C55E;
@@ -327,6 +329,12 @@ a:hover { opacity: 0.75; }
   background: var(--color-unavailable-bg);
   color: var(--color-unavailable);
   border: 1px solid var(--color-border);
+}
+
+.badge-new {
+  background: var(--color-primary-subtle);
+  color: var(--color-primary-badge-text);
+  border: 1px solid var(--color-primary-border);
 }
 
 .badge-blood {
