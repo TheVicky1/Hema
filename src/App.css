@@ -2106,3 +2106,12 @@ main:focus {
     transform: none;
   }
 }
+
+/* Copy summary icon button on the donor card (#227) */
+.donor-card-copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 10px;
+  font-size: 12px;
+}
