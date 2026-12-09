@@ -200,13 +200,15 @@ Object.defineProperty(globalThis, "navigator", { value: { userAgent: "node" }, c
 globalThis.matchMedia = () => ({ matches: true });
 globalThis.requestAnimationFrame = (cb) => setTimeout(() => cb(performance.now()), 0);
 globalThis.cancelAnimationFrame = (id) => clearTimeout(id);
-globalThis.fetch = async () => ({ json: async () => users });
+// The response carries ok/status: DonorContext now refuses a non-ok fetch
+// instead of parsing its body (#143).
+globalThis.fetch = async () => ({ ok: true, status: 200, json: async () => users });
 globalThis.sessionStorage = makeStorage();
 
 const flushTasks = () => new Promise((resolve) => setTimeout(resolve, 50));
 
 // Mounts a fresh app against the given localStorage; returns the container.
-async function mount(storage, { fetchImpl = async () => ({ json: async () => users }), onContext } = {}) {
+async function mount(storage, { fetchImpl = async () => ({ ok: true, status: 200, json: async () => users }), onContext } = {}) {
   globalThis.localStorage = storage;
   globalThis.fetch = fetchImpl;
   const container = fakeDocument.createElement("div");
@@ -312,7 +314,7 @@ test("blood type pills hide counts while loading and render updated available do
   let randomCall = 0;
   const randomValues = [0, 0.9, 0, 0, 0.75, 0.9, 0, 0, 0, 0.1, 0, 0];
   Math.random = () => randomValues[randomCall++ % randomValues.length];
-  resolveFetch({ json: async () => users });
+  resolveFetch({ ok: true, status: 200, json: async () => users });
   await flushTasks();
   Math.random = originalRandom;
 

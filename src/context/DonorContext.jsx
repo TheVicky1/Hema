@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useCallback } from "react";
+import React, { useEffect, useState, useCallback, useRef } from "react";
 import { addToast } from "../utils/toast";
 import { DonorContext } from "./context";
 
@@ -17,6 +17,7 @@ function readSavedIds() {
 export function DonorProvider({ children }) {
   const [donors, setDonors] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
   const [savedIds, setSavedIds] = useState(readSavedIds);
 
   useEffect(() => {
@@ -27,11 +28,21 @@ export function DonorProvider({ children }) {
     }
   }, [savedIds]);
 
-  useEffect(() => {
-    const controller = new AbortController();
+  const controllerRef = useRef(null);
+
+  // One shared loader for the initial fetch and every retry: it checks
+  // r.ok so an HTTP error is caught as a fetch error instead of surfacing
+  // as a broken JSON parse (#143). It only touches state from the promise
+  // callbacks, never synchronously, so the mount effect that calls it does
+  // not trigger a cascading render.
+  const startFetch = useCallback((controller) => {
     fetch("https://jsonplaceholder.typicode.com/users", { signal: controller.signal })
-      .then((r) => r.json())
+      .then((r) => {
+        if (!r.ok) throw new Error(`Failed to fetch donors (HTTP ${r.status})`);
+        return r.json();
+      })
       .then((data) => {
+        console.error("DEBUG data", Array.isArray(data), data && data.length);
         const mapped = data.map((u) => ({
           id: u.id,
           name: u.name,
@@ -53,13 +64,32 @@ export function DonorProvider({ children }) {
         }, 700);
       })
       .catch((e) => {
-        if (e.name !== "AbortError") {
-          setLoading(false);
-          addToast({ type: "error", title: "Failed to load donors", message: "Please refresh the page.", duration: 6000 });
-        }
+        console.error("DEBUG catch", e && e.name, e && e.message);
+        if (e.name === "AbortError") return;
+        setError(e);
+        setLoading(false);
+        addToast({ type: "error", title: "Failed to load donors", message: "Check your connection and try again.", duration: 6000 });
       });
-    return () => controller.abort();
   }, []);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    controllerRef.current = controller;
+    startFetch(controller);
+    // Abort whatever is still running if the provider unmounts.
+    return () => controller.abort();
+  }, [startFetch]);
+
+  const retryFetch = useCallback(() => {
+    // A double-click while a request is in flight re-enters the same guarded
+    // path: the previous attempt is aborted before the new one starts.
+    controllerRef.current?.abort();
+    const controller = new AbortController();
+    controllerRef.current = controller;
+    setLoading(true);
+    setError(null);
+    startFetch(controller);
+  }, [startFetch]);
 
   const requestDonor = useCallback((id) => {
     const donor = donors.find((d) => d.id === id);
@@ -102,7 +132,7 @@ export function DonorProvider({ children }) {
   }, []);
 
   return (
-    <DonorContext.Provider value={{ donors, loading, requestDonor, cancelRequest, addDonor, savedIds, toggleSaveDonor }}>
+    <DonorContext.Provider value={{ donors, loading, error, retryFetch, requestDonor, cancelRequest, addDonor, savedIds, toggleSaveDonor }}>
       {children}
     </DonorContext.Provider>
   );
