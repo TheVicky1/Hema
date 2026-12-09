@@ -345,15 +345,15 @@ HEMA is built with care by an open-source community dedicated to saving lives th
         </a>
       </td>
       <td align="center">
-        <a href="https://github.com/jay23606">
-          <img src="https://avatars.githubusercontent.com/u/4602056?v=4&s=128" width="64px;" alt="@jay23606" style="border-radius: 50%;" /><br />
-          <sub><b>@jay23606</b></sub>
-        </a>
-      </td>
-      <td align="center">
         <a href="https://github.com/Ryuto-dev">
           <img src="https://avatars.githubusercontent.com/u/135297197?v=4&s=128" width="64px;" alt="@Ryuto-dev" style="border-radius: 50%;" /><br />
           <sub><b>@Ryuto-dev</b></sub>
+        </a>
+      </td>
+      <td align="center">
+        <a href="https://github.com/jay23606">
+          <img src="https://avatars.githubusercontent.com/u/4602056?v=4&s=128" width="64px;" alt="@jay23606" style="border-radius: 50%;" /><br />
+          <sub><b>@jay23606</b></sub>
         </a>
       </td>
       <td align="center">
@@ -371,15 +371,9 @@ HEMA is built with care by an open-source community dedicated to saving lives th
         </a>
       </td>
       <td align="center">
-        <a href="https://github.com/biplabmahato">
-          <img src="https://avatars.githubusercontent.com/u/142665674?v=4&s=128" width="64px;" alt="@biplabmahato" style="border-radius: 50%;" /><br />
-          <sub><b>@biplabmahato</b></sub>
-        </a>
-      </td>
-      <td align="center">
-        <a href="https://github.com/kashyapbhesdadia">
-          <img src="https://avatars.githubusercontent.com/u/342255432?v=4&s=128" width="64px;" alt="@kashyapbhesdadia" style="border-radius: 50%;" /><br />
-          <sub><b>@kashyapbhesdadia</b></sub>
+        <a href="https://github.com/agenticsymphony-tech">
+          <img src="https://avatars.githubusercontent.com/u/326739730?v=4&s=128" width="64px;" alt="@agenticsymphony-tech" style="border-radius: 50%;" /><br />
+          <sub><b>@agenticsymphony-tech</b></sub>
         </a>
       </td>
       <td align="center">
@@ -388,12 +382,18 @@ HEMA is built with care by an open-source community dedicated to saving lives th
           <sub><b>@TariQMah</b></sub>
         </a>
       </td>
+      <td align="center">
+        <a href="https://github.com/kashyapbhesdadia">
+          <img src="https://avatars.githubusercontent.com/u/342255432?v=4&s=128" width="64px;" alt="@kashyapbhesdadia" style="border-radius: 50%;" /><br />
+          <sub><b>@kashyapbhesdadia</b></sub>
+        </a>
+      </td>
     </tr>
     <tr>
       <td align="center">
-        <a href="https://github.com/agenticsymphony-tech">
-          <img src="https://avatars.githubusercontent.com/u/326739730?v=4&s=128" width="64px;" alt="@agenticsymphony-tech" style="border-radius: 50%;" /><br />
-          <sub><b>@agenticsymphony-tech</b></sub>
+        <a href="https://github.com/biplabmahato">
+          <img src="https://avatars.githubusercontent.com/u/142665674?v=4&s=128" width="64px;" alt="@biplabmahato" style="border-radius: 50%;" /><br />
+          <sub><b>@biplabmahato</b></sub>
         </a>
       </td>
       <td align="center">
