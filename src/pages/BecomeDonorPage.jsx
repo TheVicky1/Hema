@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
+import { useCanonicalUrl } from "../hooks/useCanonicalUrl";
 import { Link } from "react-router-dom";
 import { addToast } from "../utils/toast";
 import { validateDonorForm } from "../utils/donorValidation";
@@ -83,6 +84,7 @@ export default function BecomeDonorPage() {
   };
 
   useDocumentTitle("Become a Donor | HEMA - Blood Donor Finder", "Register as a blood donor on HEMA and help patients in your community find you when they need blood.");
+  useCanonicalUrl("/become-donor");
   return (
     <div className="page-wrapper donate-page">
       <section className="page-hero">
