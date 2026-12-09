@@ -12,7 +12,7 @@ import DonorCard from "../components/DonorCard";
 import SkeletonCard from "../components/SkeletonCard";
 import DonorModal from "../components/DonorModal";
 import WaveBackground from "../components/WaveBackground";
-import { isCompatibleDonor } from "../utils/compatibility";
+import { compatibleHintFor, isCompatibleDonor } from "../utils/compatibility";
 import { isSearchFocusShortcut, isTypingTarget, handleSearchEscape } from "../utils/searchShortcut";
 import { countAvailableByGroup } from "../utils/donorCounts";
 
@@ -100,6 +100,9 @@ export default function DonorsPage() {
 
   // Live count of available donors per blood group, shown on each type pill.
   const availableByGroup = useMemo(() => countAvailableByGroup(donors, BLOOD_GROUPS), [donors]);
+
+  // Donor types included by "Include Compatible", listed in the same order as the type pills.
+  const compatibleHint = compatibleHintFor(selectedGroup, includeCompatible);
 
   const requestedCount = donors.filter((d) => d.requested).length;
   const savedCount = donors.filter((d) => savedIds.includes(d.id)).length;
@@ -329,6 +332,10 @@ export default function DonorsPage() {
               {showAvailOnly && <> · <strong>Available only</strong></>}
               {showRequestedOnly && <> · <strong>Requested only</strong></>}
               {showSavedOnly && <> · <strong>Saved only</strong></>}
+            </p>
+            {/* Announced politely so screen-reader users hear which donor types were added. */}
+            <p className="compat-hint" aria-live="polite">
+              {compatibleHint && <>Showing compatible donors for {selectedGroup}: {compatibleHint}</>}
             </p>
             <div className="results-actions" style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
               <button

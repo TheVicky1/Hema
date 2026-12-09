@@ -27,3 +27,10 @@ export function isCompatibleDonor(recipientGroup, donorGroup) {
   const allowed = COMPATIBLE_DONORS_FOR[recipientGroup];
   return allowed ? allowed.includes(donorGroup) : donorGroup === recipientGroup;
 }
+
+// Comma-separated donor types included by "Include Compatible", in BLOOD_GROUPS order; "" when no hint applies.
+export function compatibleHintFor(selectedGroup, includeCompatible) {
+  if (selectedGroup === "All" || !includeCompatible) return "";
+  const allowed = COMPATIBLE_DONORS_FOR[selectedGroup] ?? [];
+  return BLOOD_GROUPS.filter((bg) => allowed.includes(bg)).join(", ");
+}
