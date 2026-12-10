@@ -9,18 +9,51 @@ const CRITERIA = [
   { id: "health", label: "I feel healthy and fever-free today" },
 ];
 
+const WAIT_DAYS = 90;
+
+// Parses a "YYYY-MM-DD" value as a local calendar date (avoids UTC shifts).
+const parseLocalDate = (value) => {
+  const [y, m, d] = value.split("-").map(Number);
+  return new Date(y, m - 1, d);
+};
+
+const todayIso = () => {
+  const now = new Date();
+  const pad = (n) => String(n).padStart(2, "0");
+  return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+};
+
 // Interactive pre-check for the eligibility rules the registration form
 // enforces: four yes/no criteria with instant feedback and a direct CTA,
 // keyboard-first and screen-reader labeled (#176).
 export default function EligibilityCheck() {
   const [checked, setChecked] = useState({});
+  const [lastDonation, setLastDonation] = useState("");
 
   const yesCount = CRITERIA.filter((c) => checked[c.id]).length;
   const allYes = yesCount === CRITERIA.length;
   const started = yesCount > 0;
 
+  let nextEligible = null;
+  let eligibleToday = false;
+  if (lastDonation) {
+    const last = parseLocalDate(lastDonation);
+    nextEligible = new Date(last.getFullYear(), last.getMonth(), last.getDate() + WAIT_DAYS);
+    const now = new Date();
+    eligibleToday = nextEligible <= new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  }
+  const nextEligibleLabel = nextEligible?.toLocaleDateString(undefined, {
+    weekday: "long",
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
+
   const toggle = (id) => setChecked((prev) => ({ ...prev, [id]: !prev[id] }));
-  const reset = () => setChecked({});
+  const reset = () => {
+    setChecked({});
+    setLastDonation("");
+  };
 
   return (
     <div className="eligibility-check">
@@ -48,6 +81,24 @@ export default function EligibilityCheck() {
         })}
       </fieldset>
 
+      <div className="eligibility-date">
+        <label htmlFor="eligibility-last-donation">When did you last donate whole blood?</label>
+        <input
+          id="eligibility-last-donation"
+          type="date"
+          max={todayIso()}
+          value={lastDonation}
+          onChange={(e) => setLastDonation(e.target.value)}
+        />
+        {nextEligible && (
+          <p className="eligibility-next" role="status" aria-live="polite">
+            {eligibleToday
+              ? "Based on this date, you are already eligible to donate today."
+              : `Your Next Eligible Date is ${nextEligibleLabel}.`}
+          </p>
+        )}
+      </div>
+
       <div className="eligibility-result" role="status" aria-live="polite">
         {!started && (
           <p className="eligibility-note">
@@ -73,7 +124,7 @@ export default function EligibilityCheck() {
         type="button"
         className="btn btn-ghost eligibility-reset"
         onClick={reset}
-        disabled={!started}
+        disabled={!started && !lastDonation}
       >
         <RotateCcw size={14} aria-hidden="true" />
         Reset
