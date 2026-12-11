@@ -124,6 +124,30 @@ export default function DonorsPage() {
     }
   };
 
+  // One removable chip per active filter, so a single constraint can be dropped
+  // without losing the rest (clearing only that filter's state).
+  const activeFilterChips = [
+    selectedGroup !== "All" && {
+      key: "group",
+      label: `Blood type: ${selectedGroup}`,
+      spoken: `blood type filter ${selectedGroup}`,
+      onRemove: () => {
+        setSelectedGroup("All");
+        setIncludeCompatible(false);
+      },
+    },
+    searchCity.trim() && {
+      key: "city",
+      label: `City: ${searchCity.trim()}`,
+      spoken: `city filter ${searchCity.trim()}`,
+      onRemove: () => setSearchCity(""),
+    },
+    showAvailOnly && { key: "avail", label: "Available Only", spoken: "Available Only filter", onRemove: () => setShowAvailOnly(false) },
+    showRequestedOnly && { key: "requested", label: "Requested Only", spoken: "Requested Only filter", onRemove: () => setShowRequestedOnly(false) },
+    showSavedOnly && { key: "saved", label: "Saved", spoken: "Saved filter", onRemove: () => setShowSavedOnly(false) },
+    includeCompatible && { key: "compatible", label: "Include Compatible", spoken: "Include Compatible filter", onRemove: () => setIncludeCompatible(false) },
+  ].filter(Boolean);
+
   const clearFilters = () => {
     setSelectedGroup("All");
     setSearchCity("");
@@ -322,6 +346,25 @@ export default function DonorsPage() {
               );
             })}
           </div>
+
+          {/* Removable chips for each active filter */}
+          {activeFilterChips.length > 0 && (
+            <div className="active-filter-chips" role="group" aria-label="Active filters">
+              <span className="pills-label">Active:</span>
+              {activeFilterChips.map((chip) => (
+                <button
+                  key={chip.key}
+                  type="button"
+                  className="active-filter-chip"
+                  onClick={chip.onRemove}
+                  aria-label={`Remove ${chip.spoken}`}
+                >
+                  {chip.label}
+                  <X size={12} aria-hidden="true" />
+                </button>
+              ))}
+            </div>
+          )}
 
           {/* Results info */}
           <div className="results-bar" style={{ marginTop: "14px" }}>
