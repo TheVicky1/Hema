@@ -9,6 +9,7 @@ export default function ToastContainer() {
   // Per-toast dismiss timers, tracked so hovering a toast can pause the
   // auto-dismiss and reading it does not race the timer (#145).
   const timersRef = useRef(new Map());
+  const removalTimersRef = useRef(new Set());
 
   const dismiss = useCallback((id) => {
     const entry = timersRef.current.get(id);
@@ -17,7 +18,11 @@ export default function ToastContainer() {
       timersRef.current.delete(id);
     }
     setToasts((prev) => prev.map((t) => (t.id === id ? { ...t, exit: true } : t)));
-    setTimeout(() => setToasts((prev) => prev.filter((t) => t.id !== id)), 280);
+    const removalTimer = setTimeout(() => {
+      removalTimersRef.current.delete(removalTimer);
+      setToasts((prev) => prev.filter((t) => t.id !== id));
+    }, 280);
+    removalTimersRef.current.add(removalTimer);
   }, []);
 
   const scheduleDismiss = useCallback(
@@ -66,12 +71,15 @@ export default function ToastContainer() {
   useEffect(() => {
     setToastHandler(add);
     const timers = timersRef.current;
+    const removalTimers = removalTimersRef.current;
     return () => {
       setToastHandler(null);
       // Clear every pending dismissal so an unmounted toast's timer cannot
       // fire into a gone component state.
       for (const entry of timers.values()) clearTimeout(entry.timer);
       timers.clear();
+      for (const timer of removalTimers) clearTimeout(timer);
+      removalTimers.clear();
     };
   }, [add]);
 
@@ -90,6 +98,8 @@ export default function ToastContainer() {
           role="alert"
           onMouseEnter={() => pauseToast(t.id)}
           onMouseLeave={() => resumeToast(t.id)}
+          onFocus={() => pauseToast(t.id)}
+          onBlur={() => resumeToast(t.id)}
         >
           <div className={`toast-icon ${t.type}`}>
             {icons[t.type] ?? icons.info}
@@ -103,8 +113,8 @@ export default function ToastContainer() {
           </button>
           <div
             className="toast-progress"
-            style={{ animationDuration: `${t.duration ?? 4200}ms` }}
             aria-hidden="true"
+            style={{ animationDuration: `${t.duration ?? 4200}ms` }}
           />
         </div>
       ))}
