@@ -7,6 +7,7 @@ import WaveBackground from "../components/WaveBackground";
 import CompatibilityModal from "../components/CompatibilityModal";
 import EmergencyBanner from "../components/EmergencyBanner";
 import { buildFaqSchema } from "../utils/faqSchema";
+import { toggleAllFaqsState, toggleFaqState } from "../utils/faqToggles";
 import EligibilityCheck from "../components/EligibilityCheck";
 
 const steps = [
@@ -73,11 +74,11 @@ export default function HowItWorksPage() {
   const allFaqsOpen = openFaqs.size === faqs.length;
   // Single-open accordion: clicking an item opens it and closes the others.
   const toggleFaq = useCallback((index) => {
-    setOpenFaqs((prev) => (prev.has(index) ? new Set() : new Set([index])));
+    setOpenFaqs((prev) => toggleFaqState(prev, index));
   }, []);
   const toggleAllFaqs = useCallback(() => {
-    setOpenFaqs(allFaqsOpen ? new Set() : new Set(faqs.map((_, i) => i)));
-  }, [allFaqsOpen]);
+    setOpenFaqs((prev) => toggleAllFaqsState(prev, faqs.length));
+  }, []);
   const [compatOpen, setCompatOpen] = useState(false);
   const closeCompat = useCallback(() => setCompatOpen(false), []);
   const compatTriggerRef = useRef(null);
