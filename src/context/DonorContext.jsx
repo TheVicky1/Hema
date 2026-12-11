@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useCallback, useRef } from "react";
+import React, { useEffect, useState, useCallback, useRef, useMemo } from "react";
 import { addToast } from "../utils/toast";
 import { playSuccessChime } from "../utils/feedback";
 import { DonorContext } from "./context";
@@ -20,6 +20,17 @@ export function DonorProvider({ children }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [savedIds, setSavedIds] = useState(readSavedIds);
+
+  const donorsRef = useRef(donors);
+  const savedIdsRef = useRef(savedIds);
+
+  useEffect(() => {
+    donorsRef.current = donors;
+  }, [donors]);
+
+  useEffect(() => {
+    savedIdsRef.current = savedIds;
+  }, [savedIds]);
 
   useEffect(() => {
     try {
@@ -93,29 +104,29 @@ export function DonorProvider({ children }) {
   }, [startFetch]);
 
   const requestDonor = useCallback((id) => {
-    const donor = donors.find((d) => d.id === id);
+    const donor = donorsRef.current.find((d) => d.id === id);
     if (!donor || !donor.available || donor.requested) return;
     setDonors((prev) => prev.map((d) => d.id === id ? { ...d, requested: true } : d));
     // Sensory confirmation that the dispatch went out: a soft chime and a
     // 15 ms pulse, both silently skipped where unsupported (#67).
     playSuccessChime();
     addToast({ type: "success", title: "Request sent!", message: `Demonstration request to ${donor.name} recorded.`, duration: 4500 });
-  }, [donors]);
+  }, []); 
 
   const cancelRequest = useCallback((id) => {
-    const donor = donors.find((d) => d.id === id);
+    const donor = donorsRef.current.find((d) => d.id === id);
     setDonors((prev) => prev.map((d) => (d.id === id ? { ...d, requested: false } : d)));
     addToast({ type: "info", title: "Request cancelled", message: `Request to ${donor?.name} withdrawn.`, duration: 3500 });
-  }, [donors]);
+  }, []);
 
   const toggleSaveDonor = useCallback((id) => {
-    const donor = donors.find((d) => d.id === id);
-    const isSaved = savedIds.includes(id);
+    const donor = donorsRef.current.find((d) => d.id === id);
+    const isSaved = savedIdsRef.current.includes(id);
     setSavedIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
     addToast(isSaved
       ? { type: "info", title: "Removed from saved", message: `${donor?.name ?? "Donor"} removed from your shortlist.`, duration: 3000 }
       : { type: "success", title: "Donor saved", message: `${donor?.name ?? "Donor"} added to your shortlist.`, duration: 3000 });
-  }, [donors, savedIds]);
+  }, []);
 
   const addDonor = useCallback((donorData) => {
     const newDonor = {
@@ -135,8 +146,13 @@ export function DonorProvider({ children }) {
     setDonors((prev) => [newDonor, ...prev]);
   }, []);
 
+    const value = useMemo(
+      () => ({ donors, loading, error, retryFetch, requestDonor, cancelRequest, addDonor, savedIds, toggleSaveDonor }),
+      [donors, loading, error, retryFetch, requestDonor, cancelRequest, addDonor, savedIds, toggleSaveDonor]
+  );
+
   return (
-    <DonorContext.Provider value={{ donors, loading, error, retryFetch, requestDonor, cancelRequest, addDonor, savedIds, toggleSaveDonor }}>
+    <DonorContext.Provider value= {value}>
       {children}
     </DonorContext.Provider>
   );
