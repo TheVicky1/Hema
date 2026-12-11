@@ -117,6 +117,16 @@ export function DonorProvider({ children }) {
       : { type: "success", title: "Donor saved", message: `${donor?.name ?? "Donor"} added to your shortlist.`, duration: 3000 });
   }, [donors, savedIds]);
 
+  const clearSavedDonors = useCallback(() => {
+    setSavedIds([]);
+    try {
+      localStorage.setItem(SAVED_DONORS_KEY, "[]");
+    } catch {
+      // Ignore storage errors in restricted environments
+    }
+    addToast({ type: "info", title: "Saved list cleared", message: "All saved donors have been removed from your shortlist.", duration: 3000 });
+  }, []);
+
   const addDonor = useCallback((donorData) => {
     const newDonor = {
       id: Date.now(),
@@ -136,7 +146,7 @@ export function DonorProvider({ children }) {
   }, []);
 
   return (
-    <DonorContext.Provider value={{ donors, loading, error, retryFetch, requestDonor, cancelRequest, addDonor, savedIds, toggleSaveDonor }}>
+    <DonorContext.Provider value={{ donors, loading, error, retryFetch, requestDonor, cancelRequest, addDonor, savedIds, toggleSaveDonor, clearSavedDonors }}>
       {children}
     </DonorContext.Provider>
   );
