@@ -228,18 +228,21 @@ export default function DonorsPage() {
                 <option value="donations">Most Donations</option>
                 <option value="name">Name (A-Z)</option>
               </select>
-              {/* Available toggle */}
+              {/* Toggle Available Only on or off without changing other filters. */}
               <button
+                type="button"
                 className={`toggle-btn ${showAvailOnly ? "on" : ""}`}
-                onClick={() => setShowAvailOnly(!showAvailOnly)}
+                onClick={() => setShowAvailOnly((active) => !active)}
+                aria-pressed={showAvailOnly}
               >
                 <SlidersHorizontal size={14} />
                 {showAvailOnly ? "Available Only" : "Show All"}
               </button>
-              {/* Requested toggle */}
+              {/* Toggle Requested Only on or off. */}
               <button
+                type="button"
                 className={`toggle-btn ${showRequestedOnly ? "on" : ""}`}
-                onClick={() => setShowRequestedOnly(!showRequestedOnly)}
+                onClick={() => setShowRequestedOnly((active) => !active)}
                 aria-pressed={showRequestedOnly}
               >
                 Requested Only
@@ -257,19 +260,21 @@ export default function DonorsPage() {
                   Copy Request List
                 </button>
               )}
-              {/* Saved shortlist toggle */}
+              {/* Toggle the saved-donor shortlist filter on or off. */}
               <button
+                type="button"
                 className={`toggle-btn ${showSavedOnly ? "on" : ""}`}
-                onClick={() => setShowSavedOnly(!showSavedOnly)}
+                onClick={() => setShowSavedOnly((active) => !active)}
                 aria-pressed={showSavedOnly}
               >
                 Saved
                 <span className="badge badge-blood" style={{ marginLeft: "6px" }}>{savedCount}</span>
               </button>
-              {/* Compatible-donor toggle (only meaningful when a blood type is selected) */}
+              {/* Toggle compatible donors; this is disabled when All is selected. */}
               <button
+                type="button"
                 className={`toggle-btn ${includeCompatible ? "on" : ""}`}
-                onClick={() => setIncludeCompatible(!includeCompatible)}
+                onClick={() => setIncludeCompatible((active) => !active)}
                 disabled={selectedGroup === "All"}
                 aria-pressed={includeCompatible}
               >
@@ -308,10 +313,16 @@ export default function DonorsPage() {
               return (
                 <button
                   key={bg}
+                  type="button"
                   className={`pill ${selectedGroup === bg ? "active" : ""}`}
                   onClick={() => {
-                    setSelectedGroup(bg);
+                    // Clicking an active blood type returns to All.
+                    const isActive = selectedGroup === bg;
+                    setSelectedGroup(isActive ? "All" : bg);
+                    // Compatible donors require a specific blood type.
                     if (bg === "All") setIncludeCompatible(false);
+                    // Deselecting a blood type also removes its compatible filter.
+                    if (isActive) setIncludeCompatible(false);
                   }}
                   aria-pressed={selectedGroup === bg}
                   aria-label={loading ? spoken : `${spoken}, ${count} ${count === 1 ? "donor" : "donors"} available`}
@@ -354,6 +365,93 @@ export default function DonorsPage() {
               )}
             </div>
           </div>
+
+          {/* Show a removable chip for every active filter. */}
+          {(selectedGroup !== "All" ||
+            cityQuery ||
+            showAvailOnly ||
+            showRequestedOnly ||
+            showSavedOnly ||
+            includeCompatible) && (
+            <div className="active-filter-chips" role="group" aria-label="Active filters">
+              <span className="pills-label">Active:</span>
+              {selectedGroup !== "All" && (
+                <button
+                  type="button"
+                  className="active-filter-chip"
+                  onClick={() => {
+                    // Remove only the blood-type filter.
+                    setSelectedGroup("All");
+                    setIncludeCompatible(false);
+                  }}
+                  aria-label={`Remove blood type filter ${selectedGroup}`}
+                >
+                  Blood type: {selectedGroup}
+                  <X size={13} aria-hidden="true" />
+                </button>
+              )}
+              {cityQuery && (
+                <button
+                  type="button"
+                  className="active-filter-chip"
+                  // Remove only the city filter.
+                  onClick={() => setSearchCity("")}
+                  aria-label={`Remove city filter ${cityQuery}`}
+                >
+                  City: {cityQuery}
+                  <X size={13} aria-hidden="true" />
+                </button>
+              )}
+              {showAvailOnly && (
+                <button
+                  type="button"
+                  className="active-filter-chip"
+                  // Remove only the Available Only filter.
+                  onClick={() => setShowAvailOnly(false)}
+                  aria-label="Remove available only filter"
+                >
+                  Available Only
+                  <X size={13} aria-hidden="true" />
+                </button>
+              )}
+              {showRequestedOnly && (
+                <button
+                  type="button"
+                  className="active-filter-chip"
+                  // Remove only the Requested Only filter.
+                  onClick={() => setShowRequestedOnly(false)}
+                  aria-label="Remove requested only filter"
+                >
+                  Requested Only
+                  <X size={13} aria-hidden="true" />
+                </button>
+              )}
+              {showSavedOnly && (
+                <button
+                  type="button"
+                  className="active-filter-chip"
+                  // Remove only the saved-donor filter.
+                  onClick={() => setShowSavedOnly(false)}
+                  aria-label="Remove saved donors filter"
+                >
+                  Saved
+                  <X size={13} aria-hidden="true" />
+                </button>
+              )}
+              {includeCompatible && (
+                <button
+                  type="button"
+                  className="active-filter-chip"
+                  // Remove only the compatible-donor filter.
+                  onClick={() => setIncludeCompatible(false)}
+                  aria-label="Remove compatible donors filter"
+                >
+                  Include Compatible
+                  <X size={13} aria-hidden="true" />
+                </button>
+              )}
+            </div>
+          )}
         </div>
       </div>
 
