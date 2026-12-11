@@ -136,10 +136,10 @@ export default function DonorsPage() {
         setIncludeCompatible(false);
       },
     },
-    searchCity && {
+    searchCity.trim() && {
       key: "city",
-      label: `City: ${searchCity}`,
-      spoken: `city filter ${searchCity}`,
+      label: `City: ${searchCity.trim()}`,
+      spoken: `city filter ${searchCity.trim()}`,
       onRemove: () => setSearchCity(""),
     },
     showAvailOnly && { key: "avail", label: "Available Only", spoken: "Available Only filter", onRemove: () => setShowAvailOnly(false) },

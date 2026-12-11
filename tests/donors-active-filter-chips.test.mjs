@@ -31,3 +31,15 @@ test("active filter chip styles exist in App.css", () => {
     "Chip styles .active-filter-chips / .active-filter-chip are missing from App.css",
   );
 });
+
+test("city chip ignores whitespace-only input and focus-visible keeps an outline", () => {
+  assert.ok(
+    page.includes("searchCity.trim()"),
+    "City chip must trim whitespace-only searchCity input",
+  );
+  assert.match(
+    css,
+    /\.active-filter-chip:focus-visible\s*\{[^}]*outline:/,
+    ".active-filter-chip:focus-visible must define an explicit outline",
+  );
+});
