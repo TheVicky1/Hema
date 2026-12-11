@@ -257,6 +257,7 @@
   user-select: none;
   overflow: hidden;
   z-index: 0;
+  contain: layout style;
 }
 
 /* Soft ambient orbs */
@@ -881,6 +882,8 @@
   animation: fadeUp 0.4s var(--ease-out) both;
   position: relative;
   overflow: hidden;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 260px;
 }
 
 .donor-card::after {
@@ -1596,6 +1599,8 @@
   border-radius: var(--radius-lg);
   overflow: hidden;
   transition: all var(--transition-fast);
+  content-visibility: auto;
+  contain-intrinsic-size: auto 72px;
 }
 
 .faq-item:hover { border-color: var(--color-primary-border); }
@@ -1786,6 +1791,11 @@
 }
 
 @media print {
+  /* Print every donor card, not just the ones near the viewport. */
+  .donor-card {
+    content-visibility: visible;
+  }
+
   .navbar,
   .footer,
   .wave-bg,
