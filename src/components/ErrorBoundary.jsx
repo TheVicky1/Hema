@@ -24,7 +24,7 @@ export default class ErrorBoundary extends React.Component {
         <div className="error-boundary-card">
           <span className="error-boundary-icon" aria-hidden="true">⚠️</span>
           <h1>Something went wrong</h1>
-          <p>An unexpected error interrupted the app. Reloading usually fixes it.</p>
+          <p>An unexpected error occurred. Reload the page to try again.</p>
           <button
             type="button"
             className="btn btn-primary"

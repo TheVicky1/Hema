@@ -1328,12 +1328,19 @@
   animation-fill-mode: forwards;
 }
 
-.toast:hover .toast-progress { animation-play-state: paused; }
-
+.toast:hover .toast-progress,
+.toast:focus-within .toast-progress { animation-play-state: paused; }
 @keyframes toastProgress {
   from { transform: scaleX(1); }
   to   { transform: scaleX(0); }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .toast-progress { display: none; }
+  .toast,
+  .toast.exit { animation-duration: 0.01ms; }
+}
+
 
 .toast-icon {
   width: 32px; height: 32px;
@@ -2031,6 +2038,42 @@
 }
 
 .eligibility-success .btn { width: 100%; }
+
+.eligibility-date {
+  margin: 0 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.eligibility-date label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.eligibility-date input[type="date"] {
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 15px;
+  color: var(--color-text-primary);
+  background: var(--color-surface, transparent);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color-scheme: light dark;
+}
+
+.eligibility-date input[type="date"]:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.eligibility-next {
+  font-size: 14px;
+  color: var(--color-text-primary);
+  margin: 0;
+  line-height: 1.5;
+}
 
 .eligibility-reset {
   display: inline-flex;
