@@ -1,4 +1,6 @@
 import React from "react";
+import { useDocumentTitle } from "../hooks/useDocumentTitle";
+import { useCanonicalUrl } from "../hooks/useCanonicalUrl";
 import { Link } from "react-router-dom";
 import { Heart } from "lucide-react";
 import WaveBackground from "../components/WaveBackground";
@@ -36,6 +38,8 @@ const values = [
 ];
 
 export default function AboutPage() {
+  useDocumentTitle("About | HEMA - Blood Donor Finder", "Learn about HEMA, our mission to make finding blood donors fast and simple, and the values behind the platform.");
+  useCanonicalUrl("/about");
   return (
     <div className="page-wrapper">
       {/* About Hero */}

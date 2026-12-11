@@ -1,0 +1,45 @@
+export const LOCALE_STORAGE_KEY = "hema-locale";
+export const DEFAULT_LOCALE = "en";
+
+export const LOCALE_LABELS = {
+  en: "English",
+  hi: "हिन्दी",
+  es: "Español",
+};
+
+export const TRANSLATIONS = {
+  en: {
+    home: "Home",
+    findDonors: "Find Donors",
+    becomeDonor: "Become a Donor",
+    howItWorks: "How It Works",
+    about: "About",
+    heroTitle: "Connecting Lifesavers with Those in Critical Need",
+  },
+  hi: {
+    home: "होम",
+    findDonors: "रक्तदाता खोजें",
+    becomeDonor: "रक्तदाता बनें",
+    howItWorks: "यह कैसे काम करता है",
+    about: "हमारे बारे में",
+    heroTitle: "ज़रूरतमंदों को जीवनरक्षकों से जोड़ना",
+  },
+  es: {
+    home: "Inicio",
+    findDonors: "Buscar Donantes",
+    becomeDonor: "Ser Donante",
+    howItWorks: "Cómo Funciona",
+    about: "Acerca de",
+    heroTitle: "Conectando donantes con quienes más lo necesitan",
+  },
+};
+
+/** Returns the saved locale if it is supported, otherwise the default. */
+export function resolveLocale(value) {
+  return Object.prototype.hasOwnProperty.call(TRANSLATIONS, value) ? value : DEFAULT_LOCALE;
+}
+
+/** Looks up a key in the given locale, falling back to English. */
+export function translate(locale, key) {
+  return TRANSLATIONS[locale]?.[key] ?? TRANSLATIONS[DEFAULT_LOCALE][key] ?? key;
+}

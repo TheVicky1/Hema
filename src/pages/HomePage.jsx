@@ -1,9 +1,12 @@
 import React from "react";
+import { useDocumentTitle } from "../hooks/useDocumentTitle";
+import { useCanonicalUrl } from "../hooks/useCanonicalUrl";
 import { Link } from "react-router-dom";
 import { Heart, ChevronRight, Shield, Clock, Users } from "lucide-react";
 import { useDonors } from "../context/useDonors";
 import StatsBar from "../components/StatsBar";
 import WaveBackground from "../components/WaveBackground";
+import EmergencyBanner from "../components/EmergencyBanner";
 
 const steps = [
   {
@@ -31,8 +34,15 @@ export default function HomePage() {
   const available = donors.filter((d) => d.available).length;
   const bloodGroups = [...new Set(donors.map((d) => d.bloodGroup))].length;
 
+  useDocumentTitle("Home | HEMA - Blood Donor Finder", "Find blood donors near you instantly. Filter verified donors by blood type and city and send a request in one click.");
+  useCanonicalUrl("/");
   return (
     <div className="page-wrapper">
+      {/* Patient-safety note: emergencies belong with local services first (#146). */}
+      <div className="container" style={{ marginTop: 16 }}>
+        <EmergencyBanner />
+      </div>
+
       {/* Urgency Banner */}
       <div className="urgency-banner">
         <div className="urgency-banner-inner container">

@@ -1,5 +1,10 @@
 import React, { useState, useRef, useEffect, useMemo } from "react";
-import { Search, SlidersHorizontal, ChevronDown, X } from "lucide-react";
+import { useDocumentTitle } from "../hooks/useDocumentTitle";
+import { useCanonicalUrl } from "../hooks/useCanonicalUrl";
+import { useSearchParams } from "react-router-dom";
+import { Search, SlidersHorizontal, ChevronDown, X, Link2, Copy } from "lucide-react";
+import { addToast } from "../utils/toast";
+import { formatRequestedSummary } from "../utils/requestedSummary";
 import { useDonors } from "../context/useDonors";
 import { useDebounce } from "../hooks/useDebounce";
 import { getTopCities } from "../utils/topCities";
@@ -7,7 +12,9 @@ import DonorCard from "../components/DonorCard";
 import SkeletonCard from "../components/SkeletonCard";
 import DonorModal from "../components/DonorModal";
 import WaveBackground from "../components/WaveBackground";
-import { isCompatibleDonor } from "../utils/compatibility";
+import { compatibleHintFor, isCompatibleDonor } from "../utils/compatibility";
+import { isSearchFocusShortcut, isTypingTarget, handleSearchEscape } from "../utils/searchShortcut";
+import { countAvailableByGroup } from "../utils/donorCounts";
 
 const BLOOD_GROUPS = ["All", "A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
 const GROUP_STORAGE_KEY = "hema-selected-group";
@@ -18,20 +25,34 @@ const SORT_COMPARATORS = {
 };
 
 export default function DonorsPage() {
-  const { donors, loading, requestDonor, cancelRequest } = useDonors();
+  const { donors, loading, error, retryFetch, requestDonor, cancelRequest, savedIds, toggleSaveDonor } = useDonors();
+  const [searchParams, setSearchParams] = useSearchParams();
   const [selectedGroup, setSelectedGroup] = useState(() => {
     try {
+      // A ?group= query wins (the 404 page's quick chips land here, #188),
+      // then the saved preference.
+      const fromQuery = searchParams.get("group");
+      if (BLOOD_GROUPS.includes(fromQuery)) return fromQuery;
       const saved = sessionStorage.getItem(GROUP_STORAGE_KEY);
       return BLOOD_GROUPS.includes(saved) ? saved : "All";
     } catch {
       return "All";
     }
   });
-  const [searchCity, setSearchCity] = useState("");
-  const [showAvailOnly, setShowAvailOnly] = useState(false);
+  // Filters start from the URL so a shared link opens pre-filtered (#138).
+  const [searchCity, setSearchCity] = useState(() => searchParams.get("city") ?? "");
+  const [showAvailOnly, setShowAvailOnly] = useState(() => searchParams.get("avail") === "1");
   const [showRequestedOnly, setShowRequestedOnly] = useState(false);
+  const [showSavedOnly, setShowSavedOnly] = useState(false);
   const [sortBy, setSortBy] = useState("availability");
-  const [includeCompatible, setIncludeCompatible] = useState(false);
+  const [includeCompatible, setIncludeCompatible] = useState(() => {
+    try {
+      // ?compatible=1 comes from the CompatibilityModal "Find donors" CTA.
+      return new URLSearchParams(window.location.search).get("compatible") === "1";
+    } catch {
+      return false;
+    }
+  });
   const [selectedDonor, setSelectedDonor] = useState(null);
   const searchInputRef = useRef(null);
   const modalOpenRef = useRef(false);
@@ -40,6 +61,19 @@ export default function DonorsPage() {
   const topCities = useMemo(() => getTopCities(donors, 5), [donors]);
   // Clearing the search bypasses the debounce so results reset immediately.
   const cityQuery = searchCity === "" ? "" : debouncedCity;
+
+  // Filters live in the URL so a copied link reopens the same search (#138).
+  // Each change rewrites ?group=&city=&avail= in place — replace, not push, so
+  // browser Back returns to the previous page rather than replaying keystrokes —
+  // and an all-default set clears the query string entirely. The debounced
+  // cityQuery drives this so typing writes the URL once, not per keystroke.
+  useEffect(() => {
+    const params = {};
+    if (selectedGroup !== "All") params.group = selectedGroup;
+    if (cityQuery) params.city = cityQuery;
+    if (showAvailOnly) params.avail = "1";
+    setSearchParams(params, { replace: true });
+  }, [selectedGroup, cityQuery, showAvailOnly, setSearchParams]);
 
   useEffect(() => {
     modalOpenRef.current = selectedDonor !== null;
@@ -61,27 +95,69 @@ export default function DonorsPage() {
     .filter((d) => d.city.toLowerCase().includes(cityQuery.toLowerCase()))
     .filter((d) => !showAvailOnly || d.available)
     .filter((d) => !showRequestedOnly || d.requested)
+    .filter((d) => !showSavedOnly || savedIds.includes(d.id))
     .sort(SORT_COMPARATORS[sortBy]);
 
+  // Live count of available donors per blood group, shown on each type pill.
+  const availableByGroup = useMemo(() => countAvailableByGroup(donors, BLOOD_GROUPS), [donors]);
+
+  // Donor types included by "Include Compatible", listed in the same order as the type pills.
+  const compatibleHint = compatibleHintFor(selectedGroup, includeCompatible);
+
   const requestedCount = donors.filter((d) => d.requested).length;
+  const savedCount = donors.filter((d) => savedIds.includes(d.id)).length;
+
+  // One click copies every donor currently marked as requested, so the whole
+  // list can be pasted into a message to a hospital coordinator (#205).
+  const handleCopyRequestList = async () => {
+    if (!navigator.clipboard?.writeText) {
+      addToast({ type: "error", title: "Copy failed", message: "Clipboard access is not available here.", duration: 3000 });
+      return;
+    }
+    try {
+      const summary = formatRequestedSummary(donors);
+      await navigator.clipboard.writeText(summary);
+      const n = donors.filter((d) => d.requested).length;
+      addToast({ type: "success", title: "Copied!", message: `${n} requested donor${n === 1 ? "" : "s"} copied to clipboard.`, duration: 3000 });
+    } catch {
+      addToast({ type: "error", title: "Copy failed", message: "Please copy details manually.", duration: 3000 });
+    }
+  };
 
   const clearFilters = () => {
     setSelectedGroup("All");
     setSearchCity("");
     setShowAvailOnly(false);
     setShowRequestedOnly(false);
+    setShowSavedOnly(false);
     setSortBy("availability");
     setIncludeCompatible(false);
+    // Dropping the filters also drops them from the shared-URL state (#138).
+    setSearchParams({}, { replace: true });
   };
 
-  // "/" jumps to the city search, but never while typing or while the donor dialog is open.
+  // A filtered URL pasted into a chat reopens the exact search on the other
+  // side, so copying it is part of the feature (#138).
+  const handleCopySearchLink = async () => {
+    if (!navigator.clipboard?.writeText) {
+      addToast({ type: "error", title: "Copy failed", message: "Clipboard access is not available here.", duration: 3000 });
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      addToast({ type: "success", title: "Link copied", message: "This filtered search link is ready to share.", duration: 3000 });
+    } catch {
+      addToast({ type: "error", title: "Copy failed", message: "Please copy the address bar link manually.", duration: 3000 });
+    }
+  };
+
+  // "/" or Ctrl+K / Cmd+K jumps to the city search, but never while typing or while the donor dialog is open.
   useEffect(() => {
     const handleKeyDown = (event) => {
-      if (event.key !== "/") return;
+      if (!isSearchFocusShortcut(event)) return;
       // Keep keyboard focus inside the aria-modal dialog while a donor is selected.
       if (modalOpenRef.current) return;
-      const tag = document.activeElement?.tagName;
-      if (tag === "INPUT" || tag === "TEXTAREA" || document.activeElement?.isContentEditable) return;
+      if (isTypingTarget(document.activeElement)) return;
       event.preventDefault();
       searchInputRef.current?.focus();
     };
@@ -89,6 +165,8 @@ export default function DonorsPage() {
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, []);
 
+  useDocumentTitle("Find Blood Donors | HEMA - Blood Donor Finder", "Search and filter available blood donors by blood group and city on HEMA.");
+  useCanonicalUrl("/donors");
   return (
     <div className="page-wrapper">
       {/* Page Hero */}
@@ -119,8 +197,12 @@ export default function DonorsPage() {
                   placeholder="Search by city…"
                   value={searchCity}
                   onChange={(e) => setSearchCity(e.target.value)}
+                  onKeyDown={(e) => handleSearchEscape(e, searchCity, () => setSearchCity(""))}
                   aria-label="Search by city"
                 />
+                {!searchCity && (
+                  <kbd className="search-kbd" aria-hidden="true">/</kbd>
+                )}
                 {searchCity && (
                   <button
                     className="search-clear"
@@ -163,6 +245,27 @@ export default function DonorsPage() {
                 Requested Only
                 {requestedCount > 0 && <span className="badge badge-blood" style={{ marginLeft: "6px" }}>{requestedCount}</span>}
               </button>
+              {/* Copy the whole requested list to share it */}
+              {requestedCount > 0 && (
+                <button
+                  type="button"
+                  className="toggle-btn"
+                  onClick={handleCopyRequestList}
+                  aria-label="Copy requested donor list"
+                >
+                  <Copy size={14} style={{ marginRight: "6px" }} />
+                  Copy Request List
+                </button>
+              )}
+              {/* Saved shortlist toggle */}
+              <button
+                className={`toggle-btn ${showSavedOnly ? "on" : ""}`}
+                onClick={() => setShowSavedOnly(!showSavedOnly)}
+                aria-pressed={showSavedOnly}
+              >
+                Saved
+                <span className="badge badge-blood" style={{ marginLeft: "6px" }}>{savedCount}</span>
+              </button>
               {/* Compatible-donor toggle (only meaningful when a blood type is selected) */}
               <button
                 className={`toggle-btn ${includeCompatible ? "on" : ""}`}
@@ -199,19 +302,25 @@ export default function DonorsPage() {
           {/* Blood type pills */}
           <div className="blood-pills" role="group" aria-label="Filter by blood type">
             <span className="pills-label">Type:</span>
-            {BLOOD_GROUPS.map((bg) => (
-              <button
-                key={bg}
-                className={`pill ${selectedGroup === bg ? "active" : ""}`}
-                onClick={() => {
-                  setSelectedGroup(bg);
-                  if (bg === "All") setIncludeCompatible(false);
-                }}
-                aria-pressed={selectedGroup === bg}
-              >
-                {bg}
-              </button>
-            ))}
+            {BLOOD_GROUPS.map((bg) => {
+              const count = availableByGroup[bg];
+              const spoken = bg === "All" ? "All blood types" : bg.replace("+", " positive").replace("-", " negative");
+              return (
+                <button
+                  key={bg}
+                  className={`pill ${selectedGroup === bg ? "active" : ""}`}
+                  onClick={() => {
+                    setSelectedGroup(bg);
+                    if (bg === "All") setIncludeCompatible(false);
+                  }}
+                  aria-pressed={selectedGroup === bg}
+                  aria-label={loading ? spoken : `${spoken}, ${count} ${count === 1 ? "donor" : "donors"} available`}
+                >
+                  {bg}
+                  {!loading && <span className="pill-count" aria-hidden="true">{count}</span>}
+                </button>
+              );
+            })}
           </div>
 
           {/* Results info */}
@@ -222,12 +331,28 @@ export default function DonorsPage() {
               {cityQuery && <> · City contains <strong>"{cityQuery}"</strong></>}
               {showAvailOnly && <> · <strong>Available only</strong></>}
               {showRequestedOnly && <> · <strong>Requested only</strong></>}
+              {showSavedOnly && <> · <strong>Saved only</strong></>}
             </p>
-            {(selectedGroup !== "All" || searchCity || showAvailOnly || showRequestedOnly || includeCompatible) && (
-              <button className="btn btn-ghost" style={{ padding: "5px 14px", fontSize: "12px" }} onClick={clearFilters}>
-                Clear filters
+            {/* Announced politely so screen-reader users hear which donor types were added. */}
+            <p className="compat-hint" aria-live="polite">
+              {compatibleHint && <>Showing compatible donors for {selectedGroup}: {compatibleHint}</>}
+            </p>
+            <div className="results-actions" style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
+              <button
+                className="btn btn-ghost"
+                style={{ padding: "5px 14px", fontSize: "12px" }}
+                onClick={handleCopySearchLink}
+                aria-label="Copy a shareable link to these filtered results"
+              >
+                <Link2 size={13} aria-hidden="true" style={{ marginRight: "5px" }} />
+                Copy Search Link
               </button>
-            )}
+              {(selectedGroup !== "All" || searchCity || showAvailOnly || showRequestedOnly || showSavedOnly || includeCompatible) && (
+                <button className="btn btn-ghost" style={{ padding: "5px 14px", fontSize: "12px" }} onClick={clearFilters}>
+                  Clear filters
+                </button>
+              )}
+            </div>
           </div>
         </div>
       </div>
@@ -235,9 +360,23 @@ export default function DonorsPage() {
       {/* Grid */}
       <section className="donors-section">
         <div className="container">
-          <div className="donor-grid">
+          <div className="donor-grid" aria-busy={loading}>
             {loading ? (
-              Array.from({ length: 9 }).map((_, i) => <SkeletonCard key={i} />)
+              <>
+                <span className="sr-only" role="status">Loading donors…</span>
+                {Array.from({ length: 9 }).map((_, i) => <SkeletonCard key={i} />)}
+              </>
+            ) : error && donors.length === 0 ? (
+              <div className="empty-state" role="alert">
+                <span className="empty-icon">⚠️</span>
+                <h3>Couldn't load donors</h3>
+                <p>Check your connection — the donor list failed to load.</p>
+                <div className="empty-state-actions">
+                  <button type="button" className="btn btn-primary" onClick={retryFetch}>
+                    Retry Connection
+                  </button>
+                </div>
+              </div>
             ) : filtered.length === 0 ? (
               <div className="empty-state">
                 <span className="empty-icon">🔍</span>
@@ -279,6 +418,8 @@ export default function DonorsPage() {
                   onRequest={requestDonor}
                   onCancel={cancelRequest}
                   onViewDetails={setSelectedDonor}
+                  isSaved={savedIds.includes(donor.id)}
+                  onToggleSave={toggleSaveDonor}
                   style={{ animationDelay: `${Math.min(i * 35, 280)}ms` }}
                 />
               ))
