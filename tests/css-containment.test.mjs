@@ -11,9 +11,32 @@ import { readFileSync } from "node:fs";
 
 const css = readFileSync(new URL("../src/App.css", import.meta.url), "utf8");
 
-// Print rules are excluded from the screen cascade and checked separately.
-const printMatch = css.match(/@media print\s*\{([\s\S]*?)\n\}/);
-const screenCss = css.replace(/@media print\s*\{[\s\S]*?\n\}/, "");
+// Ignore examples in comments, then separate every print block from the
+// screen cascade and combine their contents for the print assertions.
+const uncommentedCss = css.replace(/\/\*[\s\S]*?\*\//g, "");
+const printRule = /@media\s+print\s*\{/g;
+let screenCss = "";
+let printCss = "";
+let cursor = 0;
+
+for (const match of uncommentedCss.matchAll(printRule)) {
+  const openBrace = match.index + match[0].lastIndexOf("{");
+  let depth = 1;
+  let closeBrace = openBrace + 1;
+
+  while (depth > 0 && closeBrace < uncommentedCss.length) {
+    if (uncommentedCss[closeBrace] === "{") depth++;
+    if (uncommentedCss[closeBrace] === "}") depth--;
+    closeBrace++;
+  }
+
+  assert.equal(depth, 0, "@media print block must be closed");
+  screenCss += uncommentedCss.slice(cursor, match.index);
+  printCss += `${uncommentedCss.slice(openBrace + 1, closeBrace - 1)}\n`;
+  cursor = closeBrace;
+}
+
+screenCss += uncommentedCss.slice(cursor);
 
 // Last-wins declarations for `selector` across all rules in `source`.
 function declarations(source, selector) {
@@ -47,8 +70,8 @@ test("wave background isolates layout and style", () => {
 });
 
 test("print styles reset content-visibility on donor cards", () => {
-  assert.ok(printMatch, "@media print block is missing from App.css");
-  const printDonor = declarations(printMatch[1], ".donor-card");
+  assert.ok(printCss, "@media print block is missing from App.css");
+  const printDonor = declarations(printCss, ".donor-card");
   assert.equal(
     printDonor.get("content-visibility"),
     "visible",
