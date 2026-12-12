@@ -290,7 +290,7 @@ export default function DonorsPage() {
                 Saved
                 <span className="badge badge-blood" style={{ marginLeft: "6px" }}>{savedCount}</span>
               </button>
-              {savedCount > 0 && (
+              {savedIds.length > 0 && (
                 <button
                   type="button"
                   className="toggle-btn"

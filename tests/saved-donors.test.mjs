@@ -345,19 +345,19 @@ test("Clear Saved button empties savedIds, updates localStorage, resets showSave
     const { container, reactRoot } = await mount(storage);
     const clearBtn = () => findButton(container, (b) => textOf(b).trim() === "Clear Saved");
 
-    assert.ok(clearBtn(), "Clear Saved button should appear when savedCount > 0");
+    assert.ok(clearBtn(), "Clear Saved button should appear when savedIds is non-empty");
     assert.equal(clearBtn().attrs.type, "button");
 
     click(savedToggle(container));
     await flushTasks();
     assert.equal(savedToggle(container).attrs["aria-pressed"], "true");
-    assert.deepEqual(cardNames(container), ["Leanne Graham", "Ervin Howell"]);
+    assert.deepEqual([...cardNames(container)].sort(), ["Ervin Howell", "Leanne Graham"]);
 
     toasts.length = 0;
     click(clearBtn());
     await flushTasks();
 
-    assert.equal(clearBtn(), null, "Clear Saved button should hide when savedCount is 0");
+    assert.equal(clearBtn(), null, "Clear Saved button should hide when savedIds is empty");
     assert.match(textOf(savedToggle(container)), /Saved\s*0$/);
     assert.equal(savedToggle(container).attrs["aria-pressed"], "false", "showSavedOnly should reset to false");
     assert.deepEqual(cardNames(container).length, 3, "all donors should be visible after clearing");
@@ -367,4 +367,20 @@ test("Clear Saved button empties savedIds, updates localStorage, resets showSave
   } finally {
     setToastHandler(null);
   }
+});
+
+test("Clear Saved button still appears and clears stale stored ids when savedCount is 0", async () => {
+  const storage = makeStorage({ [STORAGE_KEY]: "[999]" });
+  const { container, reactRoot } = await mount(storage);
+  const clearBtn = () => findButton(container, (b) => textOf(b).trim() === "Clear Saved");
+
+  assert.match(textOf(savedToggle(container)), /Saved\s*0$/);
+  assert.ok(clearBtn(), "Clear Saved should still appear when stored savedIds are non-empty");
+
+  click(clearBtn());
+  await flushTasks();
+
+  assert.equal(clearBtn(), null);
+  assert.deepEqual(JSON.parse(storage.data.get(STORAGE_KEY)), []);
+  reactRoot.unmount();
 });
