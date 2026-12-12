@@ -77,6 +77,37 @@ test("whitespace-only and padded filter values fall back or are trimmed", () => 
   );
 });
 
+test("includeCompatible describes donors compatible with the recipient group", () => {
+  assert.deepEqual(
+    buildDonorsPageMeta({ selectedGroup: "A+", includeCompatible: true }),
+    {
+      title: "Blood Donors Compatible with A+ | HEMA - Blood Donor Finder",
+      description: "Find blood donors compatible with A+ on HEMA.",
+    },
+  );
+  assert.deepEqual(
+    buildDonorsPageMeta({
+      selectedGroup: "A+",
+      cityQuery: "Mumbai",
+      showAvailOnly: true,
+      includeCompatible: true,
+    }),
+    {
+      title: "Available Blood Donors Compatible with A+ in Mumbai | HEMA - Blood Donor Finder",
+      description: "Find available blood donors compatible with A+ in Mumbai on HEMA.",
+    },
+  );
+  // Disabled compatibility mode (or "All") keeps the exact-group wording.
+  assert.equal(
+    buildDonorsPageMeta({ selectedGroup: "A+", includeCompatible: false }).title,
+    "A+ Blood Donors | HEMA - Blood Donor Finder",
+  );
+  assert.deepEqual(
+    buildDonorsPageMeta({ selectedGroup: "All", includeCompatible: true }),
+    DEFAULT_META,
+  );
+});
+
 test("DonorsPage feeds the computed meta to useDocumentTitle", () => {
   const page = readFileSync(new URL("../src/pages/DonorsPage.jsx", import.meta.url), "utf8");
   assert.ok(
@@ -85,8 +116,15 @@ test("DonorsPage feeds the computed meta to useDocumentTitle", () => {
   );
   assert.match(
     page,
-    /buildDonorsPageMeta\(\{\s*selectedGroup,\s*cityQuery,\s*showAvailOnly\s*\}\)/,
-    "DonorsPage must build meta from selectedGroup, cityQuery, and showAvailOnly",
+    /buildDonorsPageMeta\(\{\s*selectedGroup,\s*cityQuery,\s*showAvailOnly,\s*includeCompatible\s*\}\)/,
+    "DonorsPage must build meta from selectedGroup, cityQuery, showAvailOnly, and includeCompatible",
+  );
+  // The shared city query is trimmed once, so filtering, URL state, and
+  // metadata agree on padded / whitespace-only input.
+  assert.match(
+    page,
+    /const cityQuery = searchCity\.trim\(\) === "" \? "" : debouncedCity\.trim\(\);/,
+    "DonorsPage must normalize cityQuery by trimming the debounced value",
   );
   assert.ok(
     page.includes("useDocumentTitle(title, description)"),

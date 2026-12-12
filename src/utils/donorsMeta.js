@@ -9,24 +9,32 @@ const DEFAULT_DESCRIPTION =
 const SITE_SUFFIX = "HEMA - Blood Donor Finder";
 
 export function buildDonorsPageMeta(filters = {}) {
-  const { selectedGroup, cityQuery, showAvailOnly } = filters ?? {};
+  const { selectedGroup, cityQuery, showAvailOnly, includeCompatible } = filters ?? {};
 
   const group = typeof selectedGroup === "string" ? selectedGroup.trim() : "";
   const hasGroup = group !== "" && group.toLowerCase() !== "all";
   const city = typeof cityQuery === "string" ? cityQuery.trim() : "";
   const hasCity = city !== "";
   const availableOnly = Boolean(showAvailOnly);
+  // Compatibility mode only changes the wording when a specific recipient
+  // group is selected; with "All" there is no recipient group to be
+  // compatible with, so keep the exact/default wording.
+  const compatibleWithGroup = hasGroup && Boolean(includeCompatible);
 
   if (!hasGroup && !hasCity && !availableOnly) {
     return { title: DEFAULT_TITLE, description: DEFAULT_DESCRIPTION };
   }
 
-  const titleSubject =
-    `${availableOnly ? "Available " : ""}${hasGroup ? `${group} ` : ""}Blood Donors` +
-    (hasCity ? ` in ${city}` : "");
-  const descriptionSubject =
-    `${availableOnly ? "available " : ""}${hasGroup ? `${group} ` : ""}blood donors` +
-    (hasCity ? ` in ${city}` : "");
+  const titleSubject = compatibleWithGroup
+    ? `${availableOnly ? "Available " : ""}Blood Donors Compatible with ${group}` +
+      (hasCity ? ` in ${city}` : "")
+    : `${availableOnly ? "Available " : ""}${hasGroup ? `${group} ` : ""}Blood Donors` +
+      (hasCity ? ` in ${city}` : "");
+  const descriptionSubject = compatibleWithGroup
+    ? `${availableOnly ? "available " : ""}blood donors compatible with ${group}` +
+      (hasCity ? ` in ${city}` : "")
+    : `${availableOnly ? "available " : ""}${hasGroup ? `${group} ` : ""}blood donors` +
+      (hasCity ? ` in ${city}` : "");
 
   return {
     title: `${titleSubject} | ${SITE_SUFFIX}`,
