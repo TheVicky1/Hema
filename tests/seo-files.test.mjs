@@ -29,6 +29,15 @@ test("public/robots.txt allows crawlers and points to the sitemap on the canonic
   );
 });
 
+test("index.html includes resource hints for the donor data origin", () => {
+  const html = readFileSync(read("index.html"), "utf8");
+  const context = readFileSync(read("src/context/DonorContext.jsx"), "utf8");
+  const source = context.match(/fetch\("(https?:\/\/[^/"]+)\//)?.[1];
+  assert.ok(source, "DonorContext has no donor data origin");
+  assert.ok(html.includes(`<link rel="dns-prefetch" href="${source}"`));
+  assert.ok(html.includes(`<link rel="preconnect" href="${source}" crossorigin`));
+});
+
 test("public/sitemap.xml lists every public route on the canonical origin", () => {
   assert.ok(existsSync(read("public/sitemap.xml")), "public/sitemap.xml is missing");
   const xml = readFileSync(read("public/sitemap.xml"), "utf8");
