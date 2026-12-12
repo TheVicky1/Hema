@@ -743,6 +743,41 @@
   letter-spacing: -0.01em;
 }
 
+.active-filter-chips {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.active-filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 600;
+  font-family: var(--font-sans);
+  border: 1.5px solid var(--color-primary);
+  background: var(--color-primary-subtle);
+  color: var(--color-primary);
+  cursor: pointer;
+  line-height: 1;
+}
+
+.active-filter-chip:hover,
+.active-filter-chip:focus-visible {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.active-filter-chip:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
 .pill-count {
   margin-left: 6px;
   font-size: 11px;
@@ -1298,12 +1333,19 @@
   animation-fill-mode: forwards;
 }
 
-.toast:hover .toast-progress { animation-play-state: paused; }
-
+.toast:hover .toast-progress,
+.toast:focus-within .toast-progress { animation-play-state: paused; }
 @keyframes toastProgress {
   from { transform: scaleX(1); }
   to   { transform: scaleX(0); }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .toast-progress { display: none; }
+  .toast,
+  .toast.exit { animation-duration: 0.01ms; }
+}
+
 
 .toast-icon {
   width: 32px; height: 32px;
@@ -2002,6 +2044,42 @@
 
 .eligibility-success .btn { width: 100%; }
 
+.eligibility-date {
+  margin: 0 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.eligibility-date label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.eligibility-date input[type="date"] {
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 15px;
+  color: var(--color-text-primary);
+  background: var(--color-surface, transparent);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color-scheme: light dark;
+}
+
+.eligibility-date input[type="date"]:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.eligibility-next {
+  font-size: 14px;
+  color: var(--color-text-primary);
+  margin: 0;
+  line-height: 1.5;
+}
+
 .eligibility-reset {
   display: inline-flex;
   align-items: center;
@@ -2114,4 +2192,28 @@ main:focus {
   justify-content: center;
   padding: 5px 10px;
   font-size: 12px;
+}
+
+.form-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.form-actions .form-submit {
+  flex: 1;
+  width: auto;
+  margin-top: 0;
+}
+
+@media (max-width: 540px) {
+  .form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .form-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
 }

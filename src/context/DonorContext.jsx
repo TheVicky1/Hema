@@ -111,7 +111,7 @@ export function DonorProvider({ children }) {
     // 15 ms pulse, both silently skipped where unsupported (#67).
     playSuccessChime();
     addToast({ type: "success", title: "Request sent!", message: `Demonstration request to ${donor.name} recorded.`, duration: 4500 });
-  }, []); 
+  }, []);
 
   const cancelRequest = useCallback((id) => {
     const donor = donorsRef.current.find((d) => d.id === id);
@@ -126,6 +126,16 @@ export function DonorProvider({ children }) {
     addToast(isSaved
       ? { type: "info", title: "Removed from saved", message: `${donor?.name ?? "Donor"} removed from your shortlist.`, duration: 3000 }
       : { type: "success", title: "Donor saved", message: `${donor?.name ?? "Donor"} added to your shortlist.`, duration: 3000 });
+  }, []);
+
+  const clearSavedDonors = useCallback(() => {
+    setSavedIds([]);
+    try {
+      localStorage.setItem(SAVED_DONORS_KEY, "[]");
+    } catch {
+      // Ignore storage errors in restricted environments
+    }
+    addToast({ type: "info", title: "Saved list cleared", message: "All saved donors have been removed from your shortlist.", duration: 3000 });
   }, []);
 
   const addDonor = useCallback((donorData) => {
@@ -146,13 +156,13 @@ export function DonorProvider({ children }) {
     setDonors((prev) => [newDonor, ...prev]);
   }, []);
 
-    const value = useMemo(
-      () => ({ donors, loading, error, retryFetch, requestDonor, cancelRequest, addDonor, savedIds, toggleSaveDonor }),
-      [donors, loading, error, retryFetch, requestDonor, cancelRequest, addDonor, savedIds, toggleSaveDonor]
+  const value = useMemo(
+    () => ({ donors, loading, error, retryFetch, requestDonor, cancelRequest, addDonor, savedIds, toggleSaveDonor, clearSavedDonors }),
+    [donors, loading, error, retryFetch, requestDonor, cancelRequest, addDonor, savedIds, toggleSaveDonor, clearSavedDonors]
   );
 
   return (
-    <DonorContext.Provider value= {value}>
+    <DonorContext.Provider value={value}>
       {children}
     </DonorContext.Provider>
   );
