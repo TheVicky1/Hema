@@ -24,8 +24,12 @@ const SORT_COMPARATORS = {
   name: (a, b) => a.name.localeCompare(b.name),
 };
 
+const CARD_STYLES = Array.from({ length: 9 }, (_, i) => ({
+  animationDelay: `${i * 35}ms`,
+}));
+
 export default function DonorsPage() {
-  const { donors, loading, error, retryFetch, requestDonor, cancelRequest, savedIds, toggleSaveDonor } = useDonors();
+  const { donors, loading, error, retryFetch, requestDonor, cancelRequest, savedIds, toggleSaveDonor, clearSavedDonors } = useDonors();
   const [searchParams, setSearchParams] = useSearchParams();
   const [selectedGroup, setSelectedGroup] = useState(() => {
     try {
@@ -87,16 +91,20 @@ export default function DonorsPage() {
     }
   }, [selectedGroup]);
 
-  const filtered = donors
-    .filter((d) =>
-      selectedGroup === "All" ||
-      (includeCompatible ? isCompatibleDonor(selectedGroup, d.bloodGroup) : d.bloodGroup === selectedGroup)
-    )
-    .filter((d) => d.city.toLowerCase().includes(cityQuery.toLowerCase()))
-    .filter((d) => !showAvailOnly || d.available)
-    .filter((d) => !showRequestedOnly || d.requested)
-    .filter((d) => !showSavedOnly || savedIds.includes(d.id))
-    .sort(SORT_COMPARATORS[sortBy]);
+  const filtered = useMemo(
+    () =>
+      donors
+        .filter((d) =>
+          selectedGroup === "All" ||
+          (includeCompatible ? isCompatibleDonor(selectedGroup, d.bloodGroup) : d.bloodGroup === selectedGroup)
+        )
+        .filter((d) => d.city.toLowerCase().includes(cityQuery.toLowerCase()))
+        .filter((d) => !showAvailOnly || d.available)
+        .filter((d) => !showRequestedOnly || d.requested)
+        .filter((d) => !showSavedOnly || savedIds.includes(d.id))
+        .sort(SORT_COMPARATORS[sortBy]),
+    [donors, selectedGroup, includeCompatible, cityQuery, showAvailOnly, showRequestedOnly, showSavedOnly, savedIds, sortBy]
+  );
 
   // Live count of available donors per blood group, shown on each type pill.
   const availableByGroup = useMemo(() => countAvailableByGroup(donors, BLOOD_GROUPS), [donors]);
@@ -123,6 +131,30 @@ export default function DonorsPage() {
       addToast({ type: "error", title: "Copy failed", message: "Please copy details manually.", duration: 3000 });
     }
   };
+
+  // One removable chip per active filter, so a single constraint can be dropped
+  // without losing the rest (clearing only that filter's state).
+  const activeFilterChips = [
+    selectedGroup !== "All" && {
+      key: "group",
+      label: `Blood type: ${selectedGroup}`,
+      spoken: `blood type filter ${selectedGroup}`,
+      onRemove: () => {
+        setSelectedGroup("All");
+        setIncludeCompatible(false);
+      },
+    },
+    searchCity.trim() && {
+      key: "city",
+      label: `City: ${searchCity.trim()}`,
+      spoken: `city filter ${searchCity.trim()}`,
+      onRemove: () => setSearchCity(""),
+    },
+    showAvailOnly && { key: "avail", label: "Available Only", spoken: "Available Only filter", onRemove: () => setShowAvailOnly(false) },
+    showRequestedOnly && { key: "requested", label: "Requested Only", spoken: "Requested Only filter", onRemove: () => setShowRequestedOnly(false) },
+    showSavedOnly && { key: "saved", label: "Saved", spoken: "Saved filter", onRemove: () => setShowSavedOnly(false) },
+    includeCompatible && { key: "compatible", label: "Include Compatible", spoken: "Include Compatible filter", onRemove: () => setIncludeCompatible(false) },
+  ].filter(Boolean);
 
   const clearFilters = () => {
     setSelectedGroup("All");
@@ -266,6 +298,19 @@ export default function DonorsPage() {
                 Saved
                 <span className="badge badge-blood" style={{ marginLeft: "6px" }}>{savedCount}</span>
               </button>
+              {savedIds.length > 0 && (
+                <button
+                  type="button"
+                  className="toggle-btn"
+                  onClick={() => {
+                    clearSavedDonors();
+                    setShowSavedOnly(false);
+                  }}
+                  aria-label="Clear saved shortlist"
+                >
+                  Clear Saved
+                </button>
+              )}
               {/* Compatible-donor toggle (only meaningful when a blood type is selected) */}
               <button
                 className={`toggle-btn ${includeCompatible ? "on" : ""}`}
@@ -322,6 +367,25 @@ export default function DonorsPage() {
               );
             })}
           </div>
+
+          {/* Removable chips for each active filter */}
+          {activeFilterChips.length > 0 && (
+            <div className="active-filter-chips" role="group" aria-label="Active filters">
+              <span className="pills-label">Active:</span>
+              {activeFilterChips.map((chip) => (
+                <button
+                  key={chip.key}
+                  type="button"
+                  className="active-filter-chip"
+                  onClick={chip.onRemove}
+                  aria-label={`Remove ${chip.spoken}`}
+                >
+                  {chip.label}
+                  <X size={12} aria-hidden="true" />
+                </button>
+              ))}
+            </div>
+          )}
 
           {/* Results info */}
           <div className="results-bar" style={{ marginTop: "14px" }}>
@@ -420,7 +484,7 @@ export default function DonorsPage() {
                   onViewDetails={setSelectedDonor}
                   isSaved={savedIds.includes(donor.id)}
                   onToggleSave={toggleSaveDonor}
-                  style={{ animationDelay: `${Math.min(i * 35, 280)}ms` }}
+                  style={CARD_STYLES[Math.min(i, CARD_STYLES.length - 1)]}
                 />
               ))
             )}

@@ -1,9 +1,10 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { useCanonicalUrl } from "../hooks/useCanonicalUrl";
 import { Link } from "react-router-dom";
 import { Heart } from "lucide-react";
 import WaveBackground from "../components/WaveBackground";
+import { buildOrganizationSchema, injectJsonLd } from "../utils/structuredData";
 
 const mission = [
   {
@@ -40,6 +41,9 @@ const values = [
 export default function AboutPage() {
   useDocumentTitle("About | HEMA - Blood Donor Finder", "Learn about HEMA, our mission to make finding blood donors fast and simple, and the values behind the platform.");
   useCanonicalUrl("/about");
+
+  // Organization structured data for entity recognition (issue #270).
+  useEffect(() => injectJsonLd(buildOrganizationSchema(), "hema-organization"), []);
   return (
     <div className="page-wrapper">
       {/* About Hero */}

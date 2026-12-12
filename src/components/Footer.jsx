@@ -2,6 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { Heart } from "lucide-react";
 import HemaLogo from "./HemaLogo";
+import { prefetchRoute } from "../utils/routePrefetch";
 
 const COLS = [
   {
@@ -66,7 +67,14 @@ export default function Footer() {
                         {l.label}
                       </a>
                     ) : (
-                      <Link to={l.to} className="footer-link">{l.label}</Link>
+                      <Link
+                        to={l.to}
+                        className="footer-link"
+                        onMouseEnter={() => prefetchRoute(l.to)}
+                        onFocus={() => prefetchRoute(l.to)}
+                      >
+                        {l.label}
+                      </Link>
                     )}
                   </li>
                 ))}

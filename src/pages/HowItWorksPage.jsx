@@ -7,6 +7,7 @@ import WaveBackground from "../components/WaveBackground";
 import CompatibilityModal from "../components/CompatibilityModal";
 import EmergencyBanner from "../components/EmergencyBanner";
 import { buildFaqSchema } from "../utils/faqSchema";
+import { toggleAllFaqsState, toggleFaqState } from "../utils/faqToggles";
 import EligibilityCheck from "../components/EligibilityCheck";
 
 const steps = [
@@ -69,7 +70,15 @@ const faqs = [
 ];
 
 export default function HowItWorksPage() {
-  const [openFaq, setOpenFaq] = useState(null);
+  const [openFaqs, setOpenFaqs] = useState(() => new Set());
+  const allFaqsOpen = openFaqs.size === faqs.length;
+  // Single-open accordion: clicking an item opens it and closes the others.
+  const toggleFaq = useCallback((index) => {
+    setOpenFaqs((prev) => toggleFaqState(prev, index));
+  }, []);
+  const toggleAllFaqs = useCallback(() => {
+    setOpenFaqs((prev) => toggleAllFaqsState(prev, faqs.length));
+  }, []);
   const [compatOpen, setCompatOpen] = useState(false);
   const closeCompat = useCallback(() => setCompatOpen(false), []);
   const compatTriggerRef = useRef(null);
@@ -211,22 +220,32 @@ export default function HowItWorksPage() {
             <h2 className="section-title">Frequently asked questions</h2>
           </div>
 
+          <div style={{ maxWidth: "720px", margin: "0 auto", display: "flex", justifyContent: "flex-end", marginBottom: 12 }}>
+            <button type="button" className="btn btn-ghost" onClick={toggleAllFaqs}>
+              {allFaqsOpen ? "Collapse All" : "Expand All"}
+            </button>
+          </div>
+
           <div className="faq-list" style={{ maxWidth: "720px", margin: "0 auto" }}>
-            {faqs.map((f, i) => (
-              <div className={`faq-item ${openFaq === i ? "open" : ""}`} key={i}>
+            {faqs.map((f, i) => {
+              const isOpen = openFaqs.has(i);
+              return (
+              <div className={`faq-item ${isOpen ? "open" : ""}`} key={i}>
                 <button
+                  type="button"
                   className="faq-question"
-                  onClick={() => setOpenFaq(openFaq === i ? null : i)}
-                  aria-expanded={openFaq === i}
+                  onClick={() => toggleFaq(i)}
+                  aria-expanded={isOpen}
                 >
                   {f.q}
                   <ChevronDown size={18} className="faq-chevron" />
                 </button>
-                {openFaq === i && (
+                {isOpen && (
                   <div className="faq-answer">{f.a}</div>
                 )}
               </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>

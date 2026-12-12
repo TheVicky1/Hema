@@ -45,11 +45,19 @@ const benefits = [
   },
 ];
 
+const INITIAL_FORM = {
+  name: "",
+  email: "",
+  phone: "",
+  city: "",
+  bloodGroup: "",
+  availability: "available",
+  message: "",
+  eligible: false,
+};
+
 export default function BecomeDonorPage() {
-  const [form, setForm] = useState({
-    name: "", email: "", phone: "", city: "", bloodGroup: "", availability: "available", message: "",
-    eligible: false,
-  });
+  const [form, setForm] = useState({ ...INITIAL_FORM });
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [errors, setErrors] = useState({});
@@ -81,6 +89,25 @@ export default function BecomeDonorPage() {
   const set = (k, v) => {
     setForm((p) => ({ ...p, [k]: v }));
     if (errors[k]) setErrors((p) => { const n = { ...p }; delete n[k]; return n; });
+  };
+
+  const hasFormChanges =
+    Object.keys(errors).length > 0 ||
+    Object.keys(INITIAL_FORM).some((k) => form[k] !== INITIAL_FORM[k]);
+
+  const resetForm = () => {
+    setForm({ ...INITIAL_FORM });
+    setErrors({});
+  };
+
+  const handleReset = () => {
+    resetForm();
+    addToast({
+      type: "info",
+      title: "Form Reset",
+      message: "All form fields have been cleared.",
+      duration: 3000,
+    });
   };
 
   useDocumentTitle("Become a Donor | HEMA - Blood Donor Finder", "Register as a blood donor on HEMA and help patients in your community find you when they need blood.");
@@ -139,7 +166,7 @@ export default function BecomeDonorPage() {
                     <Link to="/donors" className="btn btn-ghost" style={{ padding: "12px", justifyContent: "center" }}>
                       Browse Other Donors
                     </Link>
-                    <button className="btn btn-ghost" onClick={() => { setSubmitted(false); setForm({ name: "", email: "", phone: "", city: "", bloodGroup: "", availability: "available", message: "", eligible: false }); }}>
+                    <button type="button" className="btn btn-ghost" onClick={() => { setSubmitted(false); resetForm(); }}>
                       Register Another
                     </button>
                   </div>
@@ -217,9 +244,19 @@ export default function BecomeDonorPage() {
                   </div>
                   {errors.eligible && <p id="err-eligible" className="form-error" style={{ fontSize: "13px", color: "#E11D48", marginTop: "4px" }}>{errors.eligible}</p>}
 
-                  <button type="submit" className="btn btn-primary form-submit" disabled={loading}>
-                    {loading ? "Registering…" : "Register as Donor"}
-                  </button>
+                  <div className="form-actions">
+                    <button
+                      type="button"
+                      className="btn btn-ghost"
+                      onClick={handleReset}
+                      disabled={loading || !hasFormChanges}
+                    >
+                      Reset Form
+                    </button>
+                    <button type="submit" className="btn btn-primary form-submit" disabled={loading}>
+                      {loading ? "Registering…" : "Register as Donor"}
+                    </button>
+                  </div>
 
                   <p style={{ fontSize: "12px", color: "var(--color-text-muted)", textAlign: "center", marginTop: "14px", lineHeight: "1.5" }}>
                     Your information is kept private and only shared when a request is sent.

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { useCanonicalUrl } from "../hooks/useCanonicalUrl";
 import { Link } from "react-router-dom";
@@ -7,6 +7,7 @@ import { useDonors } from "../context/useDonors";
 import StatsBar from "../components/StatsBar";
 import WaveBackground from "../components/WaveBackground";
 import EmergencyBanner from "../components/EmergencyBanner";
+import { buildWebSiteSchema, injectJsonLd } from "../utils/structuredData";
 
 const steps = [
   {
@@ -36,6 +37,9 @@ export default function HomePage() {
 
   useDocumentTitle("Home | HEMA - Blood Donor Finder", "Find blood donors near you instantly. Filter verified donors by blood type and city and send a request in one click.");
   useCanonicalUrl("/");
+
+  // WebSite structured data with a SearchAction for sitelinks search box (issue #270).
+  useEffect(() => injectJsonLd(buildWebSiteSchema(), "hema-website"), []);
   return (
     <div className="page-wrapper">
       {/* Patient-safety note: emergencies belong with local services first (#146). */}
