@@ -1,6 +1,6 @@
 import React from "react";
 
-export default function SkeletonCard() {
+function SkeletonCard() {
   return (
     <div className="skeleton-card" aria-hidden="true">
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "14px" }}>
@@ -16,3 +16,6 @@ export default function SkeletonCard() {
     </div>
   );
 }
+
+
+export default React.memo(SkeletonCard);

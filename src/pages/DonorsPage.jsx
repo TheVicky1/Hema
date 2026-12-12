@@ -24,8 +24,12 @@ const SORT_COMPARATORS = {
   name: (a, b) => a.name.localeCompare(b.name),
 };
 
+const CARD_STYLES = Array.from({ length: 9 }, (_, i) => ({
+  animationDelay: `${i * 35}ms`,
+}));
+
 export default function DonorsPage() {
-  const { donors, loading, error, retryFetch, requestDonor, cancelRequest, savedIds, toggleSaveDonor } = useDonors();
+  const { donors, loading, error, retryFetch, requestDonor, cancelRequest, savedIds, toggleSaveDonor, clearSavedDonors } = useDonors();
   const [searchParams, setSearchParams] = useSearchParams();
   const [selectedGroup, setSelectedGroup] = useState(() => {
     try {
@@ -87,16 +91,20 @@ export default function DonorsPage() {
     }
   }, [selectedGroup]);
 
-  const filtered = donors
-    .filter((d) =>
-      selectedGroup === "All" ||
-      (includeCompatible ? isCompatibleDonor(selectedGroup, d.bloodGroup) : d.bloodGroup === selectedGroup)
-    )
-    .filter((d) => d.city.toLowerCase().includes(cityQuery.toLowerCase()))
-    .filter((d) => !showAvailOnly || d.available)
-    .filter((d) => !showRequestedOnly || d.requested)
-    .filter((d) => !showSavedOnly || savedIds.includes(d.id))
-    .sort(SORT_COMPARATORS[sortBy]);
+  const filtered = useMemo(
+    () =>
+      donors
+        .filter((d) =>
+          selectedGroup === "All" ||
+          (includeCompatible ? isCompatibleDonor(selectedGroup, d.bloodGroup) : d.bloodGroup === selectedGroup)
+        )
+        .filter((d) => d.city.toLowerCase().includes(cityQuery.toLowerCase()))
+        .filter((d) => !showAvailOnly || d.available)
+        .filter((d) => !showRequestedOnly || d.requested)
+        .filter((d) => !showSavedOnly || savedIds.includes(d.id))
+        .sort(SORT_COMPARATORS[sortBy]),
+    [donors, selectedGroup, includeCompatible, cityQuery, showAvailOnly, showRequestedOnly, showSavedOnly, savedIds, sortBy]
+  );
 
   // Live count of available donors per blood group, shown on each type pill.
   const availableByGroup = useMemo(() => countAvailableByGroup(donors, BLOOD_GROUPS), [donors]);
@@ -290,6 +298,19 @@ export default function DonorsPage() {
                 Saved
                 <span className="badge badge-blood" style={{ marginLeft: "6px" }}>{savedCount}</span>
               </button>
+              {savedIds.length > 0 && (
+                <button
+                  type="button"
+                  className="toggle-btn"
+                  onClick={() => {
+                    clearSavedDonors();
+                    setShowSavedOnly(false);
+                  }}
+                  aria-label="Clear saved shortlist"
+                >
+                  Clear Saved
+                </button>
+              )}
               {/* Compatible-donor toggle (only meaningful when a blood type is selected) */}
               <button
                 className={`toggle-btn ${includeCompatible ? "on" : ""}`}
@@ -463,7 +484,7 @@ export default function DonorsPage() {
                   onViewDetails={setSelectedDonor}
                   isSaved={savedIds.includes(donor.id)}
                   onToggleSave={toggleSaveDonor}
-                  style={{ animationDelay: `${Math.min(i * 35, 280)}ms` }}
+                  style={CARD_STYLES[Math.min(i, CARD_STYLES.length - 1)]}
                 />
               ))
             )}
