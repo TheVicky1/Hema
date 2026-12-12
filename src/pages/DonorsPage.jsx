@@ -15,6 +15,7 @@ import WaveBackground from "../components/WaveBackground";
 import { compatibleHintFor, isCompatibleDonor } from "../utils/compatibility";
 import { isSearchFocusShortcut, isTypingTarget, handleSearchEscape } from "../utils/searchShortcut";
 import { countAvailableByGroup } from "../utils/donorCounts";
+import { buildDonorsPageMeta } from "../utils/donorsMeta";
 
 const BLOOD_GROUPS = ["All", "A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
 const GROUP_STORAGE_KEY = "hema-selected-group";
@@ -63,8 +64,11 @@ export default function DonorsPage() {
   const debouncedCity = useDebounce(searchCity, 150);
   // Top 5 cities by donor count, offered as one-tap filter chips.
   const topCities = useMemo(() => getTopCities(donors, 5), [donors]);
-  // Clearing the search bypasses the debounce so results reset immediately.
-  const cityQuery = searchCity === "" ? "" : debouncedCity;
+  // Clearing (or whitespace-only) the search bypasses the debounce so
+  // results reset immediately. Normalize once here — trimmed — so filtering,
+  // URL state, and metadata all consume the same value: "  Mumbai  " matches
+  // a donor in "Mumbai" instead of being rejected for its padding.
+  const cityQuery = searchCity.trim() === "" ? "" : debouncedCity.trim();
 
   // Filters live in the URL so a copied link reopens the same search (#138).
   // Each change rewrites ?group=&city=&avail= in place — replace, not push, so
@@ -197,7 +201,10 @@ export default function DonorsPage() {
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, []);
 
-  useDocumentTitle("Find Blood Donors | HEMA - Blood Donor Finder", "Search and filter available blood donors by blood group and city on HEMA.");
+  // Filter-aware title/description so shared or bookmarked filtered URLs
+  // (e.g. ?group=O-&city=Mumbai&avail=1) read clearly in tabs and search results.
+  const { title, description } = buildDonorsPageMeta({ selectedGroup, cityQuery, showAvailOnly, includeCompatible });
+  useDocumentTitle(title, description);
   useCanonicalUrl("/donors");
   return (
     <div className="page-wrapper">
