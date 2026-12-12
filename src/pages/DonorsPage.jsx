@@ -25,7 +25,7 @@ const SORT_COMPARATORS = {
 };
 
 export default function DonorsPage() {
-  const { donors, loading, error, retryFetch, requestDonor, cancelRequest, savedIds, toggleSaveDonor } = useDonors();
+  const { donors, loading, error, retryFetch, requestDonor, cancelRequest, savedIds, toggleSaveDonor, clearSavedDonors } = useDonors();
   const [searchParams, setSearchParams] = useSearchParams();
   const [selectedGroup, setSelectedGroup] = useState(() => {
     try {
@@ -290,6 +290,19 @@ export default function DonorsPage() {
                 Saved
                 <span className="badge badge-blood" style={{ marginLeft: "6px" }}>{savedCount}</span>
               </button>
+              {savedIds.length > 0 && (
+                <button
+                  type="button"
+                  className="toggle-btn"
+                  onClick={() => {
+                    clearSavedDonors();
+                    setShowSavedOnly(false);
+                  }}
+                  aria-label="Clear saved shortlist"
+                >
+                  Clear Saved
+                </button>
+              )}
               {/* Compatible-donor toggle (only meaningful when a blood type is selected) */}
               <button
                 className={`toggle-btn ${includeCompatible ? "on" : ""}`}
