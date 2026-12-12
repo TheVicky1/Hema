@@ -8,6 +8,7 @@ import {
   resolveLocale,
   translate,
 } from "../utils/translations";
+import { prefetchRoute } from "../utils/routePrefetch";
 
 const NAV_LINKS = [
   { to: "/",             labelKey: "home",         end: true },
@@ -87,6 +88,8 @@ export default function Navbar({ darkMode, setDarkMode, liveCount }) {
                   key={to}
                   to={to}
                   end={end}
+                  onMouseEnter={() => prefetchRoute(to)}
+                  onFocus={() => prefetchRoute(to)}
                   className={({ isActive }) =>
                     `nav-link${isActive ? " nav-link-active" : ""}`
                   }
