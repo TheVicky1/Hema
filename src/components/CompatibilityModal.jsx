@@ -126,6 +126,7 @@ export default function CompatibilityModal({ onClose, returnFocusRef }) {
       role="dialog"
       aria-modal="true"
       aria-labelledby="compat-title"
+      aria-describedby="compat-modal-desc"
     >
       <div className="modal compat-modal" ref={modalRef}>
         <div className="modal-header">
@@ -176,7 +177,7 @@ export default function CompatibilityModal({ onClose, returnFocusRef }) {
             </section>
           </div>
 
-          <div className="modal-note compat-note">
+          <div className="modal-note compat-note" id="compat-modal-desc">
             This shows <strong>red blood cell</strong> compatibility only. Plasma and platelet rules differ.
             Always confirm with a doctor or blood bank.
           </div>
