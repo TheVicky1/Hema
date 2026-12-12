@@ -17,6 +17,7 @@ import { createRoot } from "react-dom/client";
 import { MemoryRouter } from "react-router-dom";
 import { DonorProvider } from "./src/context/DonorContext.jsx";
 import { DonorContext } from "./src/context/context.js";
+import { setToastHandler } from "./src/utils/toast.js";
 import DonorsPage from "./src/pages/DonorsPage.jsx";
 function Capture({ onContext }) {
   const context = useContext(DonorContext);
@@ -24,7 +25,7 @@ function Capture({ onContext }) {
   return createElement(DonorsPage);
 }
 
-export { createElement, createRoot, MemoryRouter, DonorProvider, Capture };
+export { createElement, createRoot, MemoryRouter, DonorProvider, Capture, setToastHandler };
 `;
 
 const { outputFiles } = await build({
@@ -35,7 +36,7 @@ const { outputFiles } = await build({
   define: { "process.env.NODE_ENV": '"production"' },
   logLevel: "silent",
 });
-const { createElement, createRoot, MemoryRouter, DonorProvider, Capture } = await import(
+const { createElement, createRoot, MemoryRouter, DonorProvider, Capture, setToastHandler } = await import(
   "data:text/javascript;base64," + Buffer.from(outputFiles[0].text).toString("base64")
 );
 
@@ -333,5 +334,53 @@ test("blood type pills hide counts while loading and render updated available do
   assert.equal(pill("All").attrs["aria-label"], "All blood types, 3 donors available");
   assert.equal(textOf(pill("A+")), "A+2");
   assert.equal(pill("A+").attrs["aria-label"], "A positive, 2 donors available");
+  reactRoot.unmount();
+});
+
+test("Clear Saved button empties savedIds, updates localStorage, resets showSavedOnly, and shows an info toast", async () => {
+  const toasts = [];
+  setToastHandler((toast) => toasts.push(toast));
+  try {
+    const storage = makeStorage({ [STORAGE_KEY]: "[1, 2]" });
+    const { container, reactRoot } = await mount(storage);
+    const clearBtn = () => findButton(container, (b) => textOf(b).trim() === "Clear Saved");
+
+    assert.ok(clearBtn(), "Clear Saved button should appear when savedIds is non-empty");
+    assert.equal(clearBtn().attrs.type, "button");
+
+    click(savedToggle(container));
+    await flushTasks();
+    assert.equal(savedToggle(container).attrs["aria-pressed"], "true");
+    assert.deepEqual([...cardNames(container)].sort(), ["Ervin Howell", "Leanne Graham"]);
+
+    toasts.length = 0;
+    click(clearBtn());
+    await flushTasks();
+
+    assert.equal(clearBtn(), null, "Clear Saved button should hide when savedIds is empty");
+    assert.match(textOf(savedToggle(container)), /Saved\s*0$/);
+    assert.equal(savedToggle(container).attrs["aria-pressed"], "false", "showSavedOnly should reset to false");
+    assert.deepEqual(cardNames(container).length, 3, "all donors should be visible after clearing");
+    assert.deepEqual(JSON.parse(storage.data.get(STORAGE_KEY)), [], "localStorage shortlist should be cleared");
+    assert.equal(toasts.some((t) => t.type === "info"), true, "clearing shortlist should show an info toast");
+    reactRoot.unmount();
+  } finally {
+    setToastHandler(null);
+  }
+});
+
+test("Clear Saved button still appears and clears stale stored ids when savedCount is 0", async () => {
+  const storage = makeStorage({ [STORAGE_KEY]: "[999]" });
+  const { container, reactRoot } = await mount(storage);
+  const clearBtn = () => findButton(container, (b) => textOf(b).trim() === "Clear Saved");
+
+  assert.match(textOf(savedToggle(container)), /Saved\s*0$/);
+  assert.ok(clearBtn(), "Clear Saved should still appear when stored savedIds are non-empty");
+
+  click(clearBtn());
+  await flushTasks();
+
+  assert.equal(clearBtn(), null);
+  assert.deepEqual(JSON.parse(storage.data.get(STORAGE_KEY)), []);
   reactRoot.unmount();
 });
