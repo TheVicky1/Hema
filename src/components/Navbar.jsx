@@ -5,6 +5,7 @@ import HemaLogo from "./HemaLogo";
 import {
   LOCALE_LABELS,
   LOCALE_STORAGE_KEY,
+  applyDocumentLang,
   resolveLocale,
   translate,
 } from "../utils/translations";
@@ -29,8 +30,9 @@ export default function Navbar({ darkMode, setDarkMode, liveCount }) {
     }
   });
 
-  /* Persist the chosen language */
+  /* Persist the chosen language and keep the document language in sync */
   useEffect(() => {
+    applyDocumentLang(locale);
     try {
       localStorage.setItem(LOCALE_STORAGE_KEY, locale);
     } catch {
