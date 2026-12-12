@@ -22,7 +22,8 @@ async function copyDonorSummary(donor) {
   }
 }
 
-export default function DonorCard({ donor, onRequest, onCancel, onViewDetails, isSaved = false, onToggleSave, style }) {
+
+function DonorCard({ donor, onRequest, onCancel, onViewDetails, isSaved = false, onToggleSave, style }) {
   const handleCardKeyDown = (e) => {
     if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
@@ -120,3 +121,5 @@ export default function DonorCard({ donor, onRequest, onCancel, onViewDetails, i
     </article>
   );
 }
+
+export default React.memo(DonorCard);
