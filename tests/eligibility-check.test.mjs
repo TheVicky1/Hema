@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import path from "node:path";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+// Bundle JSX for node:test and mount the real component without a DOM dependency.
 const harness = `
 import { createElement } from "react";
 import { createRoot } from "react-dom/client";
@@ -27,6 +28,7 @@ const { createElement, createRoot, MemoryRouter, EligibilityCheck } = await impo
   "data:text/javascript;base64," + Buffer.from(outputFiles[0].text).toString("base64")
 );
 
+// Provide the DOM APIs ReactDOM needs for this component's controls and events.
 class FakeNode {
   constructor(nodeType, nodeName, text) {
     this.nodeType = nodeType;
@@ -134,6 +136,7 @@ function dispatch(node, type) {
     preventDefault() { this.defaultPrevented = true; },
     stopPropagation() { this.cancelBubble = true; },
   };
+  // React delegates synthetic events from the root, so bubble through ancestors.
   for (let current = node; current && !event.cancelBubble; current = current.parentNode) {
     for (const listener of current.listeners[type] ?? []) listener(event);
   }
@@ -161,6 +164,7 @@ async function mount() {
 
 async function select(container, index) {
   const checkbox = checkboxes(container)[index];
+  // Mirror the browser's checkbox toggle before dispatching its click event.
   checkbox.checked = !checkbox.checked;
   dispatch(checkbox, "click");
   await flush();
