@@ -45,7 +45,13 @@ function DonorCard({ donor, onRequest, onCancel, onViewDetails, isSaved = false,
         <div className="donor-avatar">{getInitials(donor.name)}</div>
         <div className="donor-badges">
           {donor.isNew && <span className="badge badge-new">New</span>}
-          <span className="badge badge-blood">{donor.bloodGroup}</span>
+          <span
+            className="badge badge-blood"
+            title={`Blood group: ${donor.bloodGroup}`}
+            aria-label={`Blood group: ${donor.bloodGroup}`}
+          >
+            {donor.bloodGroup}
+          </span>
           <span className={`badge ${donor.available ? "badge-available" : "badge-unavailable"}`}>
             {donor.available ? "Available" : "Unavailable"}
           </span>
@@ -53,8 +59,12 @@ function DonorCard({ donor, onRequest, onCancel, onViewDetails, isSaved = false,
       </div>
 
       <div className="donor-name">{donor.name}</div>
-      <div className="donor-city">
-        <MapPin size={13} />
+      <div
+        className="donor-city"
+        title={`Located in ${donor.city}`}
+        aria-label={`Located in ${donor.city}`}
+      >
+        <MapPin size={13} aria-hidden="true" />
         {donor.city}
       </div>
 
