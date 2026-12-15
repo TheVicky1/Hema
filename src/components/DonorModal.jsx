@@ -1,6 +1,7 @@
-import React, { useEffect, useRef } from "react";
-import { X, MapPin, CheckCircle2, Copy, Printer } from "lucide-react";
+import React, { useEffect, useRef, useState } from "react";
+import { X, MapPin, CheckCircle2, Copy, Printer, Share2 } from "lucide-react";
 import { addToast } from "../utils/toast";
+import { shareBloodRequest } from "../utils/shareBloodRequest";
 
 function getInitials(name) {
   return name.split(" ").slice(0, 2).map((n) => n[0]).join("").toUpperCase();
@@ -9,6 +10,7 @@ function getInitials(name) {
 export default function DonorModal({ donor, onClose, onRequest, onCancel }) {
   const closeRef = useRef(null);
   const modalRef = useRef(null);
+  const [shareLinks, setShareLinks] = useState(null);
 
   // Everything a keyboard user can reach inside the dialog, in DOM order.
   const focusables = () =>
@@ -28,6 +30,11 @@ export default function DonorModal({ donor, onClose, onRequest, onCancel }) {
     } catch {
       addToast({ type: "error", title: "Copy failed", message: "Please copy details manually.", duration: 3000 });
     }
+  };
+
+  const handleShareRequest = async () => {
+    const result = await shareBloodRequest(donor);
+    setShareLinks(result.type === "fallback" ? result.urls : null);
   };
 
   useEffect(() => {
@@ -119,13 +126,27 @@ export default function DonorModal({ donor, onClose, onRequest, onCancel }) {
           <div className="modal-note">
             In this demonstration platform, clicking <strong>Send Request</strong> records an in-memory request for your active session and displays a confirmation toast.
           </div>
+          {shareLinks && (
+            <div className="modal-share-options" role="group" aria-label="Share options">
+              <a className="btn btn-ghost" href={shareLinks.whatsapp} target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp">
+                WhatsApp
+              </a>
+              <a className="btn btn-ghost" href={shareLinks.x} target="_blank" rel="noopener noreferrer" aria-label="Share on X">
+                X
+              </a>
+            </div>
+          )}
         </div>
 
-        <div className="modal-footer">
+        <div className="modal-footer donor-modal-footer">
           <button className="btn btn-ghost" onClick={onClose}>Cancel</button>
           <button type="button" className="btn btn-ghost" onClick={handleCopySummary} aria-label="Copy donor summary">
             <Copy size={14} style={{ marginRight: "6px" }} />
             Copy Info
+          </button>
+          <button type="button" className="btn btn-ghost" onClick={handleShareRequest} aria-label="Share blood request">
+            <Share2 size={14} style={{ marginRight: "6px" }} />
+            Share Request
           </button>
           <button type="button" className="btn btn-ghost" onClick={() => window.print()} aria-label="Print donor summary">
             <Printer size={14} style={{ marginRight: "6px" }} />
