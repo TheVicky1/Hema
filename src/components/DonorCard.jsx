@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { MapPin, CheckCircle2, Copy, Eye, Bookmark, Share2 } from "lucide-react";
 import { addToast } from "../utils/toast";
 import { shareBloodRequest } from "../utils/shareBloodRequest";
@@ -26,6 +26,11 @@ async function copyDonorSummary(donor) {
 
 function DonorCard({ donor, onRequest, onCancel, onViewDetails, isSaved = false, onToggleSave, style }) {
   const [shareLinks, setShareLinks] = useState(null);
+  const firstShareLink = useRef(null);
+
+  useEffect(() => {
+    if (shareLinks) firstShareLink.current?.focus();
+  }, [shareLinks]);
 
   const handleCardKeyDown = (e) => {
     if (e.key === "Enter" || e.key === " ") {
@@ -144,7 +149,7 @@ function DonorCard({ donor, onRequest, onCancel, onViewDetails, isSaved = false,
           onClick={(event) => event.stopPropagation()}
           onKeyDown={(event) => event.stopPropagation()}
         >
-          <a className="btn btn-ghost" href={shareLinks.whatsapp} target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp">
+          <a ref={firstShareLink} className="btn btn-ghost" href={shareLinks.whatsapp} target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp">
             WhatsApp
           </a>
           <a className="btn btn-ghost" href={shareLinks.x} target="_blank" rel="noopener noreferrer" aria-label="Share on X">

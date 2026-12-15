@@ -11,6 +11,11 @@ export default function DonorModal({ donor, onClose, onRequest, onCancel }) {
   const closeRef = useRef(null);
   const modalRef = useRef(null);
   const [shareLinks, setShareLinks] = useState(null);
+  const firstShareLink = useRef(null);
+
+  useEffect(() => {
+    if (shareLinks) firstShareLink.current?.focus();
+  }, [shareLinks]);
 
   // Everything a keyboard user can reach inside the dialog, in DOM order.
   const focusables = () =>
@@ -128,7 +133,7 @@ export default function DonorModal({ donor, onClose, onRequest, onCancel }) {
           </div>
           {shareLinks && (
             <div className="modal-share-options" role="group" aria-label="Share options">
-              <a className="btn btn-ghost" href={shareLinks.whatsapp} target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp">
+              <a ref={firstShareLink} className="btn btn-ghost" href={shareLinks.whatsapp} target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp">
                 WhatsApp
               </a>
               <a className="btn btn-ghost" href={shareLinks.x} target="_blank" rel="noopener noreferrer" aria-label="Share on X">

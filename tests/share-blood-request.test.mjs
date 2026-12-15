@@ -45,11 +45,13 @@ test("returns prefilled WhatsApp and X links when native sharing is unavailable"
 });
 
 test("falls back when the browser cannot share this payload", async () => {
+  let shareCalled = false;
   const result = await shareBloodRequest(donor, {
-    browserNavigator: { canShare: () => false, share: async () => assert.fail("share should not run") },
+    browserNavigator: { canShare: () => false, share: async () => { shareCalled = true; } },
     pageUrl,
   });
 
+  assert.equal(shareCalled, false);
   assert.equal(result.type, "fallback");
 });
 
