@@ -43,3 +43,12 @@ export function resolveLocale(value) {
 export function translate(locale, key) {
   return TRANSLATIONS[locale]?.[key] ?? TRANSLATIONS[DEFAULT_LOCALE][key] ?? key;
 }
+
+/** Syncs document.documentElement.lang with the resolved locale when available. */
+export function syncDocumentLang(locale) {
+  const resolved = resolveLocale(locale);
+  if (typeof document !== "undefined" && document.documentElement) {
+    document.documentElement.lang = resolved;
+  }
+  return resolved;
+}

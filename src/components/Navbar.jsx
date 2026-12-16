@@ -7,6 +7,7 @@ import {
   LOCALE_STORAGE_KEY,
   resolveLocale,
   translate,
+  syncDocumentLang
 } from "../utils/translations";
 
 const NAV_LINKS = [
@@ -28,8 +29,9 @@ export default function Navbar({ darkMode, setDarkMode, liveCount }) {
     }
   });
 
-  /* Persist the chosen language */
+  /* Persist the chosen language and sync <html lang> */
   useEffect(() => {
+    syncDocumentLang(locale);
     try {
       localStorage.setItem(LOCALE_STORAGE_KEY, locale);
     } catch {
