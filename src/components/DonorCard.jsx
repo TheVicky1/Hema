@@ -1,6 +1,7 @@
-import React from "react";
-import { MapPin, CheckCircle2, Copy, Eye, Bookmark } from "lucide-react";
+import React, { useEffect, useRef, useState } from "react";
+import { MapPin, CheckCircle2, Copy, Eye, Bookmark, Share2 } from "lucide-react";
 import { addToast } from "../utils/toast";
+import { shareBloodRequest } from "../utils/shareBloodRequest";
 
 function getInitials(name) {
   return name.split(" ").slice(0, 2).map((n) => n[0]).join("").toUpperCase();
@@ -24,11 +25,24 @@ async function copyDonorSummary(donor) {
 
 
 function DonorCard({ donor, onRequest, onCancel, onViewDetails, isSaved = false, onToggleSave, style }) {
+  const [shareLinks, setShareLinks] = useState(null);
+  const firstShareLink = useRef(null);
+
+  useEffect(() => {
+    if (shareLinks) firstShareLink.current?.focus();
+  }, [shareLinks]);
+
   const handleCardKeyDown = (e) => {
     if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
       onViewDetails(donor);
     }
+  };
+
+  const handleShareRequest = async (event) => {
+    event.stopPropagation();
+    const result = await shareBloodRequest(donor);
+    setShareLinks(result.type === "fallback" ? result.urls : null);
   };
 
   return (
@@ -97,6 +111,15 @@ function DonorCard({ donor, onRequest, onCancel, onViewDetails, isSaved = false,
         >
           <Copy size={14} />
         </button>
+        <button
+          type="button"
+          className="btn btn-ghost donor-card-share"
+          onClick={handleShareRequest}
+          aria-label={`Share request for ${donor.name}`}
+          title="Share request"
+        >
+          <Share2 size={14} />
+        </button>
         {onToggleSave && (
           <button
             type="button"
@@ -118,6 +141,22 @@ function DonorCard({ donor, onRequest, onCancel, onViewDetails, isSaved = false,
           <Eye size={15} />
         </button>
       </div>
+      {shareLinks && (
+        <div
+          className="donor-card-share-options"
+          role="group"
+          aria-label={`Share options for ${donor.name}`}
+          onClick={(event) => event.stopPropagation()}
+          onKeyDown={(event) => event.stopPropagation()}
+        >
+          <a ref={firstShareLink} className="btn btn-ghost" href={shareLinks.whatsapp} target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp">
+            WhatsApp
+          </a>
+          <a className="btn btn-ghost" href={shareLinks.x} target="_blank" rel="noopener noreferrer" aria-label="Share on X">
+            X
+          </a>
+        </div>
+      )}
     </article>
   );
 }
