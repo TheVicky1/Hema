@@ -21,6 +21,11 @@ export function buildWebSiteSchema() {
 // Appends a <script type="application/ld+json"> to document.head and returns a
 // function that removes it again. Pages return that function from useEffect.
 export function injectJsonLd(schema, dataSchema, doc = globalThis.document) {
+  // Like useDocumentTitle/useCanonicalUrl, stay a no-op in environments
+  // (SSR, minimal fake DOMs in tests) without a usable document.head.
+  if (!doc || typeof doc.createElement !== "function" || !doc.head || typeof doc.head.appendChild !== "function") {
+    return () => {};
+  }
   const script = doc.createElement("script");
   script.type = "application/ld+json";
   script.setAttribute("data-schema", dataSchema);
@@ -28,6 +33,28 @@ export function injectJsonLd(schema, dataSchema, doc = globalThis.document) {
   doc.head.appendChild(script);
   return () => {
     script.remove();
+  };
+}
+
+export function buildDonorsPageSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "SearchResultsPage",
+    name: "Find Blood Donors",
+    url: `${SITE_URL}/donors`,
+    description:
+      "Search and filter available blood donors by blood group and city on HEMA.",
+  };
+}
+
+export function buildBecomeDonorSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: "Become a Donor",
+    url: `${SITE_URL}/become-donor`,
+    description:
+      "Register as a blood donor on HEMA and help patients in your community find you when they need blood.",
   };
 }
 
