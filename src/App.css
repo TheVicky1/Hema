@@ -1164,6 +1164,39 @@
 
 .modal-footer .btn { flex: 1; padding: 12px; font-size: 14px; }
 
+.donor-modal-footer { flex-wrap: wrap; }
+.donor-modal-footer .btn { flex: 1 1 105px; }
+
+.modal-share-options {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.modal-share-options .btn {
+  align-items: center;
+  justify-content: center;
+  min-width: 96px;
+  padding: 8px 12px;
+  text-decoration: none;
+}
+
+.donor-card-share-options {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.donor-card-share-options .btn {
+  flex: 1;
+  justify-content: center;
+  padding: 6px 8px;
+  font-size: 12px;
+  text-decoration: none;
+}
+
 /* ─────────────────────────────────────
    BLOOD COMPATIBILITY MODAL
 ───────────────────────────────────── */
