@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-import { TRANSLATIONS, resolveLocale, translate } from './translations.js';
+import { TRANSLATIONS, applyDocumentLang, resolveLocale, translate } from './translations.js';
 
 test('every supported locale defines the same keys as English', () => {
   const englishKeys = Object.keys(TRANSLATIONS.en).sort();
@@ -20,4 +20,23 @@ test('translate returns the localized label and falls back to English', () => {
   assert.equal(translate('hi', 'findDonors'), 'रक्तदाता खोजें');
   assert.equal(translate('es', 'about'), 'Acerca de');
   assert.equal(translate('xx', 'about'), 'About');
+});
+
+test('applyDocumentLang syncs documentElement.lang for every supported locale', () => {
+  const doc = { documentElement: { lang: 'en' } };
+  for (const locale of ['en', 'hi', 'es']) {
+    assert.equal(applyDocumentLang(locale, doc), locale);
+    assert.equal(doc.documentElement.lang, locale);
+  }
+});
+
+test('applyDocumentLang falls back to English for unsupported locales', () => {
+  const doc = { documentElement: { lang: 'hi' } };
+  applyDocumentLang('fr', doc);
+  assert.equal(doc.documentElement.lang, 'en');
+});
+
+test('applyDocumentLang is safe when document is unavailable', () => {
+  assert.equal(applyDocumentLang('hi', null), 'hi');
+  assert.doesNotThrow(() => applyDocumentLang('es'));
 });

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { useCanonicalUrl } from "../hooks/useCanonicalUrl";
 import { Link } from "react-router-dom";
@@ -6,6 +6,7 @@ import { addToast } from "../utils/toast";
 import { validateDonorForm } from "../utils/donorValidation";
 import WaveBackground from "../components/WaveBackground";
 import { useDonors } from "../context/useDonors";
+import { buildBecomeDonorSchema, injectJsonLd } from "../utils/structuredData";
 
 const BLOOD_GROUPS = ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
 const CITIES = ["Mumbai", "Delhi", "Bangalore", "Hyderabad", "Chennai", "Kolkata", "Pune", "Ahmedabad", "Surat", "Jaipur"];
@@ -112,6 +113,8 @@ export default function BecomeDonorPage() {
 
   useDocumentTitle("Become a Donor | HEMA - Blood Donor Finder", "Register as a blood donor on HEMA and help patients in your community find you when they need blood.");
   useCanonicalUrl("/become-donor");
+  // WebPage structured data for the donor registration page (issue #285).
+  useEffect(() => injectJsonLd(buildBecomeDonorSchema(), "hema-become-donor"), []);
   return (
     <div className="page-wrapper donate-page">
       <section className="page-hero">
