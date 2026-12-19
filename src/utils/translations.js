@@ -43,3 +43,16 @@ export function resolveLocale(value) {
 export function translate(locale, key) {
   return TRANSLATIONS[locale]?.[key] ?? TRANSLATIONS[DEFAULT_LOCALE][key] ?? key;
 }
+
+/**
+ * Syncs document.documentElement.lang with the resolved locale.
+ * Guards against a missing document so it is safe in SSR and Node test environments.
+ * Returns the resolved locale.
+ */
+export function applyDocumentLang(locale, doc = typeof document !== "undefined" ? document : null) {
+  const resolved = resolveLocale(locale);
+  if (doc?.documentElement) {
+    doc.documentElement.lang = resolved;
+  }
+  return resolved;
+}
