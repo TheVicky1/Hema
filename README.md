@@ -13,7 +13,6 @@
 
 [![Live App](https://img.shields.io/badge/Live_App-hema--blood.vercel.app-E11D48.svg?style=for-the-badge&logo=vercel&logoColor=white&color=E11D48)](https://hema-blood.vercel.app)
 [![CI](https://github.com/TheVicky1/Hema/actions/workflows/ci.yml/badge.svg)](https://github.com/TheVicky1/Hema/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-E11D48.svg?style=for-the-badge)](LICENSE)
 [![Hacktoberfest 2026](https://img.shields.io/badge/Hacktoberfest-2026-ff79c6.svg?style=for-the-badge&logo=hacktoberfest&logoColor=white)](https://hacktoberfest.com/)
 [![Good First Issues](https://img.shields.io/github/issues/TheVicky1/Hema/good%20first%20issue?style=for-the-badge&color=7057ff&label=Good%20First%20Issues)](https://github.com/TheVicky1/Hema/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
 [![First Timers Only](https://img.shields.io/badge/First--Timers--Only-Friendly-7057ff.svg?style=for-the-badge)](https://www.firsttimersonly.com/)
@@ -528,14 +527,6 @@ HEMA is built with care by an open-source community dedicated to saving lives th
 👉 [**View all contributors on GitHub**](https://github.com/TheVicky1/Hema/graphs/contributors) • [**Contributors Hall of Fame**](CONTRIBUTORS.md)
 
 </div>
-
----
-
-<div align="center">
-  <h2>License</h2>
-</div>
-
-HEMA is open-source software licensed under the [MIT License](LICENSE).
 
 ---
 
