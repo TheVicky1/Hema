@@ -51,27 +51,27 @@ The badge and avatar gallery below fetch live data automatically from GitHub whe
     </tr>
     <tr>
       <td align="center">
+        <a href="https://github.com/flaviomartil">
+          <img src="https://avatars.githubusercontent.com/u/60192455?v=4&s=128" width="64px;" alt="@flaviomartil" style="border-radius: 50%;" /><br />
+          <sub><b>@flaviomartil</b></sub>
+        </a>
+      </td>
+      <td align="center">
+        <a href="https://github.com/Aaditya1305">
+          <img src="https://avatars.githubusercontent.com/u/165294799?v=4&s=128" width="64px;" alt="@Aaditya1305" style="border-radius: 50%;" /><br />
+          <sub><b>@Aaditya1305</b></sub>
+        </a>
+      </td>
+      <td align="center">
+        <a href="https://github.com/janrakete">
+          <img src="https://avatars.githubusercontent.com/u/69349628?v=4&s=128" width="64px;" alt="@janrakete" style="border-radius: 50%;" /><br />
+          <sub><b>@janrakete</b></sub>
+        </a>
+      </td>
+      <td align="center">
         <a href="https://github.com/RaV-u">
           <img src="https://avatars.githubusercontent.com/u/165079292?v=4&s=128" width="64px;" alt="@RaV-u" style="border-radius: 50%;" /><br />
           <sub><b>@RaV-u</b></sub>
-        </a>
-      </td>
-      <td align="center">
-        <a href="https://github.com/biplabmahato">
-          <img src="https://avatars.githubusercontent.com/u/142665674?v=4&s=128" width="64px;" alt="@biplabmahato" style="border-radius: 50%;" /><br />
-          <sub><b>@biplabmahato</b></sub>
-        </a>
-      </td>
-      <td align="center">
-        <a href="https://github.com/kashyapbhesdadia">
-          <img src="https://avatars.githubusercontent.com/u/342255432?v=4&s=128" width="64px;" alt="@kashyapbhesdadia" style="border-radius: 50%;" /><br />
-          <sub><b>@kashyapbhesdadia</b></sub>
-        </a>
-      </td>
-      <td align="center">
-        <a href="https://github.com/TariQMah">
-          <img src="https://avatars.githubusercontent.com/u/21140774?v=4&s=128" width="64px;" alt="@TariQMah" style="border-radius: 50%;" /><br />
-          <sub><b>@TariQMah</b></sub>
         </a>
       </td>
     </tr>
@@ -83,107 +83,35 @@ The badge and avatar gallery below fetch live data automatically from GitHub whe
         </a>
       </td>
       <td align="center">
-        <a href="https://github.com/amanjain31">
-          <img src="https://avatars.githubusercontent.com/u/282011664?v=4&s=128" width="64px;" alt="@amanjain31" style="border-radius: 50%;" /><br />
-          <sub><b>@amanjain31</b></sub>
+        <a href="https://github.com/victorhobdev">
+          <img src="https://avatars.githubusercontent.com/u/214196026?v=4&s=128" width="64px;" alt="@victorhobdev" style="border-radius: 50%;" /><br />
+          <sub><b>@victorhobdev</b></sub>
         </a>
       </td>
       <td align="center">
-        <a href="https://github.com/crisrocha24">
-          <img src="https://avatars.githubusercontent.com/u/226925984?v=4&s=128" width="64px;" alt="@crisrocha24" style="border-radius: 50%;" /><br />
-          <sub><b>@crisrocha24</b></sub>
+        <a href="https://github.com/TariQMah">
+          <img src="https://avatars.githubusercontent.com/u/21140774?v=4&s=128" width="64px;" alt="@TariQMah" style="border-radius: 50%;" /><br />
+          <sub><b>@TariQMah</b></sub>
         </a>
       </td>
       <td align="center">
-        <a href="https://github.com/kalidatuna">
-          <img src="https://avatars.githubusercontent.com/u/216437718?v=4&s=128" width="64px;" alt="@kalidatuna" style="border-radius: 50%;" /><br />
-          <sub><b>@kalidatuna</b></sub>
-        </a>
-      </td>
-    </tr>
-    <tr>
-      <td align="center">
-        <a href="https://github.com/flaviomartil">
-          <img src="https://avatars.githubusercontent.com/u/60192455?v=4&s=128" width="64px;" alt="@flaviomartil" style="border-radius: 50%;" /><br />
-          <sub><b>@flaviomartil</b></sub>
-        </a>
-      </td>
-      <td align="center">
-        <a href="https://github.com/gopalrajlohiya11-ui">
-          <img src="https://avatars.githubusercontent.com/u/251212121?v=4&s=128" width="64px;" alt="@gopalrajlohiya11-ui" style="border-radius: 50%;" /><br />
-          <sub><b>@gopalrajlohiya11-ui</b></sub>
-        </a>
-      </td>
-      <td align="center">
-        <a href="https://github.com/CodedStars-hub">
-          <img src="https://avatars.githubusercontent.com/u/263659101?v=4&s=128" width="64px;" alt="@CodedStars-hub" style="border-radius: 50%;" /><br />
-          <sub><b>@CodedStars-hub</b></sub>
-        </a>
-      </td>
-      <td align="center">
-        <a href="https://github.com/janrakete">
-          <img src="https://avatars.githubusercontent.com/u/69349628?v=4&s=128" width="64px;" alt="@janrakete" style="border-radius: 50%;" /><br />
-          <sub><b>@janrakete</b></sub>
+        <a href="https://github.com/kashyapbhesdadia">
+          <img src="https://avatars.githubusercontent.com/u/342255432?v=4&s=128" width="64px;" alt="@kashyapbhesdadia" style="border-radius: 50%;" /><br />
+          <sub><b>@kashyapbhesdadia</b></sub>
         </a>
       </td>
     </tr>
     <tr>
       <td align="center">
-        <a href="https://github.com/sahifmohammad12">
-          <img src="https://avatars.githubusercontent.com/u/182067522?v=4&s=128" width="64px;" alt="@sahifmohammad12" style="border-radius: 50%;" /><br />
-          <sub><b>@sahifmohammad12</b></sub>
-        </a>
-      </td>
-      <td align="center">
-        <a href="https://github.com/pavan26r">
-          <img src="https://avatars.githubusercontent.com/u/214843951?v=4&s=128" width="64px;" alt="@pavan26r" style="border-radius: 50%;" /><br />
-          <sub><b>@pavan26r</b></sub>
-        </a>
-      </td>
-      <td align="center">
-        <a href="https://github.com/rishav-raj-genx">
-          <img src="https://avatars.githubusercontent.com/u/258543216?v=4&s=128" width="64px;" alt="@rishav-raj-genx" style="border-radius: 50%;" /><br />
-          <sub><b>@rishav-raj-genx</b></sub>
-        </a>
-      </td>
-      <td align="center">
-        <a href="https://github.com/RupeshMaster">
-          <img src="https://avatars.githubusercontent.com/u/214674439?v=4&s=128" width="64px;" alt="@RupeshMaster" style="border-radius: 50%;" /><br />
-          <sub><b>@RupeshMaster</b></sub>
-        </a>
-      </td>
-    </tr>
-    <tr>
-      <td align="center">
-        <a href="https://github.com/sahil-dev28">
-          <img src="https://avatars.githubusercontent.com/u/264102740?v=4&s=128" width="64px;" alt="@sahil-dev28" style="border-radius: 50%;" /><br />
-          <sub><b>@sahil-dev28</b></sub>
-        </a>
-      </td>
-      <td align="center">
-        <a href="https://github.com/shazeus">
-          <img src="https://avatars.githubusercontent.com/u/82624080?v=4&s=128" width="64px;" alt="@shazeus" style="border-radius: 50%;" /><br />
-          <sub><b>@shazeus</b></sub>
-        </a>
-      </td>
-      <td align="center">
-        <a href="https://github.com/katyayni241">
-          <img src="https://avatars.githubusercontent.com/u/178149719?v=4&s=128" width="64px;" alt="@katyayni241" style="border-radius: 50%;" /><br />
-          <sub><b>@katyayni241</b></sub>
+        <a href="https://github.com/biplabmahato">
+          <img src="https://avatars.githubusercontent.com/u/142665674?v=4&s=128" width="64px;" alt="@biplabmahato" style="border-radius: 50%;" /><br />
+          <sub><b>@biplabmahato</b></sub>
         </a>
       </td>
       <td align="center">
         <a href="https://github.com/ysaisathwik">
           <img src="https://avatars.githubusercontent.com/u/172462034?v=4&s=128" width="64px;" alt="@ysaisathwik" style="border-radius: 50%;" /><br />
           <sub><b>@ysaisathwik</b></sub>
-        </a>
-      </td>
-    </tr>
-    <tr>
-      <td align="center">
-        <a href="https://github.com/victorhobdev">
-          <img src="https://avatars.githubusercontent.com/u/214196026?v=4&s=128" width="64px;" alt="@victorhobdev" style="border-radius: 50%;" /><br />
-          <sub><b>@victorhobdev</b></sub>
         </a>
       </td>
       <td align="center">
@@ -193,9 +121,81 @@ The badge and avatar gallery below fetch live data automatically from GitHub whe
         </a>
       </td>
       <td align="center">
-        <a href="https://github.com/Aaditya1305">
-          <img src="https://avatars.githubusercontent.com/u/165294799?v=4&s=128" width="64px;" alt="@Aaditya1305" style="border-radius: 50%;" /><br />
-          <sub><b>@Aaditya1305</b></sub>
+        <a href="https://github.com/katyayni241">
+          <img src="https://avatars.githubusercontent.com/u/178149719?v=4&s=128" width="64px;" alt="@katyayni241" style="border-radius: 50%;" /><br />
+          <sub><b>@katyayni241</b></sub>
+        </a>
+      </td>
+    </tr>
+    <tr>
+      <td align="center">
+        <a href="https://github.com/shazeus">
+          <img src="https://avatars.githubusercontent.com/u/82624080?v=4&s=128" width="64px;" alt="@shazeus" style="border-radius: 50%;" /><br />
+          <sub><b>@shazeus</b></sub>
+        </a>
+      </td>
+      <td align="center">
+        <a href="https://github.com/sahil-dev28">
+          <img src="https://avatars.githubusercontent.com/u/264102740?v=4&s=128" width="64px;" alt="@sahil-dev28" style="border-radius: 50%;" /><br />
+          <sub><b>@sahil-dev28</b></sub>
+        </a>
+      </td>
+      <td align="center">
+        <a href="https://github.com/RupeshMaster">
+          <img src="https://avatars.githubusercontent.com/u/214674439?v=4&s=128" width="64px;" alt="@RupeshMaster" style="border-radius: 50%;" /><br />
+          <sub><b>@RupeshMaster</b></sub>
+        </a>
+      </td>
+      <td align="center">
+        <a href="https://github.com/rishav-raj-genx">
+          <img src="https://avatars.githubusercontent.com/u/258543216?v=4&s=128" width="64px;" alt="@rishav-raj-genx" style="border-radius: 50%;" /><br />
+          <sub><b>@rishav-raj-genx</b></sub>
+        </a>
+      </td>
+    </tr>
+    <tr>
+      <td align="center">
+        <a href="https://github.com/pavan26r">
+          <img src="https://avatars.githubusercontent.com/u/214843951?v=4&s=128" width="64px;" alt="@pavan26r" style="border-radius: 50%;" /><br />
+          <sub><b>@pavan26r</b></sub>
+        </a>
+      </td>
+      <td align="center">
+        <a href="https://github.com/sahifmohammad12">
+          <img src="https://avatars.githubusercontent.com/u/182067522?v=4&s=128" width="64px;" alt="@sahifmohammad12" style="border-radius: 50%;" /><br />
+          <sub><b>@sahifmohammad12</b></sub>
+        </a>
+      </td>
+      <td align="center">
+        <a href="https://github.com/CodedStars-hub">
+          <img src="https://avatars.githubusercontent.com/u/263659101?v=4&s=128" width="64px;" alt="@CodedStars-hub" style="border-radius: 50%;" /><br />
+          <sub><b>@CodedStars-hub</b></sub>
+        </a>
+      </td>
+      <td align="center">
+        <a href="https://github.com/gopalrajlohiya11-ui">
+          <img src="https://avatars.githubusercontent.com/u/251212121?v=4&s=128" width="64px;" alt="@gopalrajlohiya11-ui" style="border-radius: 50%;" /><br />
+          <sub><b>@gopalrajlohiya11-ui</b></sub>
+        </a>
+      </td>
+    </tr>
+    <tr>
+      <td align="center">
+        <a href="https://github.com/kalidatuna">
+          <img src="https://avatars.githubusercontent.com/u/216437718?v=4&s=128" width="64px;" alt="@kalidatuna" style="border-radius: 50%;" /><br />
+          <sub><b>@kalidatuna</b></sub>
+        </a>
+      </td>
+      <td align="center">
+        <a href="https://github.com/crisrocha24">
+          <img src="https://avatars.githubusercontent.com/u/226925984?v=4&s=128" width="64px;" alt="@crisrocha24" style="border-radius: 50%;" /><br />
+          <sub><b>@crisrocha24</b></sub>
+        </a>
+      </td>
+      <td align="center">
+        <a href="https://github.com/amanjain31">
+          <img src="https://avatars.githubusercontent.com/u/282011664?v=4&s=128" width="64px;" alt="@amanjain31" style="border-radius: 50%;" /><br />
+          <sub><b>@amanjain31</b></sub>
         </a>
       </td>
     </tr>
