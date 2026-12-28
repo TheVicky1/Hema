@@ -40,5 +40,6 @@ We welcome contributors of all experience levels! **HEMA** is built to be an app
 - **Can I claim an issue?** Yes—just comment on any open issue tagged `good first issue` to let others know you are working on it.
 - **What if I get stuck?** Feel free to ask for help directly in the issue thread or start a conversation in GitHub Discussions.
 
+---
 
 **Keywords:** open source contributing, good first issue, hacktoberfest, React 19 PR workflow, first-time contributors, up-for-grabs.
