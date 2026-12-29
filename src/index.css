@@ -492,6 +492,17 @@ textarea.input {
 .animate-fadeIn   { animation: fadeIn 0.3s var(--ease-out) forwards; }
 .animate-scaleIn  { animation: scaleIn 0.28s var(--ease-spring) forwards; }
 
+/* Respect users who prefer reduced motion: shorten animations and transitions globally. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 /* ─────────────────────────────────────
    Divider
 ───────────────────────────────────── */

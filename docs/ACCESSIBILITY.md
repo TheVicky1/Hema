@@ -60,7 +60,7 @@ Contributor expectation: any new modal follows the same pattern - `role="dialog"
 }
 ```
 
-> Note: no `prefers-reduced-motion` rule exists yet in `src/index.css` or [`src/App.css`](../src/App.css). Add the rule above, or a scoped equivalent, when touching animations, so the documented standard becomes the shipped behavior.
+> The global reduced-motion rule above lives in [`src/index.css`](../src/index.css); [`src/App.css`](../src/App.css) additionally keeps scoped overrides for the toast, back-to-top and compatibility overlay/modal. New animations inherit this global behavior.
 
 ---
 
