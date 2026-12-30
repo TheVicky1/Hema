@@ -1,5 +1,5 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 import { Heart } from "lucide-react";
 import HemaLogo from "./HemaLogo";
 import { prefetchRoute } from "../utils/routePrefetch";
@@ -45,10 +45,10 @@ function Footer() {
 
           {/* Brand column */}
           <div className="footer-brand-col">
-            <Link to="/" className="footer-brand-link">
+            <NavLink end to="/" className="footer-brand-link">
               <HemaLogo size={28} />
               <span className="footer-brand-name">Hema</span>
-            </Link>
+            </NavLink>
             <p className="footer-tagline">
               Connecting blood donors with those who need them most -
               one request at a time.
@@ -67,14 +67,14 @@ function Footer() {
                         {l.label}
                       </a>
                     ) : (
-                      <Link
+                      <NavLink end
                         to={l.to}
                         className="footer-link"
                         onMouseEnter={() => prefetchRoute(l.to)}
                         onFocus={() => prefetchRoute(l.to)}
                       >
                         {l.label}
-                      </Link>
+                      </NavLink>
                     )}
                   </li>
                 ))}
