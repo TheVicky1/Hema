@@ -305,6 +305,7 @@ Comprehensive technical specifications, guides, and runbooks are maintained in [
 | 💻 [**Developer Guide**](docs/DEVELOPMENT.md) | Local environment setup and npm scripts |
 | 🌿 [**Git Workflow**](docs/GIT_WORKFLOW.md) | Conventional Commits, branch hygiene, and safety rules |
 | 🚦 [**CI Pipeline**](docs/CI_PIPELINE.md) | Automated quality gates and local pre-PR verification |
+| 🔎 [**SEO Guide**](docs/SEO.md) | Titles, canonical URLs, social tags, and structured data |
 | 🗺️ [**Product Roadmap**](docs/ROADMAP.md) | Verified implementation status and future milestones |
 | 🔧 [**Troubleshooting**](docs/TROUBLESHOOTING.md) | Practical fixes for common setup, build, and Git roadblocks |
 | ❓ [**Frequently Asked Questions**](docs/FAQ.md) | Common development and contribution questions |
