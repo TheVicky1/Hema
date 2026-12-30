@@ -300,6 +300,7 @@ Comprehensive technical specifications, guides, and runbooks are maintained in [
 | 📖 [**Contributing Guide**](docs/CONTRIBUTING.md) | Standard developer workflow, code style, and PR standards |
 | 🚀 [**Beginner's Contribution Guide**](docs/CONTRIBUTING-BEGINNERS.md) | Step-by-step zero-to-PR walkthrough for newcomers |
 | 🏗️ [**Architecture Guide**](docs/ARCHITECTURE.md) | React component tree, state patterns, and data flow |
+| 📲 [**PWA Guide**](docs/PWA.md) | Service Worker, offline page, precaching, and manifest |
 | 🎨 [**Design System**](docs/DESIGN_SYSTEM.md) | Crimson color palette, wave background specs, and tokens |
 | ♿ [**Accessibility Guide**](docs/ACCESSIBILITY.md) | WCAG 2.1 AA checklists, focus management, and reduced motion |
 | 💻 [**Developer Guide**](docs/DEVELOPMENT.md) | Local environment setup and npm scripts |
