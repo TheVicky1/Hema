@@ -68,6 +68,12 @@ export function buildOrganizationSchema() {
     description:
       "HEMA is a community blood donor finder that helps people locate verified blood donors by blood type and city.",
     sameAs: ["https://github.com/TheVicky1/Hema"],
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "customer support",
+      url: "https://github.com/TheVicky1/Hema/issues",
+      availableLanguage: ["English", "Hindi", "Spanish"],
+    },
     knowsAbout: [
       "Blood Donation",
       "ABO Blood Group Compatibility",
