@@ -30,9 +30,9 @@ Hema/
 ├── wiki/                    # 24-chapter documentation hub (synced with GitHub Wiki)
 ├── index.html               # SEO meta tags, Open Graph, Twitter Cards, Schema.org JSON-LD
 ├── package.json             # Scripts: dev, build, lint, preview, test:unit
-└── vite.config.js           # Vite 7 + React plugin configuration
+└── vite.config.js           # Vite 8 + React plugin configuration
 ```
 
 ---
 
-**Keywords:** React codebase structure, Vite 7 project layout, modular components, Node test runner, open source directory map.
+**Keywords:** React codebase structure, Vite 8 project layout, modular components, Node test runner, open source directory map.

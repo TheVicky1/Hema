@@ -2,7 +2,7 @@
 
 # Product Overview & Humanitarian Vision
 
-**HEMA** is an open-source **community blood donor finder** built with **React 19**, **Vite 7**, and **React Router v7** to demonstrate human-centric healthcare web engineering, zero-barrier donor discovery, and accessible emergency UX.
+**HEMA** is an open-source **community blood donor finder** built with **React 19**, **Vite 8**, and **React Router v7** to demonstrate human-centric healthcare web engineering, zero-barrier donor discovery, and accessible emergency UX.
 
 ---
 

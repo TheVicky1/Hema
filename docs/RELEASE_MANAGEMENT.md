@@ -42,7 +42,7 @@ Run through this on `main` before cutting a release:
       `git tag vX.Y.Z && git push origin vX.Y.Z`.
 - [ ] GitHub Release drafted from the tag, listing the MINOR features and the
       notable PATCH fixes, with links to the merged PRs.
-- [ ] Live deployment verified on [https://hema-blood.vercel.app](https://hema-blood.vercel.app)
+- [ ] Live deployment verified on [https://myhema.vercel.app](https://myhema.vercel.app)
       — check the donor list loads, a request/cancel cycle works, and the
       theme toggle still flips Light/OLED Dark.
 

@@ -34,12 +34,12 @@ npm run dev
 
 | Command | Purpose |
 | :--- | :--- |
-| `npm run dev` | Start Vite 7 development server with sub-50ms Hot Module Replacement (HMR) |
+| `npm run dev` | Start Vite 8 development server with sub-50ms Hot Module Replacement (HMR) |
 | `npm run test:unit` | Run all 46+ Node built-in unit & behavioural tests (`node --test`) |
-| `npm run lint` | Run ESLint 9 across all `.js` and `.jsx` files (`eslint .`) |
+| `npm run lint` | Run ESLint 10 across all `.js` and `.jsx` files (`eslint .`) |
 | `npm run build` | Compile optimized, code-split production bundle into `dist/` |
 | `npm run preview` | Preview the compiled production build locally |
 
 ---
 
-**Keywords:** React 19 local setup, Vite 7 dev server, npm scripts, Node.js 20, zero-database frontend development.
+**Keywords:** React 19 local setup, Vite 8 dev server, npm scripts, Node.js 20, zero-database frontend development.

@@ -43,17 +43,17 @@ The badge and avatar gallery below fetch live data automatically from GitHub whe
         </a>
       </td>
       <td align="center">
-        <a href="https://github.com/mamoun123121314">
-          <img src="https://avatars.githubusercontent.com/u/208660173?v=4&s=128" width="64px;" alt="@mamoun123121314" style="border-radius: 50%;" /><br />
-          <sub><b>@mamoun123121314</b></sub>
+        <a href="https://github.com/RaV-u">
+          <img src="https://avatars.githubusercontent.com/u/165079292?v=4&s=128" width="64px;" alt="@RaV-u" style="border-radius: 50%;" /><br />
+          <sub><b>@RaV-u</b></sub>
         </a>
       </td>
     </tr>
     <tr>
       <td align="center">
-        <a href="https://github.com/RaV-u">
-          <img src="https://avatars.githubusercontent.com/u/165079292?v=4&s=128" width="64px;" alt="@RaV-u" style="border-radius: 50%;" /><br />
-          <sub><b>@RaV-u</b></sub>
+        <a href="https://github.com/mamoun123121314">
+          <img src="https://avatars.githubusercontent.com/u/208660173?v=4&s=128" width="64px;" alt="@mamoun123121314" style="border-radius: 50%;" /><br />
+          <sub><b>@mamoun123121314</b></sub>
         </a>
       </td>
       <td align="center">
@@ -77,6 +77,12 @@ The badge and avatar gallery below fetch live data automatically from GitHub whe
     </tr>
     <tr>
       <td align="center">
+        <a href="https://github.com/karabarez">
+          <img src="https://avatars.githubusercontent.com/u/189352668?v=4&s=128" width="64px;" alt="@karabarez" style="border-radius: 50%;" /><br />
+          <sub><b>@karabarez</b></sub>
+        </a>
+      </td>
+      <td align="center">
         <a href="https://github.com/agenticsymphony-tech">
           <img src="https://avatars.githubusercontent.com/u/326739730?v=4&s=128" width="64px;" alt="@agenticsymphony-tech" style="border-radius: 50%;" /><br />
           <sub><b>@agenticsymphony-tech</b></sub>
@@ -94,14 +100,14 @@ The badge and avatar gallery below fetch live data automatically from GitHub whe
           <sub><b>@TariQMah</b></sub>
         </a>
       </td>
+    </tr>
+    <tr>
       <td align="center">
         <a href="https://github.com/kashyapbhesdadia">
           <img src="https://avatars.githubusercontent.com/u/342255432?v=4&s=128" width="64px;" alt="@kashyapbhesdadia" style="border-radius: 50%;" /><br />
           <sub><b>@kashyapbhesdadia</b></sub>
         </a>
       </td>
-    </tr>
-    <tr>
       <td align="center">
         <a href="https://github.com/biplabmahato">
           <img src="https://avatars.githubusercontent.com/u/142665674?v=4&s=128" width="64px;" alt="@biplabmahato" style="border-radius: 50%;" /><br />
@@ -120,14 +126,20 @@ The badge and avatar gallery below fetch live data automatically from GitHub whe
           <sub><b>@milena0hening</b></sub>
         </a>
       </td>
+    </tr>
+    <tr>
       <td align="center">
         <a href="https://github.com/katyayni241">
           <img src="https://avatars.githubusercontent.com/u/178149719?v=4&s=128" width="64px;" alt="@katyayni241" style="border-radius: 50%;" /><br />
           <sub><b>@katyayni241</b></sub>
         </a>
       </td>
-    </tr>
-    <tr>
+      <td align="center">
+        <a href="https://github.com/epangar">
+          <img src="https://avatars.githubusercontent.com/u/27685802?v=4&s=128" width="64px;" alt="@epangar" style="border-radius: 50%;" /><br />
+          <sub><b>@epangar</b></sub>
+        </a>
+      </td>
       <td align="center">
         <a href="https://github.com/shazeus">
           <img src="https://avatars.githubusercontent.com/u/82624080?v=4&s=128" width="64px;" alt="@shazeus" style="border-radius: 50%;" /><br />
@@ -140,6 +152,8 @@ The badge and avatar gallery below fetch live data automatically from GitHub whe
           <sub><b>@sahil-dev28</b></sub>
         </a>
       </td>
+    </tr>
+    <tr>
       <td align="center">
         <a href="https://github.com/RupeshMaster">
           <img src="https://avatars.githubusercontent.com/u/214674439?v=4&s=128" width="64px;" alt="@RupeshMaster" style="border-radius: 50%;" /><br />
@@ -152,8 +166,6 @@ The badge and avatar gallery below fetch live data automatically from GitHub whe
           <sub><b>@rishav-raj-genx</b></sub>
         </a>
       </td>
-    </tr>
-    <tr>
       <td align="center">
         <a href="https://github.com/pavan26r">
           <img src="https://avatars.githubusercontent.com/u/214843951?v=4&s=128" width="64px;" alt="@pavan26r" style="border-radius: 50%;" /><br />
@@ -166,6 +178,8 @@ The badge and avatar gallery below fetch live data automatically from GitHub whe
           <sub><b>@sahifmohammad12</b></sub>
         </a>
       </td>
+    </tr>
+    <tr>
       <td align="center">
         <a href="https://github.com/CodedStars-hub">
           <img src="https://avatars.githubusercontent.com/u/263659101?v=4&s=128" width="64px;" alt="@CodedStars-hub" style="border-radius: 50%;" /><br />
@@ -178,8 +192,6 @@ The badge and avatar gallery below fetch live data automatically from GitHub whe
           <sub><b>@gopalrajlohiya11-ui</b></sub>
         </a>
       </td>
-    </tr>
-    <tr>
       <td align="center">
         <a href="https://github.com/kalidatuna">
           <img src="https://avatars.githubusercontent.com/u/216437718?v=4&s=128" width="64px;" alt="@kalidatuna" style="border-radius: 50%;" /><br />
@@ -192,24 +204,12 @@ The badge and avatar gallery below fetch live data automatically from GitHub whe
           <sub><b>@crisrocha24</b></sub>
         </a>
       </td>
+    </tr>
+    <tr>
       <td align="center">
         <a href="https://github.com/amanjain31">
           <img src="https://avatars.githubusercontent.com/u/282011664?v=4&s=128" width="64px;" alt="@amanjain31" style="border-radius: 50%;" /><br />
           <sub><b>@amanjain31</b></sub>
-        </a>
-      </td>
-      <td align="center">
-        <a href="https://github.com/karabarez">
-          <img src="https://avatars.githubusercontent.com/u/189352668?v=4&s=128" width="64px;" alt="@karabarez" style="border-radius: 50%;" /><br />
-          <sub><b>@karabarez</b></sub>
-        </a>
-      </td>
-    </tr>
-    <tr>
-      <td align="center">
-        <a href="https://github.com/epangar">
-          <img src="https://avatars.githubusercontent.com/u/27685802?v=4&s=128" width="64px;" alt="@epangar" style="border-radius: 50%;" /><br />
-          <sub><b>@epangar</b></sub>
         </a>
       </td>
     </tr>
@@ -246,7 +246,7 @@ As community pull requests are reviewed, accepted, and merged into HEMA, contrib
 - **@shazeus** ([@shazeus](https://github.com/shazeus)) - *Added unit tests for `useDebounce` timing and cleanup*
 - **@ysaisathwik** ([@ysaisathwik](https://github.com/ysaisathwik)) - *Added Reset Form action to BecomeDonorPage*
 - **@karabarez** ([@karabarez](https://github.com/karabarez)) - *Configured Vite vendor chunk splitting and added OpenSearch donor search autodiscovery*
-- **@epangar** ([@epangar](https://github.com/epangar)) - *Added Open Graph `og:locale:alternate` tags and synced `og:locale` with active language*
+- **@epangar** ([@epangar](https://github.com/epangar)) ([#312](https://github.com/TheVicky1/Hema/pull/312), [#341](https://github.com/TheVicky1/Hema/pull/341)) - *Added Open Graph `og:locale:alternate` tags, synced `og:locale` with active language, and added the First-Time Contributor FAQ*
 - **@mamoun123121314** ([@mamoun123121314](https://github.com/mamoun123121314)) ([#80](https://github.com/TheVicky1/Hema/pull/80), [#81](https://github.com/TheVicky1/Hema/pull/81), [#82](https://github.com/TheVicky1/Hema/pull/82), [#83](https://github.com/TheVicky1/Hema/pull/83), [#85](https://github.com/TheVicky1/Hema/pull/85), [#90](https://github.com/TheVicky1/Hema/pull/90), [#91](https://github.com/TheVicky1/Hema/pull/91)) - *Implemented `/` search keyboard shortcut, accessible Back to Top button, Clipboard API Copy Info modal action, Footer GitHub & Wiki links, Beginner Git Cheatsheet, and FAQ updates*
 - **@biplabmahato** ([@biplabmahato](https://github.com/biplabmahato)) ([#92](https://github.com/TheVicky1/Hema/pull/92)) - *Persisted selected blood group filter in sessionStorage across navigation*
 - **@katyayni241** ([@katyayni241](https://github.com/katyayni241)) ([#55](https://github.com/TheVicky1/Hema/pull/55)) - *Implemented accessible city search clear button with automatic keyboard focus restoration*
@@ -254,7 +254,7 @@ As community pull requests are reviewed, accepted, and merged into HEMA, contrib
 - **@TariQMah** ([@TariQMah](https://github.com/TariQMah)) ([#76](https://github.com/TheVicky1/Hema/pull/76)) - *Implemented body scroll lock when DonorModal dialog is open*
 
 ### 📚 Documentation, Design System & Community Onboarding
-- **@RaV-u** ([@RaV-u](https://github.com/RaV-u)) ([#122](https://github.com/TheVicky1/Hema/pull/122), [#123](https://github.com/TheVicky1/Hema/pull/123), [#124](https://github.com/TheVicky1/Hema/pull/124), [#316](https://github.com/TheVicky1/Hema/pull/316), [#317](https://github.com/TheVicky1/Hema/pull/317), [#318](https://github.com/TheVicky1/Hema/pull/318), [#320](https://github.com/TheVicky1/Hema/pull/320), [#321](https://github.com/TheVicky1/Hema/pull/321)) - *Authored Light & OLED Dark Theming, Validation, ESLint 9 guides, non-blocking fonts, PWA shortcuts, noindex filter meta, security headers, and dark-theme contrast rationale*
+- **@RaV-u** ([@RaV-u](https://github.com/RaV-u)) ([#122](https://github.com/TheVicky1/Hema/pull/122), [#123](https://github.com/TheVicky1/Hema/pull/123), [#124](https://github.com/TheVicky1/Hema/pull/124), [#316](https://github.com/TheVicky1/Hema/pull/316), [#317](https://github.com/TheVicky1/Hema/pull/317), [#318](https://github.com/TheVicky1/Hema/pull/318), [#319](https://github.com/TheVicky1/Hema/pull/319), [#320](https://github.com/TheVicky1/Hema/pull/320), [#321](https://github.com/TheVicky1/Hema/pull/321), [#342](https://github.com/TheVicky1/Hema/pull/342), [#343](https://github.com/TheVicky1/Hema/pull/343), [#344](https://github.com/TheVicky1/Hema/pull/344), [#345](https://github.com/TheVicky1/Hema/pull/345), [#346](https://github.com/TheVicky1/Hema/pull/346), [#347](https://github.com/TheVicky1/Hema/pull/347), [#348](https://github.com/TheVicky1/Hema/pull/348), [#349](https://github.com/TheVicky1/Hema/pull/349), [#350](https://github.com/TheVicky1/Hema/pull/350), [#351](https://github.com/TheVicky1/Hema/pull/351)) - *Authored Light & OLED Dark Theming, Validation, ESLint guides, non-blocking fonts, PWA shortcuts & offline emergency fallback, `theme-color` sync, `humans.txt`, bundle-size budget checks, incremental donor pagination, sessionStorage donor cache, `React.memo` optimizations, global reduced-motion support, `trailingSlash: false`, and security headers*
 - **@agenticsymphony-tech** ([@agenticsymphony-tech](https://github.com/agenticsymphony-tech)) ([#111](https://github.com/TheVicky1/Hema/pull/111)) - *Added Responsive Breakpoints and Media Query guide to docs/DESIGN_SYSTEM.md*
 - **@RupeshMaster** ([@RupeshMaster](https://github.com/RupeshMaster)) ([#78](https://github.com/TheVicky1/Hema/pull/78)) - *Fixed broken Contributors Hall of Fame relative link in docs/CONTRIBUTING-BEGINNERS.md*
 - **@crisrocha24** ([@crisrocha24](https://github.com/crisrocha24)) ([#87](https://github.com/TheVicky1/Hema/pull/87)) - *Added Available npm Scripts quick-reference table to README.md*

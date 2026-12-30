@@ -3,7 +3,7 @@
 How Hema goes from a push to a live URL, and how the SPA routing setup works.
 The production deployment runs on **Vercel**:
 
-> 🌐 **Live app:** [https://hema-blood.vercel.app](https://hema-blood.vercel.app)
+> 🌐 **Live app:** [https://myhema.vercel.app](https://myhema.vercel.app)
 
 ---
 

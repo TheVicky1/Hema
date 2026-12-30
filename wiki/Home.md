@@ -5,7 +5,7 @@
   <h1>HEMA - Community Blood Donor Finder Wiki</h1>
   <p>
     <strong>Connecting Lifesavers with Those in Critical Need.</strong><br />
-    Production documentation for the open-source emergency blood donor discovery web application built with <strong>React 19</strong>, <strong>Vite 7</strong>, and <strong>React Router v7</strong>.
+    Production documentation for the open-source emergency blood donor discovery web application built with <strong>React 19</strong>, <strong>Vite 8</strong>, and <strong>React Router v7</strong>.
   </p>
   <p>
     <a href="https://myhema.vercel.app/"><img src="https://img.shields.io/badge/LIVE-MYHEMA.VERCEL-E11D48?style=for-the-badge&logo=vercel&logoColor=white" alt="Live App" height="26" /></a>
@@ -14,7 +14,7 @@
     <a href="https://github.com/TheVicky1/Hema/graphs/contributors"><img src="https://img.shields.io/github/contributors/TheVicky1/Hema?style=for-the-badge&color=EAB308&label=CONTRIBUTORS" alt="Contributors" height="26" /></a>
     <br />
     <a href="https://react.dev"><img src="https://img.shields.io/badge/REACT-19.2-111827?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React 19" height="26" /></a>
-    <a href="https://vite.dev"><img src="https://img.shields.io/badge/VITE-7.3-111827?style=for-the-badge&logo=vite&logoColor=646CFF" alt="Vite 7" height="26" /></a>
+    <a href="https://vite.dev"><img src="https://img.shields.io/badge/VITE-8.4-111827?style=for-the-badge&logo=vite&logoColor=646CFF" alt="Vite 8" height="26" /></a>
     <a href="https://reactrouter.com"><img src="https://img.shields.io/badge/ROUTER-V7-111827?style=for-the-badge&logo=reactrouter&logoColor=CA4245" alt="React Router v7" height="26" /></a>
     <a href="https://nodejs.org"><img src="https://img.shields.io/badge/NODE-20%2B-111827?style=for-the-badge&logo=nodedotjs&logoColor=339933" alt="Node.js 20+" height="26" /></a>
     <a href="https://lucide.dev"><img src="https://img.shields.io/badge/LUCIDE-ICONS-111827?style=for-the-badge&logo=lucide&logoColor=F56565" alt="Lucide Icons" height="26" /></a>
@@ -33,7 +33,7 @@
 
 ## ⚡ What is HEMA?
 
-**HEMA** is a fast, accessible, open-source **blood donor finder** web application built to eliminate friction during urgent blood matching. It combines zero-account blood group and city filtering, ABO/Rh compatibility matching, keyboard-first navigation, persistent shortlists, and WCAG 2.1 AA accessibility in a lightweight, zero-database **React 19 + Vite 7** architecture.
+**HEMA** is a fast, accessible, open-source **blood donor finder** web application built to eliminate friction during urgent blood matching. It combines zero-account blood group and city filtering, ABO/Rh compatibility matching, keyboard-first navigation, persistent shortlists, and WCAG 2.1 AA accessibility in a lightweight, zero-database **React 19 + Vite 8** architecture.
 
 ```mermaid
 graph TD
@@ -112,4 +112,4 @@ graph TD
 
 ---
 
-**Keywords:** open source blood donor finder, React 19 blood bank web app, Vite 7 healthcare frontend, React Router v7 SPA, WCAG 2.1 accessibility, ABO blood compatibility tool, Node.js built-in test runner, hacktoberfest, good first issue, beginner friendly open source.
+**Keywords:** open source blood donor finder, React 19 blood bank web app, Vite 8 healthcare frontend, React Router v7 SPA, WCAG 2.1 accessibility, ABO blood compatibility tool, Node.js built-in test runner, hacktoberfest, good first issue, beginner friendly open source.

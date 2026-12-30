@@ -30,4 +30,4 @@ Every feature in **HEMA** is engineered for speed, accessibility (WCAG 2.1 AA), 
 
 ---
 
-**Keywords:** React 19 features, blood group compatibility matrix, WCAG 2.1 focus trap, URL filter sync, localStorage shortlist, technical SEO, Vite 7.
+**Keywords:** React 19 features, blood group compatibility matrix, WCAG 2.1 focus trap, URL filter sync, localStorage shortlist, technical SEO, Vite 8.

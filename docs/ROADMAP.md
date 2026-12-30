@@ -7,7 +7,7 @@ Our phased engineering roadmap outlines the trajectory from demonstration protot
 ## 📍 Phased Engineering Milestones
 
 ### Phase 1: Foundation & Demonstration Platform (Completed)
-- [x] Full migration to React 19, Vite 7, and React Router v7.
+- [x] Full migration to React 19, Vite 8, and React Router v7.
 - [x] Responsive 72px Command Navigation with active tab indicator and mobile drawer.
 - [x] Donor directory with live blood group and city filters.
 - [x] Accessible profile inspection modal with focus trapping and masked contact credentials.

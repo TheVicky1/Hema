@@ -15,6 +15,6 @@ Dark mode preferences are saved to `localStorage` under key `"theme"`. When togg
 ### What technology stack does Hema use?
 Hema is built using:
 - **React 19.2** (JSX components, custom hooks)
-- **Vite 7.3** (Build tooling and dev server)
+- **Vite 8.4** (Build tooling and dev server)
 - **Vanilla CSS** (Responsive Flexbox/Grid layouts, theme variables)
-- **ESLint 9.39** (Code linting and static analysis)
+- **ESLint 10.17** (Code linting and static analysis)

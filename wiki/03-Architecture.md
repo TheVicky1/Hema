@@ -2,7 +2,7 @@
 
 # System Architecture & Data Flow
 
-**HEMA** follows a clean, zero-backend **React 19 + Vite 7** Single-Page Application (SPA) architecture with route-based code splitting, centralized Context state, and an isolated Toast event bus.
+**HEMA** follows a clean, zero-backend **React 19 + Vite 8** Single-Page Application (SPA) architecture with route-based code splitting, centralized Context state, and an isolated Toast event bus.
 
 ---
 
@@ -37,4 +37,4 @@ flowchart TB
 
 ---
 
-**Keywords:** React 19 architecture, Vite 7 code splitting, React.lazy Suspense, Context API, Event Bus pattern, CSS Design Tokens, SPA routing.
+**Keywords:** React 19 architecture, Vite 8 code splitting, React.lazy Suspense, Context API, Event Bus pattern, CSS Design Tokens, SPA routing.

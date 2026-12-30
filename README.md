@@ -44,7 +44,7 @@ Every two seconds, an individual somewhere in the world requires an urgent blood
 
 **Blood cannot be manufactured. Human connection is the only cure.**
 
-**HEMA** is an open-source, community-driven **Blood Donor Platform** built with **React 19**, **Vite 7**, **React Router v7**, and **Lucide React** to bridge the critical gap between blood donors and patients facing medical emergencies. Rather than functioning as a passive contact spreadsheet, HEMA delivers an active, accessible, offline-capable coordination system unifying instant blood type filtering, compatibility matching, verified city search, live donor availability, and friction-free emergency requests.
+**HEMA** is an open-source, community-driven **Blood Donor Platform** built with **React 19**, **Vite 8**, **React Router v7**, and **Lucide React** to bridge the critical gap between blood donors and patients facing medical emergencies. Rather than functioning as a passive contact spreadsheet, HEMA delivers an active, accessible, offline-capable coordination system unifying instant blood type filtering, compatibility matching, verified city search, live donor availability, and friction-free emergency requests.
 
 ### Foundational Principles
 
@@ -86,9 +86,10 @@ Open [http://localhost:5173](http://localhost:5173) in your browser to access HE
 
 | Command | Description |
 | :--- | :--- |
-| `npm run dev` | Starts the Vite 7 development server at `http://localhost:5173` with Hot Module Replacement (HMR). |
+| `npm run dev` | Starts the Vite 8 development server at `http://localhost:5173` with Hot Module Replacement (HMR). |
 | `npm run build` | Compiles and bundles the application for production in `dist/`, generating `dist/offline-assets.js` for the PWA service worker. |
-| `npm run lint` | Runs ESLint 9 across all `.js` and `.jsx` files using `eslint.config.js`. |
+| `npm run check:bundle` | Checks `dist/assets/` entry and total JS gzip sizes against configurable bundle budgets. |
+| `npm run lint` | Runs ESLint 10 across all `.js` and `.jsx` files using `eslint.config.js`. |
 | `npm run preview` | Starts a local server to preview the production build in `dist/`. Run `npm run build` first. |
 | `npm run test:unit` | Runs the Node.js built-in `node --test` suite across `src/utils/*.test.mjs` and `tests/*.test.mjs`. |
 
@@ -138,7 +139,7 @@ HEMA unifies **16+ integrated capabilities** across donor discovery, accessibili
 
 ```mermaid
 flowchart TD
-    User["User / Patient / Donor"] --> Browser["Browser (React 19 + Vite 7 SPA)"]
+    User["User / Patient / Donor"] --> Browser["Browser (React 19 + Vite 8 SPA)"]
     Browser --> SW["Service Worker (public/sw.js + offline-assets.js)"]
     Browser --> Router["React Router v7 (App.jsx + React.lazy + RouteErrorBoundary)"]
 
@@ -236,7 +237,7 @@ Hema/
 │   ├── hooks/                      # useCanonicalUrl.js, useDebounce.js, useDocumentTitle.js
 │   ├── pages/                      # HomePage, DonorsPage, BecomeDonorPage, HowItWorksPage,
 │   │                               # AboutPage, NotFoundPage
-│   ├── utils/                      # compatibility, donorCounts, donorsMeta, donorValidation,
+│   ├── utils/                      # compatibility, donorCache, donorCounts, donorPagination, donorsMeta, donorValidation,
 │   │                               # faqSchema, faqToggles, feedback, requestedSummary,
 │   │                               # routePrefetch, searchShortcut, shareBloodRequest,
 │   │                               # structuredData, toast, topCities, translations (+ *.test.mjs)
@@ -244,14 +245,14 @@ Hema/
 │   ├── App.jsx                     # Router shell, lazy routes, Suspense, RouteErrorBoundary, theme
 │   ├── index.css                   # Design tokens (Light & OLED Dark), typography, CSS reset
 │   └── main.jsx                    # React 19 mount point & production service worker registration
-├── tests/                          # 35 Node built-in unit & regression test suites
+├── tests/                          # 46 Node built-in unit & regression test suites
 ├── wiki/                           # 24-chapter GitHub Wiki documentation suite + Home/_Sidebar/_Footer
 ├── CONTRIBUTORS.md                 # Contributors Hall of Fame & recognition tiers
-├── eslint.config.js                # ESLint 9 flat configuration
+├── eslint.config.js                # ESLint 10 flat configuration
 ├── index.html                      # HTML shell, social meta, JSON-LD, theme boot script, fonts
 ├── package.json                    # Dependencies and npm scripts
 ├── vercel.json                     # SPA rewrites, immutable /assets/ caching, SEO file headers
-└── vite.config.js                  # Vite 7 config + hema-offline-assets PWA manifest plugin
+└── vite.config.js                  # Vite 8 config + hema-offline-assets PWA manifest plugin
 ```
 
 ---
@@ -278,12 +279,12 @@ In addition, [`dependency-audit.yml`](.github/workflows/dependency-audit.yml) ve
 </div>
 
 - **Frontend Library**: [React 19](https://react.dev/) (Hooks, Context, `React.memo`, `React.lazy`, `Suspense`)
-- **Build Tool**: [Vite 7](https://vitejs.dev/) (HMR, Rollup chunking, custom PWA `offline-assets.js` bundle plugin)
+- **Build Tool**: [Vite 8](https://vitejs.dev/) (HMR, Rolldown chunking, custom PWA `offline-assets.js` bundle plugin)
 - **Routing**: [React Router DOM v7](https://reactrouter.com/) (Declarative client-side routing & URL query sync)
 - **Icons**: [Lucide React](https://lucide.dev/)
 - **Typography**: [Inter](https://fonts.google.com/specimen/Inter)
 - **Styling**: Native CSS Design Tokens with custom properties (zero CSS-in-JS runtime overhead)
-- **Testing & Quality**: Node.js built-in `node --test` + `esbuild`, [ESLint 9](https://eslint.org/) Flat Config
+- **Testing & Quality**: Node.js built-in `node --test` + `esbuild`, [ESLint 10](https://eslint.org/) Flat Config
 - **Hosting**: [Vercel](https://vercel.com/) with SPA rewrites and immutable asset caching (`vercel.json`)
 
 ---
@@ -359,17 +360,17 @@ HEMA is built with care by an open-source community dedicated to saving lives th
         </a>
       </td>
       <td align="center">
-        <a href="https://github.com/mamoun123121314">
-          <img src="https://avatars.githubusercontent.com/u/208660173?v=4&s=128" width="64px;" alt="@mamoun123121314" style="border-radius: 50%;" /><br />
-          <sub><b>@mamoun123121314</b></sub>
+        <a href="https://github.com/RaV-u">
+          <img src="https://avatars.githubusercontent.com/u/165079292?v=4&s=128" width="64px;" alt="@RaV-u" style="border-radius: 50%;" /><br />
+          <sub><b>@RaV-u</b></sub>
         </a>
       </td>
     </tr>
     <tr>
       <td align="center">
-        <a href="https://github.com/RaV-u">
-          <img src="https://avatars.githubusercontent.com/u/165079292?v=4&s=128" width="64px;" alt="@RaV-u" style="border-radius: 50%;" /><br />
-          <sub><b>@RaV-u</b></sub>
+        <a href="https://github.com/mamoun123121314">
+          <img src="https://avatars.githubusercontent.com/u/208660173?v=4&s=128" width="64px;" alt="@mamoun123121314" style="border-radius: 50%;" /><br />
+          <sub><b>@mamoun123121314</b></sub>
         </a>
       </td>
       <td align="center">
@@ -393,6 +394,12 @@ HEMA is built with care by an open-source community dedicated to saving lives th
     </tr>
     <tr>
       <td align="center">
+        <a href="https://github.com/karabarez">
+          <img src="https://avatars.githubusercontent.com/u/189352668?v=4&s=128" width="64px;" alt="@karabarez" style="border-radius: 50%;" /><br />
+          <sub><b>@karabarez</b></sub>
+        </a>
+      </td>
+      <td align="center">
         <a href="https://github.com/agenticsymphony-tech">
           <img src="https://avatars.githubusercontent.com/u/326739730?v=4&s=128" width="64px;" alt="@agenticsymphony-tech" style="border-radius: 50%;" /><br />
           <sub><b>@agenticsymphony-tech</b></sub>
@@ -410,14 +417,14 @@ HEMA is built with care by an open-source community dedicated to saving lives th
           <sub><b>@TariQMah</b></sub>
         </a>
       </td>
+    </tr>
+    <tr>
       <td align="center">
         <a href="https://github.com/kashyapbhesdadia">
           <img src="https://avatars.githubusercontent.com/u/342255432?v=4&s=128" width="64px;" alt="@kashyapbhesdadia" style="border-radius: 50%;" /><br />
           <sub><b>@kashyapbhesdadia</b></sub>
         </a>
       </td>
-    </tr>
-    <tr>
       <td align="center">
         <a href="https://github.com/biplabmahato">
           <img src="https://avatars.githubusercontent.com/u/142665674?v=4&s=128" width="64px;" alt="@biplabmahato" style="border-radius: 50%;" /><br />
@@ -436,14 +443,20 @@ HEMA is built with care by an open-source community dedicated to saving lives th
           <sub><b>@milena0hening</b></sub>
         </a>
       </td>
+    </tr>
+    <tr>
       <td align="center">
         <a href="https://github.com/katyayni241">
           <img src="https://avatars.githubusercontent.com/u/178149719?v=4&s=128" width="64px;" alt="@katyayni241" style="border-radius: 50%;" /><br />
           <sub><b>@katyayni241</b></sub>
         </a>
       </td>
-    </tr>
-    <tr>
+      <td align="center">
+        <a href="https://github.com/epangar">
+          <img src="https://avatars.githubusercontent.com/u/27685802?v=4&s=128" width="64px;" alt="@epangar" style="border-radius: 50%;" /><br />
+          <sub><b>@epangar</b></sub>
+        </a>
+      </td>
       <td align="center">
         <a href="https://github.com/shazeus">
           <img src="https://avatars.githubusercontent.com/u/82624080?v=4&s=128" width="64px;" alt="@shazeus" style="border-radius: 50%;" /><br />
@@ -456,6 +469,8 @@ HEMA is built with care by an open-source community dedicated to saving lives th
           <sub><b>@sahil-dev28</b></sub>
         </a>
       </td>
+    </tr>
+    <tr>
       <td align="center">
         <a href="https://github.com/RupeshMaster">
           <img src="https://avatars.githubusercontent.com/u/214674439?v=4&s=128" width="64px;" alt="@RupeshMaster" style="border-radius: 50%;" /><br />
@@ -468,8 +483,6 @@ HEMA is built with care by an open-source community dedicated to saving lives th
           <sub><b>@rishav-raj-genx</b></sub>
         </a>
       </td>
-    </tr>
-    <tr>
       <td align="center">
         <a href="https://github.com/pavan26r">
           <img src="https://avatars.githubusercontent.com/u/214843951?v=4&s=128" width="64px;" alt="@pavan26r" style="border-radius: 50%;" /><br />
@@ -482,6 +495,8 @@ HEMA is built with care by an open-source community dedicated to saving lives th
           <sub><b>@sahifmohammad12</b></sub>
         </a>
       </td>
+    </tr>
+    <tr>
       <td align="center">
         <a href="https://github.com/CodedStars-hub">
           <img src="https://avatars.githubusercontent.com/u/263659101?v=4&s=128" width="64px;" alt="@CodedStars-hub" style="border-radius: 50%;" /><br />
@@ -494,8 +509,6 @@ HEMA is built with care by an open-source community dedicated to saving lives th
           <sub><b>@gopalrajlohiya11-ui</b></sub>
         </a>
       </td>
-    </tr>
-    <tr>
       <td align="center">
         <a href="https://github.com/kalidatuna">
           <img src="https://avatars.githubusercontent.com/u/216437718?v=4&s=128" width="64px;" alt="@kalidatuna" style="border-radius: 50%;" /><br />
@@ -508,24 +521,12 @@ HEMA is built with care by an open-source community dedicated to saving lives th
           <sub><b>@crisrocha24</b></sub>
         </a>
       </td>
+    </tr>
+    <tr>
       <td align="center">
         <a href="https://github.com/amanjain31">
           <img src="https://avatars.githubusercontent.com/u/282011664?v=4&s=128" width="64px;" alt="@amanjain31" style="border-radius: 50%;" /><br />
           <sub><b>@amanjain31</b></sub>
-        </a>
-      </td>
-      <td align="center">
-        <a href="https://github.com/karabarez">
-          <img src="https://avatars.githubusercontent.com/u/189352668?v=4&s=128" width="64px;" alt="@karabarez" style="border-radius: 50%;" /><br />
-          <sub><b>@karabarez</b></sub>
-        </a>
-      </td>
-    </tr>
-    <tr>
-      <td align="center">
-        <a href="https://github.com/epangar">
-          <img src="https://avatars.githubusercontent.com/u/27685802?v=4&s=128" width="64px;" alt="@epangar" style="border-radius: 50%;" /><br />
-          <sub><b>@epangar</b></sub>
         </a>
       </td>
     </tr>

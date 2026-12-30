@@ -6,7 +6,7 @@ This document details the software architecture, data flow, component hierarchy,
 
 ## Technical Overview
 
-Hema is structured as a client-side Single Page Application (SPA) designed for minimal latency and high availability. It leverages React 19 hooks and context for state management, Vite 7 for build performance, and React Router DOM v7 for declarative routing.
+Hema is structured as a client-side Single Page Application (SPA) designed for minimal latency and high availability. It leverages React 19 hooks and context for state management, Vite 8 for build performance, and React Router DOM v7 for declarative routing.
 
 ```mermaid
 flowchart TD

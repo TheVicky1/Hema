@@ -19,7 +19,7 @@
 5. **Reduced-Motion Support:**
    - Toast progress bars (`src/App.css`) and `StatsBar` count-ups respect `prefers-reduced-motion: reduce`.
 6. **Vendor Chunk Splitting (`vite.config.js`):**
-   - `build.rollupOptions.output.manualChunks` isolates `react-vendor` and `icons` into long-term cacheable bundles, keeping the main app entry chunk (`index-*.js`) around ~21 kB.
+   - `build.rollupOptions.output.codeSplitting.groups` isolates `react-vendor` and `icons` into long-term cacheable bundles, keeping the main app entry chunk (`index-*.js`) around ~21 kB (~7.9 kB gzip), verified via `npm run check:bundle` (`scripts/check-bundle-size.mjs`).
 7. **Route Chunk Prefetching (`src/utils/routePrefetch.js`):**
    - Hovering or focusing links in `Navbar` and `Footer` prefetches lazy route chunks once (skipping when `navigator.connection?.saveData` is enabled).
 8. **Component Memoization (`DonorCard.jsx`, `SkeletonCard.jsx`, `DonorContext.jsx`):**
@@ -29,4 +29,4 @@
 
 ---
 
-**Keywords:** Core Web Vitals, React.lazy code splitting, Vite 7 bundle optimization, Cumulative Layout Shift, shimmer skeleton, web performance.
+**Keywords:** Core Web Vitals, React.lazy code splitting, Vite 8 bundle optimization, Cumulative Layout Shift, shimmer skeleton, web performance.

@@ -1,6 +1,6 @@
 # Code Style
 
-Hema checks JavaScript and JSX with ESLint 9's flat configuration in [`eslint.config.js`](../eslint.config.js). Run the same check locally before opening a pull request:
+Hema checks JavaScript and JSX with ESLint 10's flat configuration in [`eslint.config.js`](../eslint.config.js). Run the same check locally before opening a pull request:
 
 ```bash
 npm run lint
