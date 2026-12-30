@@ -359,17 +359,17 @@ HEMA is built with care by an open-source community dedicated to saving lives th
         </a>
       </td>
       <td align="center">
-        <a href="https://github.com/mamoun123121314">
-          <img src="https://avatars.githubusercontent.com/u/208660173?v=4&s=128" width="64px;" alt="@mamoun123121314" style="border-radius: 50%;" /><br />
-          <sub><b>@mamoun123121314</b></sub>
+        <a href="https://github.com/RaV-u">
+          <img src="https://avatars.githubusercontent.com/u/165079292?v=4&s=128" width="64px;" alt="@RaV-u" style="border-radius: 50%;" /><br />
+          <sub><b>@RaV-u</b></sub>
         </a>
       </td>
     </tr>
     <tr>
       <td align="center">
-        <a href="https://github.com/RaV-u">
-          <img src="https://avatars.githubusercontent.com/u/165079292?v=4&s=128" width="64px;" alt="@RaV-u" style="border-radius: 50%;" /><br />
-          <sub><b>@RaV-u</b></sub>
+        <a href="https://github.com/mamoun123121314">
+          <img src="https://avatars.githubusercontent.com/u/208660173?v=4&s=128" width="64px;" alt="@mamoun123121314" style="border-radius: 50%;" /><br />
+          <sub><b>@mamoun123121314</b></sub>
         </a>
       </td>
       <td align="center">
@@ -393,6 +393,12 @@ HEMA is built with care by an open-source community dedicated to saving lives th
     </tr>
     <tr>
       <td align="center">
+        <a href="https://github.com/karabarez">
+          <img src="https://avatars.githubusercontent.com/u/189352668?v=4&s=128" width="64px;" alt="@karabarez" style="border-radius: 50%;" /><br />
+          <sub><b>@karabarez</b></sub>
+        </a>
+      </td>
+      <td align="center">
         <a href="https://github.com/agenticsymphony-tech">
           <img src="https://avatars.githubusercontent.com/u/326739730?v=4&s=128" width="64px;" alt="@agenticsymphony-tech" style="border-radius: 50%;" /><br />
           <sub><b>@agenticsymphony-tech</b></sub>
@@ -410,14 +416,14 @@ HEMA is built with care by an open-source community dedicated to saving lives th
           <sub><b>@TariQMah</b></sub>
         </a>
       </td>
+    </tr>
+    <tr>
       <td align="center">
         <a href="https://github.com/kashyapbhesdadia">
           <img src="https://avatars.githubusercontent.com/u/342255432?v=4&s=128" width="64px;" alt="@kashyapbhesdadia" style="border-radius: 50%;" /><br />
           <sub><b>@kashyapbhesdadia</b></sub>
         </a>
       </td>
-    </tr>
-    <tr>
       <td align="center">
         <a href="https://github.com/biplabmahato">
           <img src="https://avatars.githubusercontent.com/u/142665674?v=4&s=128" width="64px;" alt="@biplabmahato" style="border-radius: 50%;" /><br />
@@ -436,14 +442,20 @@ HEMA is built with care by an open-source community dedicated to saving lives th
           <sub><b>@milena0hening</b></sub>
         </a>
       </td>
+    </tr>
+    <tr>
       <td align="center">
         <a href="https://github.com/katyayni241">
           <img src="https://avatars.githubusercontent.com/u/178149719?v=4&s=128" width="64px;" alt="@katyayni241" style="border-radius: 50%;" /><br />
           <sub><b>@katyayni241</b></sub>
         </a>
       </td>
-    </tr>
-    <tr>
+      <td align="center">
+        <a href="https://github.com/epangar">
+          <img src="https://avatars.githubusercontent.com/u/27685802?v=4&s=128" width="64px;" alt="@epangar" style="border-radius: 50%;" /><br />
+          <sub><b>@epangar</b></sub>
+        </a>
+      </td>
       <td align="center">
         <a href="https://github.com/shazeus">
           <img src="https://avatars.githubusercontent.com/u/82624080?v=4&s=128" width="64px;" alt="@shazeus" style="border-radius: 50%;" /><br />
@@ -456,6 +468,8 @@ HEMA is built with care by an open-source community dedicated to saving lives th
           <sub><b>@sahil-dev28</b></sub>
         </a>
       </td>
+    </tr>
+    <tr>
       <td align="center">
         <a href="https://github.com/RupeshMaster">
           <img src="https://avatars.githubusercontent.com/u/214674439?v=4&s=128" width="64px;" alt="@RupeshMaster" style="border-radius: 50%;" /><br />
@@ -468,8 +482,6 @@ HEMA is built with care by an open-source community dedicated to saving lives th
           <sub><b>@rishav-raj-genx</b></sub>
         </a>
       </td>
-    </tr>
-    <tr>
       <td align="center">
         <a href="https://github.com/pavan26r">
           <img src="https://avatars.githubusercontent.com/u/214843951?v=4&s=128" width="64px;" alt="@pavan26r" style="border-radius: 50%;" /><br />
@@ -482,6 +494,8 @@ HEMA is built with care by an open-source community dedicated to saving lives th
           <sub><b>@sahifmohammad12</b></sub>
         </a>
       </td>
+    </tr>
+    <tr>
       <td align="center">
         <a href="https://github.com/CodedStars-hub">
           <img src="https://avatars.githubusercontent.com/u/263659101?v=4&s=128" width="64px;" alt="@CodedStars-hub" style="border-radius: 50%;" /><br />
@@ -494,8 +508,6 @@ HEMA is built with care by an open-source community dedicated to saving lives th
           <sub><b>@gopalrajlohiya11-ui</b></sub>
         </a>
       </td>
-    </tr>
-    <tr>
       <td align="center">
         <a href="https://github.com/kalidatuna">
           <img src="https://avatars.githubusercontent.com/u/216437718?v=4&s=128" width="64px;" alt="@kalidatuna" style="border-radius: 50%;" /><br />
@@ -508,24 +520,12 @@ HEMA is built with care by an open-source community dedicated to saving lives th
           <sub><b>@crisrocha24</b></sub>
         </a>
       </td>
+    </tr>
+    <tr>
       <td align="center">
         <a href="https://github.com/amanjain31">
           <img src="https://avatars.githubusercontent.com/u/282011664?v=4&s=128" width="64px;" alt="@amanjain31" style="border-radius: 50%;" /><br />
           <sub><b>@amanjain31</b></sub>
-        </a>
-      </td>
-      <td align="center">
-        <a href="https://github.com/karabarez">
-          <img src="https://avatars.githubusercontent.com/u/189352668?v=4&s=128" width="64px;" alt="@karabarez" style="border-radius: 50%;" /><br />
-          <sub><b>@karabarez</b></sub>
-        </a>
-      </td>
-    </tr>
-    <tr>
-      <td align="center">
-        <a href="https://github.com/epangar">
-          <img src="https://avatars.githubusercontent.com/u/27685802?v=4&s=128" width="64px;" alt="@epangar" style="border-radius: 50%;" /><br />
-          <sub><b>@epangar</b></sub>
         </a>
       </td>
     </tr>
