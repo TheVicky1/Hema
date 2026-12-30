@@ -44,7 +44,7 @@ export default function NotFoundPage() {
     >
       <WaveBackground variant="subtle" />
       <div style={{ textAlign: "center", padding: "80px 24px", position: "relative", zIndex: 1 }}>
-        <span style={{ fontSize: "64px", display: "block", marginBottom: "24px" }}>🩸</span>
+        <span aria-hidden="true" style={{ fontSize: "64px", display: "block", marginBottom: "24px" }}>🩸</span>
         <h1 style={{ fontSize: "32px", fontWeight: 800, letterSpacing: "-0.03em", marginBottom: "12px" }}>
           Page not found
         </h1>

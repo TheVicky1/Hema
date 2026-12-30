@@ -161,6 +161,23 @@ test("a pre-existing robots meta is restored on unmount, not removed", async () 
   assert.equal(robotsMeta().getAttribute("content"), "index, follow");
 });
 
+test("the decorative blood-drop emoji is hidden from assistive technology", async () => {
+  fakeDocument.head.childNodes = [];
+  const mounted = mount();
+  await flushTasks();
+  const emojiSpans = [];
+  const walk = (node) => {
+    for (const c of node.childNodes) {
+      if (c.nodeName === "SPAN" && c.textContent === "🩸") emojiSpans.push(c);
+      walk(c);
+    }
+  };
+  walk(mounted.container);
+  assert.equal(emojiSpans.length, 1, "expected exactly one blood-drop emoji span");
+  assert.equal(emojiSpans[0].getAttribute("aria-hidden"), "true", `emoji span aria-hidden was ${emojiSpans[0].getAttribute("aria-hidden")}`);
+  mounted.unmount();
+});
+
 test("the quick blood-group links target /donors?group=<type>", async () => {
   fakeDocument.head.childNodes = [];
   const mounted = mount();
