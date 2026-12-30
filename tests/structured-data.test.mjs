@@ -95,6 +95,18 @@ test("buildOrganizationSchema includes knowsAbout and a DonateAction to /become-
   assert.doesNotThrow(() => JSON.parse(JSON.stringify(schema)));
 });
 
+test("buildOrganizationSchema includes a ContactPoint for community support", () => {
+  const schema = buildOrganizationSchema();
+  assert.deepEqual(schema.contactPoint, {
+    "@type": "ContactPoint",
+    contactType: "customer support",
+    url: "https://github.com/TheVicky1/Hema/issues",
+    availableLanguage: ["English", "Hindi", "Spanish"],
+  });
+  const serialized = JSON.parse(JSON.stringify(schema));
+  assert.deepEqual(serialized.contactPoint, schema.contactPoint);
+});
+
 test("buildDonorsPageSchema is a SearchResultsPage for /donors", () => {
   const schema = buildDonorsPageSchema();
   assert.equal(schema["@context"], "https://schema.org");
