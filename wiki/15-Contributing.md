@@ -33,4 +33,13 @@ We welcome contributors of all experience levels! **HEMA** is built to be an app
 
 ---
 
+## ❓ First-Time Contributor FAQ
+
+- **Do I need React experience?** No! Many beginner-friendly issues only require editing Markdown files or static text.
+- **How long does PR review take?** Maintainers review community pull requests within 48 hours.
+- **Can I claim an issue?** Yes, just comment on any open issue tagged `good first issue` to let others know you are working on it.
+- **What if I get stuck?** Feel free to ask for help directly in the issue thread or start a conversation in GitHub Discussions.
+
+---
+
 **Keywords:** open source contributing, good first issue, hacktoberfest, React 19 PR workflow, first-time contributors, up-for-grabs.
