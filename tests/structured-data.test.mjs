@@ -79,6 +79,22 @@ test("buildOrganizationSchema has name, url, logo, description and sameAs", () =
   assert.doesNotThrow(() => JSON.parse(JSON.stringify(schema)));
 });
 
+test("buildOrganizationSchema includes knowsAbout and a DonateAction to /become-donor", () => {
+  const schema = buildOrganizationSchema();
+  assert.deepEqual(schema.knowsAbout, [
+    "Blood Donation",
+    "ABO Blood Group Compatibility",
+    "Emergency Donor Coordination",
+  ]);
+  assert.equal(schema.potentialAction["@type"], "DonateAction");
+  const target =
+    typeof schema.potentialAction.target === "string"
+      ? schema.potentialAction.target
+      : schema.potentialAction.target.urlTemplate || schema.potentialAction.target.url;
+  assert.equal(target, "https://hema-blood.vercel.app/become-donor");
+  assert.doesNotThrow(() => JSON.parse(JSON.stringify(schema)));
+});
+
 test("buildDonorsPageSchema is a SearchResultsPage for /donors", () => {
   const schema = buildDonorsPageSchema();
   assert.equal(schema["@context"], "https://schema.org");
