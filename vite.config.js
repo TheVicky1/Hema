@@ -10,9 +10,17 @@ export default defineConfig({
       output: {
         // Keep rarely changing dependencies out of the app chunk, so returning
         // visitors can reuse them after an app update.
-        manualChunks: {
-          'react-vendor': ['react', 'react-dom', 'react-dom/client', 'react-router-dom'],
-          icons: ['lucide-react'],
+        codeSplitting: {
+          groups: [
+            {
+              name: 'react-vendor',
+              test: /node_modules[\\/](react|react-dom|react-router-dom|react-router)[\\/]/,
+            },
+            {
+              name: 'icons',
+              test: /node_modules[\\/]lucide-react[\\/]/,
+            },
+          ],
         },
       },
     },
