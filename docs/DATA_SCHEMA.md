@@ -33,6 +33,8 @@ history are simulated client-side, since the mock API has no such data:
   name: u.name,
   email: u.email,
   city: u.address.city,
+  lat: parseGeoCoordinate(u.address?.geo?.lat, 90),
+  lng: parseGeoCoordinate(u.address?.geo?.lng, 180),
   phone: u.phone,
   company: u.company.name,
   bloodGroup: BLOOD_GROUPS[Math.floor(Math.random() * BLOOD_GROUPS.length)],
@@ -51,6 +53,8 @@ history are simulated client-side, since the mock API has no such data:
 | `name` | `string` | API (`u.name`) | Display name; trimmed on manual registration |
 | `email` | `string` | API (`u.email`) | Contact address; trimmed on manual registration |
 | `city` | `string` | API (`u.address.city`) | City shown on the donor card |
+| `lat` | `number \| null` | API (`u.address.geo.lat`) | Illustrative mock latitude (`-90` to `90`); `null` when missing/invalid or for manually registered donors |
+| `lng` | `number \| null` | API (`u.address.geo.lng`) | Illustrative mock longitude (`-180` to `180`); `null` when missing/invalid or for manually registered donors |
 | `phone` | `string` | API (`u.phone`) | Contact number; trimmed on manual registration |
 | `company` | `string` | API (`u.company.name`) | Workplace; `"Community Volunteer"` for manually registered donors |
 | `bloodGroup` | `string` | simulated | One of `A+, A-, B+, B-, AB+, AB-, O+, O-` |
@@ -67,6 +71,8 @@ history are simulated client-side, since the mock API has no such data:
   "name": "Clementine Bauch",
   "email": "Nathan@yesenia.net",
   "city": "McKenziehaven",
+  "lat": -68.6102,
+  "lng": -47.0653,
   "phone": "1-463-123-4447",
   "company": "Romaguera-Jacobson",
   "bloodGroup": "O-",

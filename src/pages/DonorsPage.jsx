@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect, useMemo } from "react";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { useCanonicalUrl } from "../hooks/useCanonicalUrl";
 import { useSearchParams } from "react-router-dom";
-import { Search, SlidersHorizontal, ChevronDown, X, Link2, Copy } from "lucide-react";
+import { Search, SlidersHorizontal, ChevronDown, X, Link2, Copy, LocateFixed } from "lucide-react";
 import { addToast } from "../utils/toast";
 import { formatRequestedSummary } from "../utils/requestedSummary";
 import { useDonors } from "../context/useDonors";
@@ -18,10 +18,11 @@ import { countAvailableByGroup } from "../utils/donorCounts";
 import { donorBatch, nextDonorBatch, DONOR_BATCH_SIZE } from "../utils/donorPagination.js";
 import { buildDonorsPageSchema, injectJsonLd } from "../utils/structuredData";
 import { buildDonorsPageMeta, donorsRobotsContent, applyRobotsMeta } from "../utils/donorsMeta";
+import { calculateDistanceKm } from "../utils/distance";
 
 const BLOOD_GROUPS = ["All", "A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
 const GROUP_STORAGE_KEY = "hema-selected-group";
-const SORT_COMPARATORS = {
+const BASE_SORT_COMPARATORS = {
   availability: (a, b) => b.available - a.available,
   donations: (a, b) => b.donationCount - a.donationCount,
   name: (a, b) => a.name.localeCompare(b.name),
@@ -61,6 +62,9 @@ export default function DonorsPage() {
     }
   });
   const [selectedDonor, setSelectedDonor] = useState(null);
+  const [userLocation, setUserLocation] = useState(null);
+  const [locationLoading, setLocationLoading] = useState(false);
+  const [locationError, setLocationError] = useState("");
   const searchInputRef = useRef(null);
   const modalOpenRef = useRef(false);
   const debouncedCity = useDebounce(searchCity, 150);
@@ -94,6 +98,33 @@ export default function DonorsPage() {
     }
   }, [selectedGroup]);
 
+  const distanceById = useMemo(() => {
+    const map = new Map();
+    if (!userLocation) return map;
+    for (const donor of donors) {
+      const km = calculateDistanceKm(userLocation.lat, userLocation.lng, donor.lat, donor.lng);
+      if (km !== null) map.set(donor.id, km);
+    }
+    return map;
+  }, [donors, userLocation]);
+
+  const SORT_COMPARATORS = useMemo(
+    () => ({
+      ...BASE_SORT_COMPARATORS,
+      distance: (a, b) => {
+        const distA = distanceById.get(a.id);
+        const distB = distanceById.get(b.id);
+        const hasA = distA !== undefined;
+        const hasB = distB !== undefined;
+        if (hasA && hasB) return distA - distB;
+        if (hasA) return -1;
+        if (hasB) return 1;
+        return BASE_SORT_COMPARATORS.availability(a, b);
+      },
+    }),
+    [distanceById]
+  );
+
   const filtered = useMemo(
     () =>
       donors
@@ -106,7 +137,7 @@ export default function DonorsPage() {
         .filter((d) => !showRequestedOnly || d.requested)
         .filter((d) => !showSavedOnly || savedIds.includes(d.id))
         .sort(SORT_COMPARATORS[sortBy]),
-    [donors, selectedGroup, includeCompatible, cityQuery, showAvailOnly, showRequestedOnly, showSavedOnly, savedIds, sortBy]
+    [donors, selectedGroup, includeCompatible, cityQuery, showAvailOnly, showRequestedOnly, showSavedOnly, savedIds, sortBy, SORT_COMPARATORS]
   );
 
   // Reset synchronously when any filter or sort changes; no stale expanded grid.
@@ -125,6 +156,44 @@ export default function DonorsPage() {
 
   const requestedCount = donors.filter((d) => d.requested).length;
   const savedCount = donors.filter((d) => savedIds.includes(d.id)).length;
+
+  const handleLocationToggle = () => {
+    if (userLocation) {
+      setUserLocation(null);
+      setLocationError("");
+      if (sortBy === "distance") setSortBy("availability");
+      return;
+    }
+    if (typeof navigator === "undefined" || !navigator.geolocation?.getCurrentPosition) {
+      const msg = "Geolocation is not supported in this browser.";
+      setLocationError(msg);
+      addToast({ type: "info", title: "Location unavailable", message: `${msg} You can still browse donors normally.`, duration: 4000 });
+      return;
+    }
+    setLocationLoading(true);
+    setLocationError("");
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        const { latitude, longitude } = position.coords ?? {};
+        if (Number.isFinite(latitude) && Number.isFinite(longitude)) {
+          setUserLocation({ lat: latitude, lng: longitude });
+        } else {
+          setLocationError("Could not read valid coordinates from your browser.");
+        }
+        setLocationLoading(false);
+      },
+      (geoError) => {
+        setLocationLoading(false);
+        const denied = geoError?.code === 1;
+        const msg = denied
+          ? "Location permission denied. Showing donors without distance."
+          : "Unable to determine your location. Showing donors without distance.";
+        setLocationError(msg);
+        addToast({ type: "info", title: "Location unavailable", message: msg, duration: 4000 });
+      },
+      { enableHighAccuracy: false, timeout: 10000 }
+    );
+  };
 
   // One click copies every donor currently marked as requested, so the whole
   // list can be pasted into a message to a hospital coordinator (#205).
@@ -278,7 +347,19 @@ export default function DonorsPage() {
                 <option value="availability">Available First</option>
                 <option value="donations">Most Donations</option>
                 <option value="name">Name (A-Z)</option>
+                <option value="distance">Closest first</option>
               </select>
+              {/* User-initiated location toggle */}
+              <button
+                type="button"
+                className={`toggle-btn ${userLocation ? "on" : ""}`}
+                onClick={handleLocationToggle}
+                disabled={locationLoading}
+                aria-pressed={Boolean(userLocation)}
+              >
+                <LocateFixed size={14} aria-hidden="true" />
+                {locationLoading ? "Locating…" : userLocation ? "Clear location" : "Use my location"}
+              </button>
               {/* Available toggle */}
               <button
                 className={`toggle-btn ${showAvailOnly ? "on" : ""}`}
@@ -415,7 +496,11 @@ export default function DonorsPage() {
               {showAvailOnly && <> · <strong>Available only</strong></>}
               {showRequestedOnly && <> · <strong>Requested only</strong></>}
               {showSavedOnly && <> · <strong>Saved only</strong></>}
+              {userLocation && <> · Distances use illustrative mock coordinates</>}
             </p>
+            {locationError && (
+              <p className="location-note" role="status">{locationError}</p>
+            )}
             {/* Announced politely so screen-reader users hear which donor types were added. */}
             <p className="compat-hint" aria-live="polite">
               {compatibleHint && <>Showing compatible donors for {selectedGroup}: {compatibleHint}</>}
@@ -498,6 +583,7 @@ export default function DonorsPage() {
                 <DonorCard
                   key={donor.id}
                   donor={donor}
+                  distance={distanceById.get(donor.id) ?? null}
                   onRequest={requestDonor}
                   onCancel={cancelRequest}
                   onViewDetails={setSelectedDonor}

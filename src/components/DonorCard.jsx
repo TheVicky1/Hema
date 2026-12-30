@@ -24,9 +24,10 @@ async function copyDonorSummary(donor) {
 }
 
 
-function DonorCard({ donor, onRequest, onCancel, onViewDetails, isSaved = false, onToggleSave, style }) {
+function DonorCard({ donor, distance = null, onRequest, onCancel, onViewDetails, isSaved = false, onToggleSave, style }) {
   const [shareLinks, setShareLinks] = useState(null);
   const firstShareLink = useRef(null);
+  const hasDistance = typeof distance === "number" && Number.isFinite(distance);
 
   useEffect(() => {
     if (shareLinks) firstShareLink.current?.focus();
@@ -73,13 +74,20 @@ function DonorCard({ donor, onRequest, onCancel, onViewDetails, isSaved = false,
       </div>
 
       <div className="donor-name">{donor.name}</div>
-      <div
-        className="donor-city"
-        title={`Located in ${donor.city}`}
-        aria-label={`Located in ${donor.city}`}
-      >
-        <MapPin size={13} aria-hidden="true" />
-        {donor.city}
+      <div className="donor-location">
+        <div
+          className="donor-city"
+          title={`Located in ${donor.city}`}
+          aria-label={`Located in ${donor.city}`}
+        >
+          <MapPin size={13} aria-hidden="true" />
+          {donor.city}
+        </div>
+        {hasDistance && (
+          <span className="donor-distance" title="Approximate distance using illustrative mock coordinates">
+            {distance} km away
+          </span>
+        )}
       </div>
 
       <div
