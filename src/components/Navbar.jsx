@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 import { Moon, Sun, Menu, X } from "lucide-react";
 import HemaLogo from "./HemaLogo";
 import {
@@ -13,10 +13,10 @@ import { prefetchRoute } from "../utils/routePrefetch";
 
 const NAV_LINKS = [
   { to: "/",             labelKey: "home",         end: true },
-  { to: "/donors",       labelKey: "findDonors",   end: false },
-  { to: "/become-donor", labelKey: "becomeDonor",  end: false },
-  { to: "/how-it-works", labelKey: "howItWorks",   end: false },
-  { to: "/about",        labelKey: "about",        end: false },
+  { to: "/donors",       labelKey: "findDonors",   end: true },
+  { to: "/become-donor", labelKey: "becomeDonor",  end: true },
+  { to: "/how-it-works", labelKey: "howItWorks",   end: true },
+  { to: "/about",        labelKey: "about",        end: true },
 ];
 
 export default function Navbar({ darkMode, setDarkMode, liveCount }) {
@@ -78,10 +78,10 @@ export default function Navbar({ darkMode, setDarkMode, liveCount }) {
           <div className="navbar-inner">
 
             {/* ── Brand ── */}
-            <Link to="/" className="navbar-brand" onClick={() => setMobileOpen(false)}>
+            <NavLink end to="/" className="navbar-brand" onClick={() => setMobileOpen(false)}>
               <HemaLogo size={30} />
               <span className="navbar-brand-text">Hema</span>
-            </Link>
+            </NavLink>
 
             {/* ── Desktop nav ── */}
             <nav className="navbar-nav-desktop" aria-label="Main navigation">
@@ -104,7 +104,7 @@ export default function Navbar({ darkMode, setDarkMode, liveCount }) {
             {/* ── Right actions ── */}
             <div className="navbar-right">
               {liveCount !== null && (
-                <Link
+                <NavLink end
                   to="/donors"
                   className="navbar-live-pill"
                   aria-live="polite"
@@ -113,7 +113,7 @@ export default function Navbar({ darkMode, setDarkMode, liveCount }) {
                 >
                   <span className="live-dot" />
                   {liveCount} available
-                </Link>
+                </NavLink>
               )}
 
               <select
@@ -169,14 +169,14 @@ export default function Navbar({ darkMode, setDarkMode, liveCount }) {
               {translate(locale, labelKey)}
             </NavLink>
           ))}
-          <Link
+          <NavLink end
             to="/become-donor"
             className="btn btn-primary"
             style={{ marginTop: "8px", justifyContent: "center" }}
             onClick={() => setMobileOpen(false)}
           >
             {translate(locale, "becomeDonor")}
-          </Link>
+          </NavLink>
         </div>
       )}
     </>
