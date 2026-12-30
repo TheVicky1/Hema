@@ -135,3 +135,9 @@ test("humans.txt credits contributors and is discoverable from HTML", () => {
   const html = readFileSync(read("index.html"), "utf8");
   assert.match(html, /<link\s+rel="author"\s+type="text\/plain"\s+href="\/humans\.txt"/);
 });
+
+test("unused Vite and React scaffold SVGs are not shipped", () => {
+  for (const path of ["public/vite.svg", "src/assets/react.svg"]) {
+    assert.equal(existsSync(read(path)), false, `${path} is an unused scaffold asset`);
+  }
+});
