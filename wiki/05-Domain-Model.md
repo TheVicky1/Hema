@@ -36,3 +36,13 @@ interface Donor {
   lastDonated: string;
 }
 ```
+
+---
+
+## 📖 Terminology Glossary
+
+- **Plasma & Platelets**: Blood components used for clotting disorders and trauma care.
+- **Rh Factor**: Protein on red blood cells determining positive (+) or negative (-) blood type.
+- **Universal Donor**: Blood group O-negative (O-), compatible with all red blood cell recipients.
+- **Universal Recipient**: Blood group AB-positive (AB+), able to receive red blood cells from any group.
+- **Whole Blood**: Unseparated blood containing red cells, white cells, platelets, and plasma.
