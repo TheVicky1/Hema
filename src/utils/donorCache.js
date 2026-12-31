@@ -12,7 +12,9 @@ export function readDonorCache(now = Date.now()) {
           typeof d.available === "boolean" && typeof d.donationCount === "number" &&
           typeof d.email === "string" && typeof d.phone === "string" &&
           typeof d.company === "string" && typeof d.lastDonated === "string" &&
-          d.requested === false)) return null;
+          d.requested === false &&
+          Object.hasOwn(d, "lat") && (d.lat === null || Number.isFinite(d.lat)) &&
+          Object.hasOwn(d, "lng") && (d.lng === null || Number.isFinite(d.lng)))) return null;
     return entry.donors;
   } catch {
     return null;

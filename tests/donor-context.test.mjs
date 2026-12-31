@@ -276,7 +276,7 @@ test("a fresh demo cache skips fetch; retry bypasses cache and expired data fall
   const originalFetch = globalThis.fetch;
   let app;
   try {
-    const previous = { id: 99, name: "Cached", city: "Demo", phone: "0", email: "cached@example.com",
+    const previous = { id: 99, name: "Cached", city: "Demo", lat: null, lng: null, phone: "0", email: "cached@example.com",
       company: "Demo", bloodGroup: "O+", available: true, requested: false, donationCount: 1, lastDonated: "1 month ago" };
     sessionStorage.setItem(DONOR_CACHE_KEY, JSON.stringify({ savedAt: Date.now(), donors: [previous] }));
     let calls = 0;

@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { DONOR_CACHE_TTL_MS, DONOR_CACHE_KEY, readDonorCache, writeDonorCache, clearDonorCache } from "../src/utils/donorCache.js";
-const sample = [{ id: 1, name: "Demo", city: "Test City", bloodGroup: "O+", available: true, donationCount: 1,
+const sample = [{ id: 1, name: "Demo", city: "Test City", lat: 12.9716, lng: 77.5946, bloodGroup: "O+", available: true, donationCount: 1,
   email: "demo@example.com", phone: "123", company: "Demo", lastDonated: "1 month ago", requested: false }];
 function setup() {
   const map = new Map();
@@ -35,4 +35,25 @@ test("blocked storage is a cache miss, not an exception", () => {
   assert.doesNotThrow(() => writeDonorCache(sample));
   assert.doesNotThrow(() => clearDonorCache());
   setup();
+});
+test("coordinate validation rejects legacy records without lat/lng and allows explicit null or finite numbers", () => {
+  setup();
+  const base = { ...sample[0] };
+  const withoutLat = { ...base };
+  delete withoutLat.lat;
+  writeDonorCache([withoutLat], 100);
+  assert.equal(readDonorCache(100), null);
+
+  const withoutLng = { ...base };
+  delete withoutLng.lng;
+  writeDonorCache([withoutLng], 100);
+  assert.equal(readDonorCache(100), null);
+
+  const withNullCoords = [{ ...base, lat: null, lng: null }];
+  writeDonorCache(withNullCoords, 100);
+  assert.deepEqual(readDonorCache(100), withNullCoords);
+
+  const withInvalidType = [{ ...base, lat: "12.9", lng: 77.5 }];
+  writeDonorCache(withInvalidType, 100);
+  assert.equal(readDonorCache(100), null);
 });
