@@ -16,6 +16,17 @@ function readSavedIds() {
   }
 }
 
+function parseGeoCoordinate(value, limit) {
+  if (typeof value === "number" && Number.isFinite(value) && Math.abs(value) <= limit) {
+    return value;
+  }
+  if (typeof value === "string" && value.trim() !== "") {
+    const parsed = Number(value);
+    if (Number.isFinite(parsed) && Math.abs(parsed) <= limit) return parsed;
+  }
+  return null;
+}
+
 export function DonorProvider({ children }) {
   const [initialCache] = useState(readDonorCache);
   const [donors, setDonors] = useState(() => initialCache ?? []);
@@ -62,6 +73,8 @@ export function DonorProvider({ children }) {
           name: u.name,
           email: u.email,
           city: u.address.city,
+          lat: parseGeoCoordinate(u.address?.geo?.lat, 90),
+          lng: parseGeoCoordinate(u.address?.geo?.lng, 180),
           phone: u.phone,
           company: u.company.name,
           bloodGroup: BLOOD_GROUPS[Math.floor(Math.random() * BLOOD_GROUPS.length)],
@@ -149,6 +162,8 @@ export function DonorProvider({ children }) {
       name: donorData.name.trim(),
       email: donorData.email.trim(),
       city: donorData.city,
+      lat: null,
+      lng: null,
       phone: donorData.phone.trim(),
       company: "Community Volunteer",
       bloodGroup: donorData.bloodGroup,
