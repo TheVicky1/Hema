@@ -4,7 +4,8 @@
 export function validateDonorForm(form) {
   const e = {};
   if (!form.name.trim()) e.name = "Name is required";
-  if (!form.email.trim() || !/\S+@\S+\.\S+/.test(form.email)) e.email = "Valid email required";
+  const email = form.email.trim();
+  if (!email || !/^\S+@\S+\.\S+$/.test(email)) e.email = "Valid email required";
   if (!form.phone.trim()) {
     e.phone = "Phone number is required";
   } else {

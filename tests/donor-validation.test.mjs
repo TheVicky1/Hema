@@ -35,11 +35,19 @@ test("missing required fields each name themselves", () => {
   );
 });
 
-test("an email without @ or domain is rejected", () => {
-  for (const bad of ["ana.example.com", "ana@", "@example.com", "ana example.com"]) {
+test("an email without @ or domain or with embedded whitespace is rejected", () => {
+  for (const bad of [
+    "ana.example.com",
+    "ana@",
+    "@example.com",
+    "ana example.com",
+    "bad ana.rao@example.com",
+    "ana.rao@example.com extra",
+  ]) {
     const errors = validateDonorForm({ ...validForm, email: bad });
     assert.equal(errors.email, "Valid email required", `email ${bad}`);
   }
+  assert.deepEqual(validateDonorForm({ ...validForm, email: "  ana.rao@example.com  " }), {});
 });
 
 test("phone digits outside 7-15 are rejected, 7-15 pass, separators ignored", () => {
