@@ -120,8 +120,9 @@ export function DonorProvider({ children }) {
 
   const cancelRequest = useCallback((id) => {
     const donor = donorsRef.current.find((d) => d.id === id);
+    if (!donor || !donor.requested) return;
     setDonors((prev) => prev.map((d) => (d.id === id ? { ...d, requested: false } : d)));
-    addToast({ type: "info", title: "Request cancelled", message: `Request to ${donor?.name} withdrawn.`, duration: 3500 });
+    addToast({ type: "info", title: "Request cancelled", message: `Request to ${donor.name} withdrawn.`, duration: 3500 });
   }, []);
 
   const toggleSaveDonor = useCallback((id) => {
